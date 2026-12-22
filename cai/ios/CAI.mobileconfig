@@ -10,7 +10,7 @@
 			<key>PayloadIdentifier</key>
 			<string>com.cai.webclip.icon</string>
 			<key>PayloadUUID</key>
-			<string>EEB6A621-2F04-4D85-8CF5-FB3F46F918EB</string>
+			<string>4072EB7A-F603-4101-93D6-945CE02C7F1B</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 			<key>PayloadDisplayName</key>
@@ -418,7 +418,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>22F57A0D-BA35-4F20-965A-BBB688FCC345</string>
+	<string>3018D3D6-08F3-4462-B23E-3C719D82B361</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 	<key>PayloadRemovalDisallowed</key>
