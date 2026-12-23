@@ -3292,7 +3292,7 @@ function renderTplModal(){
   const list = PATTERNS.map((p, i) => ({ p, i })).filter(x => tplCat === 'all' || x.p.cat === tplCat);
   let html = '';
   if(tplCat === 'all'){
-    html += `<button class="tpl-card tpl-blank" type="button" data-blank="1"><span class="plus-art">＋</span><b>空白画板</b><small>${state.W} × ${state.H} · 重新开一张</small></button>`;
+    html += `<button class="tpl-card tpl-blank" type="button" data-blank="1" title="重新开一张 ${state.W}×${state.H} 的空白画板"><span class="plus-art">＋</span><b>空白画板</b><small>重新开一张</small></button>`;
   }
   list.forEach(({ p, i }) => {
     html += `<button class="tpl-card" type="button" data-tpl="${i}" title="${esc(p.name)} · ${p.w}×${p.h} · ${p.cnt} 颗"><span class="tpl-thumb"><canvas data-thumb="${i}"></canvas><i class="tpl-tag">${p.cat}</i></span><span class="tpl-name"><b>${esc(p.name)}</b><small>${p.w}×${p.h} · ${p.cnt}颗</small></span></button>`;
