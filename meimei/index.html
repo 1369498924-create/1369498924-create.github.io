@@ -983,7 +983,7 @@ body::after{width:620px;height:620px;right:-230px;top:70px;background:radial-gra
 @keyframes jSpark{0%{opacity:0;transform:translate(0,0) scale(.3)}18%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.45) rotate(var(--rot))}}
 .j-conf{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 2px rgba(255,255,255,.58),0 2px 3px rgba(92,59,87,.18);animation:jConf 1.1s cubic-bezier(.18,.65,.35,1) forwards}
 @keyframes jConf{0%{opacity:0;transform:translate(0,0) scale(.4) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) scale(.8) rotate(var(--rot))}}
-#toastBox{display:flex;align-items:center;gap:7px}
+#toastBox{display:flex;align-items:center;gap:7px;width:max-content;max-width:min(90vw,460px);padding:9px 16px}
 #toastBox::before{content:"✦";flex:0 0 auto;font-size:13px;line-height:1;color:#FFD98A;text-shadow:0 0 7px rgba(255,217,138,.75)}
 #toastBox.bump{animation:toastBump .28s cubic-bezier(.34,1.4,.64,1)}
 @keyframes toastBump{0%{transform:translate(-50%,8px) scale(.94)}100%{transform:translate(-50%,0) scale(1)}}
