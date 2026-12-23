@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>把莓莓拼豆放到苹果桌面 · 安装步骤</title>
+<meta name="theme-color" content="#FFF6FA">
+<link rel="icon" type="image/png" href="../icon-180.png">
+<link rel="apple-touch-icon" href="../icon-180.png">
+<style>
+:root{
+  --bg:#FFF6FA; --card:#FFFFFF; --ink:#5C3B57; --ink2:#87637F; --ink3:#B48DA7;
+  --pink:#FF6F9E; --pink-d:#DD4C81; --pink-soft:#FFE3EE; --cream:#FFF5DD;
+  --mint:#93E9D4; --mint-d:#46B9A2; --lilac:#C9ACFF; --butter:#FFD98A;
+  --line:#F2C6DA; --shadow:0 10px 28px rgba(211,106,150,.14);
+  --sans:"PingFang SC","HarmonyOS Sans SC","MiSans","Microsoft YaHei","Noto Sans SC",system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:var(--sans);color:var(--ink);line-height:1.65;-webkit-font-smoothing:antialiased;
+  background-color:var(--bg);
+  background-image:
+    radial-gradient(circle at 8% 6%,rgba(255,186,214,.48),rgba(255,186,214,0) 30%),
+    radial-gradient(circle at 94% 12%,rgba(206,184,255,.42),rgba(206,184,255,0) 28%),
+    radial-gradient(circle at 82% 90%,rgba(255,228,170,.35),rgba(255,228,170,0) 28%),
+    radial-gradient(rgba(255,150,192,.24) 1.4px,transparent 1.7px),
+    radial-gradient(rgba(201,172,255,.20) 1.4px,transparent 1.7px);
+  background-size:auto,auto,auto,26px 26px,26px 26px;
+  background-position:0 0,0 0,0 0,0 0,13px 13px;
+  background-attachment:fixed;
+  min-height:100vh;
+}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 46px}
+a{color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 2px 4px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand img{width:48px;height:48px;border-radius:14px;box-shadow:0 5px 14px rgba(213,108,152,.22);display:block}
+.brand-word b{display:block;font-size:21px;font-weight:900;line-height:1.15;letter-spacing:.5px}
+.brand-word small{display:block;font-size:11px;color:var(--ink3);margin-top:2px;letter-spacing:.4px}
+.home-link{font-size:13px;font-weight:800;color:#A84A74;text-decoration:none;padding:8px 14px;border-radius:99px;background:rgba(255,255,255,.78);border:1.5px solid var(--line);box-shadow:0 2px 0 #F1C6D9;white-space:nowrap}
+.hero{text-align:center;padding:24px 0 6px}
+.hero .kicker{display:inline-flex;align-items:center;gap:6px;padding:5px 14px;border-radius:99px;background:linear-gradient(90deg,#FFE1ED,#FFD6E8);border:1.5px solid #F1ABC9;color:#AD3C6D;font-size:12.5px;font-weight:800;box-shadow:0 3px 0 #F5C8DB}
+.hero .kicker i{font-style:normal;font-family:Georgia,"Times New Roman",serif;font-size:14px;line-height:1;color:#E5568D}
+h1{font-size:clamp(30px,6.2vw,43px);line-height:1.24;margin:14px 0 9px;font-weight:900;letter-spacing:.4px}
+.hero .lead{font-size:14.5px;color:var(--ink2);margin:0 auto;max-width:560px;line-height:1.8}
+.env{display:none;margin:15px 0 2px;padding:12px 14px;border-radius:17px;background:#fff;border:1.5px solid var(--line);box-shadow:0 4px 0 #F3CFDF;font-size:13.5px;line-height:1.7;color:var(--ink2);text-align:left}
+.env.show{display:block}
+.env.warn{background:#FFF4E2;border-color:#EFC27D;box-shadow:0 4px 0 #F3D9AE}
+.env.ok{background:#EAFBF5;border-color:#9BE0CF;box-shadow:0 4px 0 #BFEBDD}
+.env b{color:var(--ink);font-weight:900}
+.btn-main{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:16px 0 0;padding:16px 18px;border-radius:22px;border:1.8px solid #E05284;background:linear-gradient(180deg,#FF93BA,#FF6F9E);color:#fff;font-size:clamp(19px,4.4vw,23px);font-weight:900;text-decoration:none;box-shadow:0 5px 0 #D84C7F,0 10px 22px rgba(255,108,156,.24);transition:transform .12s ease,box-shadow .12s ease}
+.btn-main:active{transform:translateY(4px);box-shadow:0 1px 0 #D84C7F}
+.btn-main .arrow{font-size:1.1em}
+.note{text-align:center;font-size:12.5px;color:var(--ink2);margin:10px 0 0;line-height:1.7}
+.note b{color:var(--ink)}
+.section-title{display:flex;align-items:center;gap:10px;margin:28px 0 12px}
+.section-title .n{width:38px;height:38px;border-radius:50%;background:linear-gradient(180deg,#FFE3EF,#FFD2E5);border:1.5px solid #F4B5CF;color:#BE3F73;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:17px;flex:none;box-shadow:0 2px 0 #F3C4D8}
+.section-title h2{font-size:clamp(21px,4.4vw,26px);font-weight:900;margin:0;line-height:1.25}
+.steps{display:flex;flex-direction:column;gap:10px}
+.step{display:flex;gap:12px;align-items:flex-start;padding:14px 15px;background:rgba(255,255,255,.92);border:1.6px solid var(--line);border-radius:20px;box-shadow:0 4px 0 #F3D2E1}
+.step__no{width:38px;height:38px;flex:none;border-radius:50%;background:linear-gradient(180deg,#FF93BA,#FF6F9E);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;border:1.5px solid #E05284;box-shadow:0 2px 0 #D84C7F}
+.step h3{font-size:17px;font-weight:900;margin:1px 0 4px;line-height:1.4}
+.step p{font-size:14px;color:var(--ink2);margin:0;line-height:1.75}
+.step p b{color:var(--ink);font-weight:900}
+.pill{display:inline-block;padding:1px 8px;margin:0 2px;border-radius:99px;background:#FFF4E2;border:1.3px solid #EDCE96;font-size:.92em;font-weight:800;white-space:nowrap;color:#8A6331}
+.card{margin-top:12px;padding:15px 16px;border:1.6px solid var(--line);border-radius:20px;line-height:1.78;font-size:13.5px;background:rgba(255,255,255,.9);box-shadow:0 4px 0 #F3D2E1}
+.card h3{font-size:17px;font-weight:900;margin:0 0 6px;display:flex;align-items:center;gap:7px}
+.card h3 .dot{width:11px;height:11px;border-radius:50%;background:#93E9D4;border:1.5px solid #5C3B57;display:inline-block;flex:none}
+.card.safe{background:#EEFBF7;border-color:#A9E3D5;box-shadow:0 4px 0 #C6EBE1}
+.card.alt{background:#FFF8EC;border-color:#F0D3A3;box-shadow:0 4px 0 #F1DFC2}
+.card.alt h3 .dot{background:#FFD98A}
+.card p{margin:0;color:var(--ink2)}
+.card p b{color:var(--ink);font-weight:900}
+.card code{font-family:Consolas,ui-monospace,monospace;font-size:.9em;background:#fff;border:1.3px solid #E4B8CF;border-radius:7px;padding:1px 6px;color:var(--ink);word-break:break-all}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:18px}
+.links a{display:flex;align-items:center;justify-content:center;text-align:center;min-height:52px;padding:11px 12px;border:1.6px solid #EFBBD3;border-radius:17px;background:rgba(255,255,255,.9);box-shadow:0 3px 0 #F1C6D9;text-decoration:none;font-size:14px;font-weight:900;color:var(--ink)}
+.links a.primary{background:linear-gradient(180deg,#FFE8AC,#FFD98A);border-color:#E5B45E;color:#6B4360;box-shadow:0 3px 0 #DEB26C}
+.links a:active{transform:translateY(2px);box-shadow:0 1px 0 #F1C6D9}
+.foot{text-align:center;font-size:12px;color:var(--ink3);margin-top:24px;line-height:1.9}
+.foot b{color:#9B5E82;font-weight:800}
+@media(max-width:520px){
+  .top{padding-top:12px}
+  .brand img{width:42px;height:42px;border-radius:13px}
+  .brand-word b{font-size:19px}
+  .home-link{padding:7px 11px;font-size:12px}
+  .hero{padding:18px 0 4px}
+  .hero .lead{font-size:13.5px}
+  .btn-main{padding:15px 12px;border-radius:19px}
+  .step{padding:13px 12px;border-radius:18px;gap:10px}
+  .step__no{width:34px;height:34px;font-size:16px}
+  .step h3{font-size:16px}
+  .step p{font-size:13.5px}
+  .card{font-size:13.5px;padding:14px;border-radius:18px}
+  .links{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="../" aria-label="莓莓拼豆">
+      <img src="../icon-180.png" alt="莓莓拼豆图标" width="48" height="48">
+      <span class="brand-word"><b>莓莓拼豆</b><small>甜心电子拼豆机</small></span>
+    </a>
+    <a class="home-link" href="../download/">返回下载页</a>
+  </header>
+
+  <section class="hero">
+    <span class="kicker"><i>♡</i> 苹果手机 · 一键桌面书签</span>
+    <h1>把莓莓拼豆<br>放到苹果桌面</h1>
+    <p class="lead">点一下下载桌面书签，再到「设置」里点一下安装。装好后桌面出现粉色小熊图标，点开全屏玩拼豆，不用 App Store。</p>
+  </section>
+
+  <div class="env" id="envTip" aria-live="polite"></div>
+
+  <a class="btn-main" id="dlBtn" href="meimei-pindou.mobileconfig" download="莓莓拼豆.mobileconfig">
+    一键下载桌面书签 <span class="arrow">→</span>
+  </a>
+  <p class="note">需用 iPhone / iPad 的 <b>Safari 浏览器</b>打开本页 · 文件很小 · 随时可以删除</p>
+
+  <div class="section-title"><span class="n">4</span><h2>步放到主屏幕</h2></div>
+  <div class="steps">
+    <div class="step">
+      <div class="step__no">1</div>
+      <div><h3>用 Safari 打开本页</h3><p>如果是在微信、QQ 里打开的，请点右上角<span class="pill">…</span>，选<b>「在浏览器打开」</b>或<b>「在 Safari 中打开」</b>。</p></div>
+    </div>
+    <div class="step">
+      <div class="step__no">2</div>
+      <div><h3>点上面的粉色按钮下载</h3><p>出现「已下载描述文件」提示后，点<b>「关闭」</b>。没有弹出也没关系，下一步去设置里找。</p></div>
+    </div>
+    <div class="step">
+      <div class="step__no">3</div>
+      <div><h3>到「设置」里安装</h3><p>打开手机<b>「设置」</b>，点最上面的<b>「已下载描述文件」</b>（或「通用 → VPN 与设备管理」）→ 点右上角<b>「安装」</b> → 输入锁屏密码 → 再点<b>「安装」</b>。如果顶部出现红色“未验证”字样，这是没有付费证书的正常提示，点<b>「安装」</b>继续就可以。</p></div>
+    </div>
+    <div class="step">
+      <div class="step__no">4</div>
+      <div><h3>回到桌面，点小熊图标</h3><p>桌面会出现粉色小熊的<b>莓莓拼豆</b>图标。点开就像 App 一样全屏使用，拼豆画板、手作台、豆子动画和 3D 工坊都在里面。</p></div>
+    </div>
+  </div>
+
+  <div class="card safe">
+    <h3><span class="dot"></span>安全说明</h3>
+    <p>这是苹果官方的<b>桌面书签描述文件</b>，里面<b>只包含一个莓莓拼豆桌面图标和网址</b>，不包含 VPN、Wi-Fi、证书或设备管理设置。装好后想删除，打开「设置 → 通用 → VPN 与设备管理」，点莓莓拼豆删除即可。</p>
+  </div>
+
+  <div class="card alt">
+    <h3><span class="dot"></span>不想装描述文件？也有办法</h3>
+    <p>用 Safari 打开 <code>https://1369498924-create.github.io/meimei/</code>，点屏幕底部中间的<b>分享按钮</b>（方框带向上箭头），在菜单里向下找<b>「添加到主屏幕」</b>，点右上角<b>「添加」</b>，桌面同样会出现莓莓拼豆图标，也能全屏打开。</p>
+  </div>
+
+  <div class="links">
+    <a class="primary" href="../">先打开莓莓拼豆网页版 →</a>
+    <a href="../download/">安卓手机下载 APK →</a>
+  </div>
+
+  <div class="foot"><b>莓莓拼豆 · 甜心电子拼豆机</b><br>9 套色卡 2244 色 · 拼豆 / 熨烫 / 豆子动画 / 3D 立体拼豆</div>
+</div>
+<script>
+(function(){
+  var ua = navigator.userAgent || '';
+  var env = document.getElementById('envTip');
+  var inApp = /MicroMessenger|QQ\/|Weibo|Douyin|BytedanceWebview|Feishu|Lark|AlipayClient/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua) || (/Macintosh/i.test(ua) && navigator.maxTouchPoints > 1);
+  var isSafari = /Safari/i.test(ua) && !/CriOS|FxiOS|EdgiOS|OPiOS|MicroMessenger|QQ\/|Weibo|Douyin|BytedanceWebview|Feishu|Lark|AlipayClient/i.test(ua);
+  if(inApp){
+    env.className = 'env show warn';
+    env.innerHTML = '<b>现在是在 App 里面打开的。</b>请点右上角「…」，选「在浏览器打开」或「在 Safari 中打开」，再点上面的粉色按钮下载。';
+  } else if(isIOS && isSafari){
+    env.className = 'env show ok';
+    env.innerHTML = '<b>已准备好：</b>点上面的粉色按钮下载，然后按下面 4 步安装。';
+  } else if(isIOS){
+    env.className = 'env show warn';
+    env.innerHTML = '<b>建议用 Safari 打开本页。</b>请复制本页网址，粘贴到 Safari 里打开，再点下载。';
+  } else {
+    env.className = 'env show';
+    env.innerHTML = '<b>这页是给 iPhone / iPad 用的。</b>安卓手机请到 <a href="../download/" style="font-weight:900;text-decoration:underline">下载页</a> 下载 APK；电脑上可以先打开网页版使用。';
+  }
+})();
+</script>
+</body>
+</html>
