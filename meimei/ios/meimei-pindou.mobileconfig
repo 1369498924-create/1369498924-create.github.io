@@ -10,13 +10,13 @@
 			<key>PayloadIdentifier</key>
 			<string>com.meimei.pindou.webclip</string>
 			<key>PayloadUUID</key>
-			<string>DF578F21-2667-4065-A8B3-473CCF303230</string>
+			<string>B327DFC2-8409-45AE-A046-DD159A244B23</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 			<key>PayloadDisplayName</key>
-			<string>莓莓拼豆</string>
+			<string>爱拼</string>
 			<key>Label</key>
-			<string>莓莓拼豆</string>
+			<string>爱拼</string>
 			<key>URL</key>
 			<string>https://1369498924-create.github.io/meimei/</string>
 			<key>Icon</key>
@@ -776,17 +776,17 @@
 		</dict>
 	</array>
 	<key>PayloadDescription</key>
-	<string>把莓莓拼豆放到主屏幕：只包含一个桌面图标和网址，不含任何 VPN、Wi-Fi、证书或设备管理设置，可随时删除。</string>
+	<string>把爱拼放到主屏幕：只包含一个桌面图标和网址，不含任何 VPN、Wi-Fi、证书或设备管理设置，可随时删除。</string>
 	<key>PayloadDisplayName</key>
-	<string>莓莓拼豆桌面书签</string>
+	<string>爱拼桌面书签</string>
 	<key>PayloadIdentifier</key>
 	<string>com.meimei.pindou.profile</string>
 	<key>PayloadOrganization</key>
-	<string>莓莓拼豆</string>
+	<string>爱拼</string>
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>0F542A1E-D708-44A1-B338-F627C60526BF</string>
+	<string>03BBC65B-DCCC-4CA1-95C4-4E7BE914043A</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 	<key>PayloadRemovalDisallowed</key>
