@@ -5693,13 +5693,13 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.9</span>
+      <span class="v2m-kicker">掌柜手册 · v9.10</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
     <div class="help-grid help-grid-9">
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
@@ -9101,13 +9101,13 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.9</span>
+      <span class="v2m-kicker">掌柜手册 · v9.10</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
     <div class="help-grid help-grid-9">
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
@@ -11392,6 +11392,18 @@ const T9_GUIDE = [
 ];
 
 
+/* ---------- v9.10 掌柜每日礼盒（7 日连签：盘缠 / 建材 / 经验，第 7 天是大礼盒） ---------- */
+window.T9_DAILY = [
+  { icon: '💰', short: '盘缠', coins: 60 },
+  { icon: '🪵', short: '木板', mats: { wood: 8 } },
+  { icon: '💰', short: '盘缠', coins: 120 },
+  { icon: '🧱', short: '建材', mats: { brick: 8, steel: 4 } },
+  { icon: '💰', short: '盘缠', coins: 200 },
+  { icon: '📦', short: '建材包', mats: { wood: 10, brick: 10, steel: 6, nail: 4 } },
+  { icon: '🎉', short: '大礼盒', coins: 360, xp: 30, mats: { nail: 6 }, big: true }
+];
+
+
 /* ===== town_core_v9.js ===== */
 /* ============================================================
    开遍全球餐馆 v9.0 · 小镇经营核心（存档 / 仓库 / 订单 / 火车 / 计时结算）
@@ -11444,7 +11456,37 @@ const T9_GUIDE = [
     ['oven', 'cart', 'charm', 'tip'].forEach(k => { r.plane.up[k] = Math.max(0, Math.min(3, Math.round(Number(r.plane.up[k]) || 0))); });
     if (typeof r.seenServed !== 'number') r.seenServed = Math.max(0, Number(P.served) || 0);
     if (!r._v) r._v = 9;
+    // v9.10 每日礼盒：老存档自动补全
+    if (!r.daily || typeof r.daily !== 'object') r.daily = { last: '', streak: 0, total: 0 };
+    if (typeof r.daily.last !== 'string') r.daily.last = '';
+    r.daily.streak = Math.max(0, Math.round(Number(r.daily.streak) || 0));
+    r.daily.total = Math.max(0, Math.round(Number(r.daily.total) || 0));
     return r;
+  };
+
+  /* ---------- v9.10 掌柜每日礼盒（7 日连签）：按本地自然日判定 ---------- */
+  function t9DayKey(ts) { const d = new Date(ts); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  T9.dailyState = function (now) {
+    const r = T9.root(); now = now == null ? Date.now() : Number(now);
+    const today = t9DayKey(now), yest = t9DayKey(now - 86400000);
+    const d = r.daily, claimedToday = d.last === today;
+    const prev = d.last === yest ? d.streak : 0;                 // 昨天领过 → 连签延续，否则从第 1 天重来
+    const nextDay = (prev % 7) + 1;                              // 今天能领的是 1..7
+    const todayDay = claimedToday ? (((d.streak - 1) % 7) + 1) : nextDay;
+    const doneMax = claimedToday ? todayDay : (prev % 7);        // 本轮已领到第几天（打 ✓）
+    return { today, yest, claimedToday, can: !claimedToday, prev, nextDay, todayDay, doneMax, streak: d.streak, total: d.total, renew: prev >= 7 && prev % 7 === 0 };
+  };
+  T9.dailyClaim = function (now) {
+    const r = T9.root(); now = now == null ? Date.now() : Number(now);
+    const st = T9.dailyState(now); if (!st.can) return null;
+    const list = window.T9_DAILY || []; const day = st.nextDay, rw = list[day - 1]; if (!rw) return null;
+    const d = r.daily; d.last = st.today; d.streak = st.prev + 1; d.total = (d.total || 0) + 1;
+    if (rw.coins) T9.addCoins(rw.coins);
+    let got = [];
+    if (rw.mats) { try { got = T9.addMats(rw.mats) || []; } catch (er) { got = []; } }
+    if (rw.xp) { try { T9.addXp(rw.xp); } catch (er) {} }
+    try { save(); } catch (er) {}
+    return { day, rw, got, streak: d.streak, total: d.total };
   };
 
   T9.ensureTown = function (cityId) {
@@ -12301,6 +12343,7 @@ function t9SvgOrdersBoard() {
 
   function hudHtml(city, town, info) {
     const g = T9.guideCur();
+    const DS = T9.dailyState(Date.now());
     const buff = town.supply.orders > 0
       ? `<span class="t9-buff" data-t9="panel" data-panel="supply" role="button">🍱 鲜货 +${town.supply.pct}%<em>剩 ${town.supply.orders} 单</em></span>`
       : (g ? '' : `<span class="t9-buff tip">🌱 种地 → 作坊 → 街坊订单 → 火车建材</span>`);
@@ -12313,6 +12356,7 @@ function t9SvgOrdersBoard() {
       <div class="t9-hud-r">
         <span class="t9-mats">${T9.matChips()}</span>
         <span class="t9-pill coin"><i>¥</i><b data-t9coins>${P.coins}</b></span>
+        <button class="t9-giftbtn${DS.can ? ' has' : ''}" type="button" data-t9="panel" data-panel="daily" aria-label="掌柜每日礼盒">🎁</button>
         <button class="t9-round" type="button" data-t9="panel" data-panel="hub" aria-label="掌柜百宝箱">☰</button>
       </div>
     </header>`;
@@ -12821,6 +12865,28 @@ function t9SvgOrdersBoard() {
   /* ============================================================
      面板：成就 / 百宝箱 / 选种子 / 机场
      ============================================================ */
+  /* ---------- v9.10 掌柜每日礼盒（7 日连签） ---------- */
+  function dailyPanel(town, city) {
+    const st = T9.dailyState(Date.now());
+    const cards = (window.T9_DAILY || []).map((rw, i) => {
+      const d = i + 1; const done = d <= st.doneMax; const isToday = st.can ? (d === st.nextDay) : (d === st.todayDay);
+      const rwTxt = [rw.coins ? `¥${rw.coins}` : '', ...Object.keys(rw.mats || {}).map(k => `${T9_MATS[k].emoji}${rw.mats[k]}`), rw.xp ? `经验+${rw.xp}` : ''].filter(Boolean).join(' ');
+      return `<div class="t9-dcard${done ? ' done' : ''}${isToday ? ' today' : ''}${rw.big ? ' big' : ''}">
+        <small>第 ${d} 天</small><i class="t9-dico">${rw.icon}</i><b>${rw.short}</b><em>${rwTxt}</em>
+        ${done ? '<span class="t9-dok">✓</span>' : ''}${isToday ? '<span class="t9-dnow">今天</span>' : ''}
+      </div>`;
+    }).join('');
+    const streakN = st.claimedToday ? st.streak : st.prev;
+    const foot = st.can
+      ? btn(`🎁 领取第 ${st.nextDay} 天礼盒`, 'data-t9="daily-claim"', 't9-btn-gold t9-btn-big')
+      : btn('今日礼盒已领 · 明天再来', 'data-t9="noop"', 't9-btn-disabled t9-btn-big', true);
+    return `${shHead('🎁', `${city.name} · 掌柜每日礼盒`, '每日礼盒 · 7 日连签', '每天开一次礼盒：盘缠、建材、经验都有；连着来日子越久礼越大，第 7 天是大礼盒。断一天就从第 1 天重新开始。')}
+      <div class="t9-dstrip">${cards}</div>
+      <div class="t9-dsum"><span>连续签到 <b>${streakN}</b> 天</span><span>累计已开 <b>${st.total}</b> 个礼盒</span>${st.can ? '<em>今天的礼盒还没开，点下面按钮领走</em>' : '<em>今天已开，明天记得再来～</em>'}</div>
+      <div class="t9-sh-tools">${foot}</div>
+      <p class="t9-note">💡 礼盒里的盘缠和建材直接进同一个行囊：扩仓、修机场、开新城、升灶台都能用；连签第 7 天的大礼盒最划算。</p>`;
+  }
+
   function achPanel() {
     const root = T9.root(); const s = root.stats;
     const rows = T9_ACHIEVEMENTS.map(a => {
@@ -12923,6 +12989,7 @@ function t9SvgOrdersBoard() {
       case 'museum': return museumPanel(town, city);
       case 'achievements': return achPanel();
       case 'hub': return hubPanel(town, city);
+      case 'daily': return dailyPanel(town, city);
       case 'seeds': return seedsPanel(town, city);
       case 'airport': return airportPanel(town, city);
       default: return '';
@@ -13186,6 +13253,17 @@ function t9SvgOrdersBoard() {
         root.claimed.push(a.id); T9.addCoins(a.reward.coins); const got = T9.addMats(a.reward.mats); T9.addXp(12);
         try { toast(`领取「${a.name}」奖励：¥${a.reward.coins}${got.length ? '、' + fmtMats(got) : ''}`, 'gold'); } catch (er) {}
         commit('unlock'); break;
+      }
+      case 'daily-claim': {
+        const res = T9.dailyClaim(now);
+        if (!res) { fail('今天的礼盒已经开过啦，明天再来'); break; }
+        const parts = [];
+        if (res.rw.coins) parts.push(`+¥${res.rw.coins}`);
+        if (res.got && res.got.length) parts.push(fmtMats(res.got));
+        else if (res.rw.mats && !res.got.length) parts.push('建材');
+        if (res.rw.xp) parts.push(`+${res.rw.xp} 经验`);
+        try { toast(`🎁 第 ${res.day} 天礼盒：${parts.join('、')}`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
       }
       case 'hub': {
         const act = el.dataset.act; try { sfx('click'); } catch (er) {}
@@ -14228,7 +14306,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.9 · 环球小镇 · 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.10 · 环球小镇 · 每日礼盒 7 日连签 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
