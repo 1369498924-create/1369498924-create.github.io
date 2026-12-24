@@ -5693,13 +5693,13 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.13</span>
+      <span class="v2m-kicker">掌柜手册 · v9.14</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
     <div class="help-grid help-grid-9">
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
@@ -9101,13 +9101,13 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.13</span>
+      <span class="v2m-kicker">掌柜手册 · v9.14</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
     <div class="help-grid help-grid-9">
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
@@ -11549,6 +11549,18 @@ window.T9_CHAL = [
   { id: 'dig',     icon: '⛏️', stat: 'digs',    n: 2,  name: '矿井下井', how: '下井挖矿 2 次',             reward: { coins: 100, xp: 14 } }
 ];
 
+/* ===== v9.14 小镇幸运转盘：8 格扇区（w = 权重，权重越大越容易转到） ===== */
+window.T9_WHEEL = [
+  { id: 'c60',    icon: '🪙', short: '¥60',    color: '#ffd76a', w: 20, coins: 60 },
+  { id: 'wood4',  icon: '🪵', short: '木材×4',  color: '#a7dc7a', w: 18, mats: { wood: 4 } },
+  { id: 'c120',   icon: '💰', short: '¥120',   color: '#ffc04d', w: 14, coins: 120 },
+  { id: 'brick4', icon: '🧱', short: '砖块×4',  color: '#f2a97e', w: 14, mats: { brick: 4 } },
+  { id: 'xp25',   icon: '⭐', short: '经验+25', color: '#ffe9a3', w: 12, xp: 25 },
+  { id: 'c200',   icon: '💎', short: '¥200',   color: '#ffcf5c', w: 9,  coins: 200 },
+  { id: 'steel2', icon: '🔩', short: '钢材×2',  color: '#cdd6e0', w: 8,  mats: { steel: 2 } },
+  { id: 'jack',   icon: '🎉', short: '大奖',    color: '#ff9d6b', w: 5,  coins: 500, mats: { nail: 2 }, jackpot: true }
+];
+
 
 /* ===== town_core_v9.js ===== */
 /* ============================================================
@@ -11684,6 +11696,63 @@ window.T9_CHAL = [
     if (rw.xp) { try { T9.addXp(rw.xp); } catch (er) {} }
     try { save(); } catch (er) {}
     return { def: it.def, reward: rw, got, doneAll: st.list.every(x => x.def.id === id || x.got) };
+  };
+
+  /* ---------- v9.14 小镇幸运转盘：每日免费 1 次（按日期定格子），之后可用盘缠再转（最多 3 次，越转越贵） ---------- */
+  T9.WHEEL_PAID = function (n) { return 80 + n * 70; };           // 第 1 次加转 ¥80、第 2 次 ¥150、第 3 次 ¥220
+  T9.wheelState = function (now) {
+    const r = T9.root(); now = now == null ? Date.now() : Number(now);
+    const today = t9DayKey(now);
+    if (!r.wheel || typeof r.wheel !== 'object') r.wheel = { day: '', free: false, paid: 0, total: 0, last: '', lastAt: 0 };
+    if (typeof r.wheel.total !== 'number' || !isFinite(r.wheel.total)) r.wheel.total = 0;
+    if (typeof r.wheel.paid !== 'number' || !isFinite(r.wheel.paid)) r.wheel.paid = 0;
+    let reset = false;
+    if (r.wheel.day !== today) { r.wheel.day = today; r.wheel.free = false; r.wheel.paid = 0; r.wheel.last = ''; r.wheel.lastAt = 0; reset = true; }
+    const maxPaid = 3;
+    const free = !r.wheel.free;
+    const nextCost = r.wheel.paid < maxPaid ? T9.WHEEL_PAID(r.wheel.paid) : 0;
+    const canPaid = !free && r.wheel.paid < maxPaid && (Number(typeof P !== 'undefined' ? P.coins : 0) || 0) >= nextCost;
+    const W = window.T9_WHEEL || [];
+    const last = r.wheel.last ? (W.find(x => x.id === r.wheel.last) || null) : null;
+    if (reset) { try { save(); } catch (er) {} }
+    return { today, free, canPaid, paid: r.wheel.paid, maxPaid, nextCost, total: r.wheel.total, last, lastAt: r.wheel.lastAt || 0, spunToday: (!free ? 1 : 0) + r.wheel.paid, can: free || canPaid };
+  };
+  T9.wheelPick = function (now, paid) {
+    const W = window.T9_WHEEL || []; if (!W.length) return null;
+    const tot = W.reduce((a, b) => a + (Number(b.w) || 1), 0);
+    let rnd;
+    if (!paid) {
+      // 免费那一转按日期定：同一天不管什么时候打开、重进几次，免费转到的都是同一格
+      const today = t9DayKey(now == null ? Date.now() : Number(now)); const str = today + '#wheel';
+      let s = 2166136261 >>> 0;
+      for (let i = 0; i < str.length; i++) { s ^= str.charCodeAt(i); s = Math.imul(s, 16777619) >>> 0; }
+      s = (Math.imul(s ^ (s >>> 15), 2246822519) >>> 0); s = (Math.imul(s ^ (s >>> 13), 3266489917) >>> 0); s = (s ^ (s >>> 16)) >>> 0;
+      rnd = (s % 1000000) / 1000000;
+    } else rnd = Math.random();
+    let acc = 0;
+    for (let i = 0; i < W.length; i++) { acc += (Number(W[i].w) || 1) / tot; if (rnd < acc - 1e-12) return { slice: W[i], idx: i }; }
+    return { slice: W[W.length - 1], idx: W.length - 1 };
+  };
+  T9.wheelSpin = function (now) {
+    const r = T9.root(); now = now == null ? Date.now() : Number(now);
+    const st = T9.wheelState(now);
+    let paid = false, cost = 0;
+    if (st.free) { r.wheel.free = true; }
+    else if (r.wheel.paid < st.maxPaid) {
+      cost = T9.WHEEL_PAID(r.wheel.paid);
+      if ((Number(P.coins) || 0) < cost) return { err: 'coins', cost };
+      P.coins -= cost; r.wheel.paid += 1; paid = true;
+    } else return { err: 'done' };
+    const pk = T9.wheelPick(now, paid); if (!pk || !pk.slice) return { err: 'empty' };
+    const sl = pk.slice;
+    if (sl.coins) T9.addCoins(sl.coins);
+    let got = [];
+    if (sl.mats && Object.keys(sl.mats).length) { try { got = T9.addMats(sl.mats) || []; } catch (er) { got = []; } }
+    if (sl.xp) { try { T9.addXp(sl.xp); } catch (er) {} }
+    r.wheel.total = (Number(r.wheel.total) || 0) + 1; r.wheel.last = sl.id; r.wheel.lastAt = now;
+    r.stats.wheels = (Number(r.stats.wheels) || 0) + 1;
+    try { save(); } catch (er) {}
+    return { slice: sl, idx: pk.idx, paid, cost, got, total: r.wheel.total, state: T9.wheelState(now) };
   };
 
   T9.ensureTown = function (cityId) {
@@ -12568,6 +12637,7 @@ function t9SvgOrdersBoard() {
     const DS = T9.dailyState(Date.now());
     const CS = T9.chalState(Date.now());
     const HOT = DS.can || CS.readyN > 0;
+    const WST = T9.wheelState(Date.now());
     const buff = town.supply.orders > 0
       ? `<span class="t9-buff" data-t9="panel" data-panel="supply" role="button">🍱 鲜货 +${town.supply.pct}%<em>剩 ${town.supply.orders} 单</em></span>`
       : (g ? '' : `<span class="t9-buff tip">🌱 种地 → 作坊 → 街坊订单 → 火车建材</span>`);
@@ -12580,6 +12650,7 @@ function t9SvgOrdersBoard() {
       <div class="t9-hud-r">
         <span class="t9-mats">${T9.matChips()}</span>
         <span class="t9-pill coin"><i>¥</i><b data-t9coins>${P.coins}</b></span>
+        <button class="t9-wheelbtn${WST.can ? ' has' : ''}" type="button" data-t9="panel" data-panel="wheel" aria-label="小镇幸运转盘">🎡</button>
         <button class="t9-giftbtn${HOT ? ' has' : ''}" type="button" data-t9="panel" data-panel="daily" aria-label="掌柜每日礼盒">🎁</button>
         <button class="t9-round" type="button" data-t9="panel" data-panel="hub" aria-label="掌柜百宝箱">☰</button>
       </div>
@@ -13146,6 +13217,7 @@ function t9SvgOrdersBoard() {
       ['open-customers', '👥', '食客图鉴', `${CUSTOMER_BOOK.total} 位食客`],
       ['open-upgrade', '🛠️', '灶台升级', '12 项升级 + 金匾'],
       ['achievements', '🏆', '成就', `${root.claimed.length}/${T9_ACHIEVEMENTS.length} 已领取`],
+      ['panel:wheel', '🎡', '幸运转盘', T9.wheelState(Date.now()).free ? '今天免费一转还没用' : '免费次数已用 · 可盘缠加转'],
       ['open-atlas', '🌍', '环球路线', `${P.unlocked.length}/${CITIES.length} 城已开`],
       ['open-help', '❓', '玩法手册', '新手与进阶说明'],
       ['settings', '⚙️', '设置', '音乐 / 音效 / 全屏'],
@@ -13209,6 +13281,33 @@ function t9SvgOrdersBoard() {
       <p class="t9-note">💡 飞得越稳、连击越高、乘客越满意，盘缠越多；每个已解锁的城市都有本城专属菜单，随时可以换航线。</p>`;
   }
 
+  /* ---------- v9.14 小镇幸运转盘 ---------- */
+  function wheelPanel(town, city) {
+    const now = Date.now(); const st = T9.wheelState(now); const W = window.T9_WHEEL || [];
+    const N = W.length || 1; const seg = 360 / N;
+    const grad = W.map((s, i) => `${s.color} ${(i * seg).toFixed(2)}deg ${((i + 1) * seg).toFixed(2)}deg`).join(', ');
+    const labels = W.map((s, i) => `<span class="t9-wlab" style="--a:${(i * seg + seg / 2).toFixed(2)}deg"><span><i>${s.icon}</i><b>${s.short}</b></span></span>`).join('');
+    const lastTxt = st.last ? [st.last.coins ? `¥${st.last.coins}` : '', st.last.xp ? `经验 +${st.last.xp}` : '', ...Object.keys(st.last.mats || {}).map(k => `${T9_MATS[k].name}×${st.last.mats[k]}`)].filter(Boolean).join(' + ') : '';
+    let foot;
+    if (st.free) foot = btn('🎡 免费转一次', 'data-t9="wheel-spin" data-paid="0"', 't9-btn-gold t9-btn-big');
+    else if (st.paid < st.maxPaid) foot = btn(`🎡 再转一次 ¥${st.nextCost}（今日第 ${st.paid + 1}/3 次加转）`, 'data-t9="wheel-spin" data-paid="1"', st.canPaid ? 't9-btn-blue t9-btn-big' : 't9-btn-disabled t9-btn-big', !st.canPaid);
+    else foot = btn('今日转盘次数用完 · 明天再来', 'data-t9="noop"', 't9-btn-disabled t9-btn-big', true);
+    const hint = st.free ? '今天的免费转盘还没用，点下面按钮开转！' : (st.paid < st.maxPaid ? (st.canPaid ? `免费次数已用，还可以用盘缠再转（今日还剩 ${st.maxPaid - st.paid} 次）` : `盘缠不够再转了（下次需要 ¥${st.nextCost}）`) : '今天已转满，明天 0 点刷新免费次数与加转次数');
+    return `${shHead('🎡', `${city.name} · 小镇幸运转盘`, '幸运转盘 · 每天免费一转', '转盘一共 8 格：盘缠、木材、砖块、钢材、经验，还有一格「大奖」是 ¥500 + 零件×2。每天免费转 1 次，结果按当天日期定好；免费次数用完后还能花盘缠再转，最多 3 次（¥80 / ¥150 / ¥220，越转越贵）。')}
+      <div class="t9-wheel-flex">
+        <div class="t9-wheel-box">
+          <span class="t9-wheel-ptr"></span>
+          <div class="t9-wheel" id="t9Wheel" style="background:conic-gradient(${grad})">${labels}<span class="t9-whub">转</span></div>
+        </div>
+        <div class="t9-wheel-side">
+          <div class="t9-wres">${st.last ? `最近转到：<b>${st.last.icon} ${st.last.short}</b>${lastTxt && st.last.short !== lastTxt ? `<small>（${lastTxt}）</small>` : ''}` : '<span>还没转过，今天试试手气～</span>'}</div>
+          <div class="t9-dsum"><span>今日已转 <b>${st.spunToday}</b> 次</span><span>累计已转 <b>${st.total}</b> 次</span><em>${hint}</em></div>
+          <div class="t9-sh-tools">${foot}</div>
+          <p class="t9-note">💡 转到的盘缠、建材、经验直接进同一个行囊，和礼盒、挑战、订单赚来的完全通用；升级礼包 + 每日礼盒 + 幸运转盘，三份日结把小镇起步托起来。</p>
+        </div>
+      </div>`;
+  }
+
   /* ============================================================
      面板路由
      ============================================================ */
@@ -13228,6 +13327,7 @@ function t9SvgOrdersBoard() {
       case 'achievements': return achPanel();
       case 'hub': return hubPanel(town, city);
       case 'daily': return dailyPanel(town, city);
+      case 'wheel': return wheelPanel(town, city);
       case 'seeds': return seedsPanel(town, city);
       case 'airport': return airportPanel(town, city);
       default: return '';
@@ -13513,9 +13613,40 @@ function t9SvgOrdersBoard() {
         try { toast(`🎁 第 ${res.day} 天礼盒：${parts.join('、')}`, 'gold'); } catch (er) {}
         commit('perfect'); break;
       }
+      case 'wheel-spin': {
+        // 先算出结果并立即发奖存档，再让盘面转起来；动画走完再弹提示、刷新面板
+        if (s.wheelBusy) break;
+        const res = T9.wheelSpin(now);
+        if (!res || res.err) { fail(res && res.err === 'coins' ? `盘缠不够，加转需要 ¥${res.cost}` : '今天的转盘次数用完啦，明天再来'); break; }
+        s.wheelBusy = true;
+        const N = (window.T9_WHEEL || []).length || 8; const seg = 360 / N;
+        const wheelEl = document.getElementById('t9Wheel');
+        const cur = Number(s.wheelRot) || 0;
+        // 指针在正上方（0°）；第 idx 格中心当前在 idx*seg+seg/2 度，要把它转到正上方
+        const want = ((360 - (res.idx * seg + seg / 2)) % 360 + 360) % 360;
+        const curMod = ((cur % 360) + 360) % 360;
+        const delta = 360 * 5 + ((want - curMod + 360) % 360);
+        const target = cur + delta; s.wheelRot = target;
+        try { sfx('click'); } catch (er) {}
+        if (wheelEl) {
+          wheelEl.style.transition = 'transform 1.65s cubic-bezier(.16, .82, .16, 1)';
+          wheelEl.style.transform = `rotate(${target}deg)`;
+        }
+        T9.tickDom();
+        const sl = res.slice;
+        setTimeout(function () {
+          s.wheelBusy = false;
+          const parts = [];
+          if (sl.jackpot) { if (sl.coins) parts.push(`+¥${sl.coins}`); if (res.got && res.got.length) parts.push(fmtMats(res.got)); if (sl.xp) parts.push(`+${sl.xp} 经验`); }
+          try { sfx(sl.jackpot ? 'perfect' : 'coin'); toast(`🎡 转盘${sl.jackpot ? '大奖' : '转到'}：${sl.icon} ${sl.short}${parts.length ? ' → ' + parts.join('、') : ''}`, 'gold'); } catch (er) {}
+          try { T9.refreshAll(); } catch (er) {}
+        }, 1750);
+        break;
+      }
       case 'hub': {
         const act = el.dataset.act; try { sfx('click'); } catch (er) {}
         if (act === 'achievements') { T9.openPanel('achievements'); break; }
+        if (String(act || '').indexOf('panel:') === 0) { T9.openPanel(String(act).slice(6)); break; }
         if (act === 'settings') { s.panel = null; T9.renderPanel(); ui.overlay = 'settings'; renderOverlay(); break; }
         if (act === 'sound') { handleAction('toggle-sound', el, e); break; }
         if (act === 'reset-open') { s.panel = null; T9.renderPanel(); ui.overlay = 'reset'; renderOverlay(); break; }
@@ -14554,7 +14685,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.13 · 环球小镇 · 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.14 · 环球小镇 · 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
