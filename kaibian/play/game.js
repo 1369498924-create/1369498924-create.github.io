@@ -5693,7 +5693,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.8</span>
+      <span class="v2m-kicker">掌柜手册 · v9.9</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5701,7 +5701,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9101,7 +9101,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.8</span>
+      <span class="v2m-kicker">掌柜手册 · v9.9</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9109,7 +9109,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -10372,7 +10372,103 @@ function v8Haptic(ms) {
     return { city: landmark, landmark, clouds, birds, balloon, parts: lg.children.length };
   }
 
-  function buildRoom(R, cityId) {
+  /* ============================================================
+     v9.9 升级看得见 2.0：前台台面上的 3D 升级摆件
+     · sign 招牌灯箱 → 立式木框灯箱招牌，星星数 = 等级（Canvas 立体招牌面，≥1 级亮暖光）
+     · price 青花大碗 → 叠起来的青花瓷碗，只数 = 等级
+     · guard 门口大鹅 → 前台大白鹅摆件（1 级起 / 2 级蓝围巾 / 3 级红围巾+金铃），会点头
+     ============================================================ */
+  function makeSignTexture(stars, glow) {
+    const cv = document.createElement('canvas'); cv.width = 384; cv.height = 288;
+    const c = cv.getContext('2d');
+    c.fillStyle = '#4a2c18'; c.fillRect(0, 0, 384, 288);
+    c.fillStyle = glow ? '#fff3c8' : '#f0dfba'; c.fillRect(14, 14, 356, 260);
+    c.strokeStyle = glow ? '#e0a52e' : '#b98a4a'; c.lineWidth = 9; c.strokeRect(27, 27, 330, 234);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    const fam = '"ZCOOL KuaiLe","Noto Sans SC","Microsoft YaHei",sans-serif';
+    c.fillStyle = glow ? '#7a2a0c' : '#6b3a1c';
+    c.font = '700 78px ' + fam;
+    c.fillText('开遍全球', 192, 104);
+    c.fillStyle = glow ? '#b4531a' : '#9a6a3a';
+    c.font = '700 30px ' + fam;
+    c.fillText('· 招牌老店 ·', 192, 172);
+    const n = Math.max(0, Math.min(3, stars | 0));
+    if (n > 0) {
+      c.font = '700 48px ' + fam; c.fillStyle = '#f0a41c'; c.strokeStyle = '#9a5a08'; c.lineWidth = 3;
+      for (let i = 0; i < n; i++) {
+        const sx = 192 + (i - (n - 1) / 2) * 52;
+        c.strokeText('★', sx, 228); c.fillText('★', sx, 228);
+      }
+    }
+    const tex = new THREE.CanvasTexture(cv);
+    try { tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4; } catch (e) {}
+    return tex;
+  }
+  function buildCounterProps(g, cbX, cbW, cbZ, cbD, topY, ups) {
+    const out = { signStars: 0, signOn: false, signBulbs: [], goose: 0, bowls: 0, gooseNeck: null, gooseObj: null };
+    const white = lam(0xfbfbf4), cream = lam(0xefe9d8);
+    // 1) 招牌灯箱（常驻；星星随「招牌灯箱」升级变多，≥1 级亮暖光）
+    (function () {
+      const stars = Math.max(0, Math.min(3, ups.sign | 0)), on = stars >= 1;
+      const sg = new THREE.Group(); sg.position.set(cbX - cbW * 0.41, topY, cbZ - cbD * 0.14); g.add(sg);
+      addBox(sg, 0.8, 0.075, 0.3, M.woodDark(), 0, 0.0375, 0);
+      addBox(sg, 0.64, 0.06, 0.22, lam(0xd9a441), 0, 0.105, 0);
+      for (const sx of [-1, 1]) addBox(sg, 0.07, 0.12, 0.07, M.woodDark(), sx * 0.22, 0.16, 0);
+      addBox(sg, 0.7, 0.56, 0.14, lam(on ? 0x8a4420 : 0x5a3a22), 0, 0.5, 0);
+      const panel = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 0.45), new THREE.MeshBasicMaterial({ map: makeSignTexture(stars, on) }));
+      panel.position.set(0, 0.5, 0.073); sg.add(panel);
+      addBox(sg, 0.8, 0.06, 0.2, lam(0xc0392b), 0, 0.81, 0);
+      addBox(sg, 0.86, 0.045, 0.24, lam(0x8f2a20), 0, 0.86, 0);
+      for (const sx of [-1, 1]) {
+        const b = addSph(sg, 0.055, basic(on ? 0xffe27a : 0xd9d2c0), sx * 0.33, 0.795, 0.11, 1, 1, 1, 8, 6);
+        if (on) out.signBulbs.push(b);
+      }
+      addShadow(sg, 0.9, 0.4, 0.16, 0.008);
+      out.signStars = stars; out.signOn = on;
+    })();
+    // 2) 青花大碗（≥1 级摆出来，按等级叠 1~3 只）
+    if ((ups.price | 0) >= 1) {
+      const n = Math.min(3, ups.price | 0);
+      const bg = new THREE.Group(); bg.position.set(cbX + cbW * 0.215, topY, cbZ - cbD * 0.1); g.add(bg);
+      addBox(bg, 0.42, 0.055, 0.42, M.woodDark(), 0, 0.0275, 0);
+      for (let i = 0; i < n; i++) {
+        const y = 0.055 + i * 0.115, sc = 1 - i * 0.09;
+        const body = new THREE.Mesh(new THREE.CylinderGeometry(0.165 * sc, 0.09 * sc, 0.125, 18, 1, true), new THREE.MeshLambertMaterial({ color: 0xf6f9fc, side: THREE.DoubleSide }));
+        body.position.set(0, y + 0.063, 0); bg.add(body);
+        addCyl(bg, 0.09 * sc, 0.075 * sc, 0.02, lam(0xf6f9fc), 0, y + 0.012, 0, 14);
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.165 * sc, 0.013, 6, 20), lam(0x2b5fa8)); rim.rotation.x = Math.PI / 2; rim.position.set(0, y + 0.125, 0); bg.add(rim);
+        const band = new THREE.Mesh(new THREE.TorusGeometry(0.132 * sc, 0.016, 6, 20), lam(0x3a72c4)); band.rotation.x = Math.PI / 2; band.position.set(0, y + 0.082, 0); bg.add(band);
+        const foot = new THREE.Mesh(new THREE.TorusGeometry(0.1 * sc, 0.012, 6, 18), lam(0x2b5fa8)); foot.rotation.x = Math.PI / 2; foot.position.set(0, y + 0.02, 0); bg.add(foot);
+      }
+      addShadow(bg, 0.5, 0.5, 0.16, 0.008);
+      out.bowls = n;
+    }
+    // 3) 门口大鹅（≥1 级摆到前台；2 级蓝围巾；3 级红围巾 + 金铃铛）
+    if ((ups.guard | 0) >= 1) {
+      const lv = Math.min(3, ups.guard | 0);
+      const gg = new THREE.Group(); gg.position.set(cbX + cbW * 0.405, topY, cbZ - cbD * 0.14); g.add(gg);
+      addBox(gg, 0.56, 0.06, 0.42, M.woodDark(), 0, 0.03, 0);
+      addSph(gg, 0.2, white, 0, 0.25, -0.02, 1.32, 0.95, 1.0, 14, 10);
+      addSph(gg, 0.13, cream, -0.21, 0.27, -0.01, 0.55, 0.82, 0.95, 10, 8);
+      addSph(gg, 0.13, cream, 0.21, 0.27, -0.01, 0.55, 0.82, 0.95, 10, 8);
+      addSph(gg, 0.09, cream, 0, 0.25, 0.19, 1.1, 0.6, 0.55, 10, 8);
+      const tail = addSph(gg, 0.09, white, 0, 0.33, -0.21, 0.7, 0.9, 1.1, 9, 7); tail.rotation.x = -0.5;
+      const neck = new THREE.Group(); neck.position.set(0, 0.36, 0.07); gg.add(neck);
+      addCyl(neck, 0.048, 0.085, 0.30, white, 0, 0.14, 0, 10);
+      addSph(neck, 0.112, white, 0, 0.345, 0.025, 0.95, 1.0, 1.06, 12, 9);
+      addBox(neck, 0.075, 0.05, 0.15, lam(0xf29a2e), 0, 0.312, 0.155);
+      addSph(neck, 0.025, basic(0x1c1c1c), -0.062, 0.372, 0.09, 1, 1, 1, 6, 5);
+      addSph(neck, 0.025, basic(0x1c1c1c), 0.062, 0.372, 0.09, 1, 1, 1, 6, 5);
+      if (lv >= 2) addCyl(neck, 0.072, 0.078, 0.045, lam(lv >= 3 ? 0xd83a2a : 0x2b5fa8), 0, 0.035, 0, 10);
+      if (lv >= 3) addSph(neck, 0.05, basic(0xf5c542), 0, -0.005, 0.085, 1, 1, 0.7, 8, 6);
+      addShadow(gg, 0.7, 0.52, 0.18, 0.008);
+      out.goose = lv; out.gooseNeck = neck; out.gooseObj = gg;
+    }
+    return out;
+  }
+
+  function buildRoom(R, cityId, ups) {
+    ups = ups || { sign: 0, guard: 0, price: 0 };
     const tint = cityTint(cityId);
     const g = new THREE.Group();
     const hall = R.hall, counter = R.counter, stoves = R.stoves, bench = R.bench, pickup = R.pickup, trays = R.trays;
@@ -10521,6 +10617,8 @@ function v8Haptic(ms) {
     // 台面两只小铜铃 / 调味瓶（装饰）
     addCyl(g, 0.07, 0.09, 0.16, lam(0x3a3a40), cbX - cbW * 0.30, 0.445, cbZ - cbD * 0.18, 10);
     addSph(g, 0.07, M.red(), cbX - cbW * 0.30, 0.535, cbZ - cbD * 0.18, 1, 1, 1, 8, 6);
+    // v9.9 前台台面上的 3D 升级摆件（招牌灯箱 / 青花大碗 / 门口大鹅）
+    const cProps = buildCounterProps(g, cbX, cbW, cbZ, cbD, 0.365, ups);
 
     /* ---- 案板（大木案板） ---- */
     const bW = bench.w * 0.86, bD = bench.d * 0.8;
@@ -10551,7 +10649,7 @@ function v8Haptic(ms) {
       trayMap[id] = { heap: tp.heap, x: rc.x, z: rc.z, w, d, el };
     });
 
-    return { group: g, trayMap, slab: { x0: slabX0, x1: slabX1, z0: slabZ0, z1: slabZ1 }, counterTopY: 0.365, boardTopY: 0.09, wallZ, board: { x: bench.x, z: bench.z, w: bW, d: bD }, winAnim, winCity: cityId };
+    return { group: g, trayMap, slab: { x0: slabX0, x1: slabX1, z0: slabZ0, z1: slabZ1 }, counterTopY: 0.365, boardTopY: 0.09, wallZ, board: { x: bench.x, z: bench.z, w: bW, d: bD }, winAnim, winCity: cityId, props: cProps };
   }
 
   /* ============================================================
@@ -10610,11 +10708,15 @@ function v8Haptic(ms) {
     if (!R.hall || !R.counter || !R.stoves || !R.bench || !R.pickup || !R.trays) return;
     S.regions = R;
     const trayIds = Array.from(k.querySelectorAll('#k4Trays .k4-tray')).map(e => e.dataset.ing).join(',');
-    const sig = [cityId, R.hall.xL, R.hall.xR, R.hall.zBack, R.counter.zBack, R.counter.zFront, R.stoves.xL, R.stoves.xR, R.stoves.w, R.stoves.d, R.stoves.zBack, R.stoves.zFront, R.bench.x, R.bench.z, R.bench.w, R.bench.d, R.pickup.x, R.pickup.z, R.trays.zFront, trayIds]
+    // v9.9 升级看得见 2.0：把升级等级放进 roomKey —— 买了升级，3D 前台摆件跟着变
+    const ups = { sign: 0, guard: 0, price: 0 };
+    try { if (typeof upLvl === 'function') { ups.sign = upLvl('sign'); ups.guard = upLvl('guard'); ups.price = upLvl('price'); } } catch (e) {}
+    const upsSig = 'u' + ups.sign + ups.guard + ups.price;
+    const sig = [cityId, R.hall.xL, R.hall.xR, R.hall.zBack, R.counter.zBack, R.counter.zFront, R.stoves.xL, R.stoves.xR, R.stoves.w, R.stoves.d, R.stoves.zBack, R.stoves.zFront, R.bench.x, R.bench.z, R.bench.w, R.bench.d, R.pickup.x, R.pickup.z, R.trays.zFront, trayIds, upsSig]
       .map(v => typeof v === 'number' ? Math.round(v * 16) / 16 : v).join('|');
     if (force || sig !== S.roomKey || !S.room) {
       if (S.room) { disposeGroup(S.room.group); S.room = null; }
-      S.room = buildRoom(R, cityId);
+      S.room = buildRoom(R, cityId, ups);
       S.roomKey = sig;
       _roomG.add(S.room.group);
       // 布局变了：旧工位尺寸按新坐标重来
@@ -10862,6 +10964,12 @@ function v8Haptic(ms) {
       });
       if (wa.balloon) { wa.balloon.g.position.x = wa.balloon.x0 + Math.sin(t * wa.balloon.spd + wa.balloon.ph) * 0.29; wa.balloon.g.position.y = wa.balloon.y0 + Math.sin(t * 1.3) * 0.02; }
     }
+    // v9.9 升级摆件：大鹅点头、灯箱小灯泡一闪一闪
+    const cp = S.room && S.room.props;
+    if (cp) {
+      if (cp.gooseNeck) { cp.gooseNeck.rotation.z = Math.sin(t * 2.2) * 0.10; cp.gooseNeck.rotation.x = Math.sin(t * 1.7 + 0.6) * 0.06 - 0.03; if (cp.gooseObj) cp.gooseObj.rotation.y = Math.sin(t * 0.9) * 0.10; }
+      if (cp.signBulbs && cp.signBulbs.length) cp.signBulbs.forEach((b, i) => b.scale.setScalar(0.9 + 0.28 * Math.abs(Math.sin(t * 2.8 + i * 1.3))));
+    }
     for (const id in S.bags) { const e = S.bags[id]; e.g.position.y = topY + (e.sel ? 0.13 + Math.abs(Math.sin(t * 3.4)) * 0.05 : 0); e.g.rotation.z = e.waste ? 0.28 : 0; e.g.rotation.y = e.sel ? Math.sin(t * 2.6) * 0.18 : 0; }
     if (S.trash) { try { S.trash.upd(dt, t, !!S.trashHot); } catch (e) {} }
     if (S.rawBasket && S.rawBasket.g.visible) { S.rawBasket.g.position.y = 0.09 + Math.sin(t * 2.4) * 0.008; }
@@ -10956,7 +11064,8 @@ function v8Haptic(ms) {
       festVisible: !!(S2.festG && S2.festG.visible), lanterns: (S2.festLanterns || []).length, festLight: S2.festLight ? +Number(S2.festLight.intensity).toFixed(2) : -1,
       winCity: S2.room ? (S2.room.winCity || null) : null, winParts: S2.room && S2.room.winAnim ? S2.room.winAnim.parts : 0,
       winClouds: S2.room && S2.room.winAnim ? S2.room.winAnim.clouds.length : 0, winBirds: S2.room && S2.room.winAnim ? S2.room.winAnim.birds.length : 0,
-      winBalloon: !!(S2.room && S2.room.winAnim && S2.room.winAnim.balloon)
+      winBalloon: !!(S2.room && S2.room.winAnim && S2.room.winAnim.balloon),
+      props: S2.room && S2.room.props ? { signStars: S2.room.props.signStars, signOn: !!S2.room.props.signOn, signBulbs: (S2.room.props.signBulbs || []).length, goose: S2.room.props.goose || 0, bowls: S2.room.props.bowls || 0, gooseNeck: !!S2.room.props.gooseNeck } : null
     };
   };
 
@@ -14119,7 +14228,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.8 · 环球小镇 · 云端饮品吧台 + 机上烤箱 + 3D 后厨城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.9 · 环球小镇 · 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
