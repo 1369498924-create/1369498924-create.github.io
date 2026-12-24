@@ -3224,7 +3224,10 @@ function parTotal(dish, vip, customer) {
 function basePrice(dish, vip, customer) {
   const priceUp = 1 + 0.08 * upLvl('price') + GOLD_PER_LV * goldLvl();
   const trait = customer ? traitOf(customer) : null;
-  return Math.round(dish.price * priceUp * ((vip && vip.payMul) || 1) * ((trait && trait.payMul) || 1));
+  // v9.3 三线联动：备料鲜货（+8%/14%/22%）与庙会夜市（+20%）都按比例算进每一单堂食售价
+  let t9m = 1;
+  try { if (typeof T9 !== 'undefined' && T9.kitchenMult) t9m = T9.kitchenMult(); } catch (e) { t9m = 1; }
+  return Math.round(dish.price * priceUp * ((vip && vip.payMul) || 1) * ((trait && trait.payMul) || 1) * t9m);
 }
 function stepTypeName(type) {
   return { timing: '看火候', taps: '拼手速', sequence: '按顺序', build: '按单打料' }[type] || '掌勺';
@@ -5448,6 +5451,9 @@ function viewResultHtml() {
   const stars = [0, 1, 2].map(i => `<i class="${i < starCount ? 'on' : ''}" style="--i:${i}">★</i>`).join('');
   const upgradeReady = v2Upgradable();
   const billed = r.dayBilled || 0, shortfall = (r.dayLost || 0) + (r.dayDodged || 0);
+  const t9Total = log.reduce((a, e) => a + (e.t9Bonus || 0), 0);
+  const t9Supp = log.reduce((a, e) => a + (e.t9SupplyPct || 0), 0) ? Math.max.apply(null, log.map(e => e.t9SupplyPct || 0)) : 0;
+  const t9Fest = Math.max.apply(null, log.map(e => e.t9FestPct || 0).concat([0]));
   return `<main class="v2-result" style="--accent:${city.accent}">
     <div class="town-stage res-stage">${v2SceneImgs(city.id)}<div class="res-shade"></div></div>
     <section class="res-panel">
@@ -5465,6 +5471,7 @@ function viewResultHtml() {
             <span>⭐ 均分 <b>${dayAvg}</b></span>
             <span>🔥 连击 <b>×${P.combo}</b></span>
             ${shortfall ? `<span>🧾 应收 <b>¥${billed}</b></span><span class="res-short">🪙 漏收 <b>¥${shortfall}</b></span>` : ''}
+            ${t9Total > 0 ? `<span class="res-t9up">🔗 备料/庙会加成 <b>+¥${t9Total}</b></span>` : ''}
             ${r.dayMissed ? `<span>😤 流失 <b>${r.dayMissed}</b> 位</span>` : ''}
           </div>
         </div>
@@ -5473,7 +5480,7 @@ function viewResultHtml() {
         ${log.map((e, i) => `<div class="res-row ${e.tone}" style="--ri:${i}">
           <span class="rr-no">${i + 1}</span>
           <span class="rr-av">${avatarSvg(e.customer || customerById(e.customerId))}</span>
-          <div class="rr-main"><b>${e.dishName}</b><small>${e.customerName} · ${e.rating} · ${e.score} 分${e.comboBonus ? ` · 连击奖 +¥${e.comboBonus}` : ''}${e.unpaid ? ' · 没收到钱' : ''}</small></div>
+          <div class="rr-main"><b>${e.dishName}</b><small>${e.customerName} · ${e.rating} · ${e.score} 分${e.comboBonus ? ` · 连击奖 +¥${e.comboBonus}` : ''}${e.t9Bonus ? ` · 联动加成 +¥${e.t9Bonus}` : ''}${e.unpaid ? ' · 没收到钱' : ''}</small></div>
           <em${e.unpaid ? ' class="rr-unpaid"' : ''}>${e.unpaid ? '未收 ¥' : '+¥'}${e.total}</em>
         </div>`).join('')}
       </div>
@@ -5686,20 +5693,20 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.2</span>
+      <span class="v2m-kicker">掌柜手册 · v9.3</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
     <div class="help-grid help-grid-9">
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e05a9a">🌍</span><b>8 · 开新城（环球航线）</b><p>点底部「环球」→ 选下一座城市 → 付盘缠开城：地球转一圈飞到新城，展示当地地标与招牌小吃，进店就有新的原料、作坊、加工品和菜式。8 城：曼谷 → 东京 → 开罗 → 巴黎 → 罗马 → 墨西哥城 → 悉尼 → 纽约。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#c22a1c">🏮</span><b>9 · 庙会夜市（限时活动）</b><p>每 45 分钟（开 20 分钟、歇 25 分钟）小镇会开办一场「庙会夜市」：活动期间街坊单 / 贵客单盘缠 +50%、作坊制作速度 ×2，小镇上空灯笼升起，顶部显示倒计时。鲜货备料 +8%～+22% 的堂食加价也别忘了用。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#c22a1c">🏮</span><b>9 · 庙会夜市（限时活动）</b><p>每 45 分钟（开 20 分钟、歇 25 分钟）小镇会开办一场「庙会夜市」：活动期间街坊单 / 贵客单盘缠 +50%、作坊制作速度 ×2、<b>3D 后厨堂食售价 +20%</b>；小镇上空灯笼升起，顶部倒计时条写明三项加成，后厨 HUD 也会挂出「🏮 庙会夜市 +20%」。节庆里交订单、进后厨掌勺还能拿「赶集达人」「夜市掌勺」两枚成就。</p></div>
     </div>
     <div class="help-traits">
       <b>9 种食客脾性</b>
@@ -6662,6 +6669,7 @@ function v3HudHtml(day) {
       <b id="kcClockText">${day.closed ? '打烊' : kcFmtTime(remain)}</b>
     </div>
     <div class="v3-hud-right">
+      <div class="v3-t9chip" id="kcT9Chip" style="display:none"></div>
       <div class="v2-coins sm v3-coins"><i class="coin-3d">¥</i><b id="kcCoins">${P.coins}</b></div>
       <div class="v3-combo ${P.combo >= 2 ? 'on' : ''}" id="kcCombo">🔥×${P.combo}</div>
       <button class="v3-snd" data-action="toggle-sound" aria-label="音乐与音效开关">${P.sound ? '🔊' : '🔇'}</button>
@@ -8117,6 +8125,10 @@ function k4ServeToken(id) {
   const combo = P.combo;
   const comboBonus = combo >= 2 ? Math.round(base * Math.min(combo, 10) * 0.02 * (1 + 0.10 * upLvl('sign'))) : 0;
   const total = base + tip + comboBonus;
+  // v9.3 三线联动：把这一单吃到的「备料鲜货 / 庙会夜市」加成算清楚，记进流水与结算页
+  let t9info = { pct: 0, supplyPct: 0, festPct: 0, supplyLeft: 0, fest: '', festLeft: 0 };
+  try { if (typeof T9 !== 'undefined' && T9.kitchenBonusInfo) t9info = T9.kitchenBonusInfo(); } catch (er) {}
+  const t9Bonus = t9info.pct > 0 ? Math.round(base - base / (1 + t9info.pct)) : 0;
   // v5：上菜不再直接入账——铜钱落在柜台上，要亲手点收（或靠跑堂软鞋自动收）
   P.served += 1;
   P.bestCombo = Math.max(P.bestCombo || 0, combo);
@@ -8132,6 +8144,7 @@ function k4ServeToken(id) {
     dishId: dish.id, dishName: dish.name, dishArt: dish.art, customerId: order.customer.id, customer: order.customer,
     customerName: order.customer.name, customerEmoji: order.customer.emoji, rating,
     score: Math.round(quality * 100), tone, total, base, tip, comboBonus, combo,
+    t9Pct: Math.round(t9info.pct * 100), t9Bonus, t9SupplyPct: Math.round(t9info.supplyPct * 100), t9FestPct: Math.round(t9info.festPct * 100),
     paid: false, unpaid: false, payMode: (order.vip && order.vip.id === 'credit') ? 'credit' : 'till'
   };
   day.log.push(entry); day.billed += total; day.served += 1;
@@ -8645,10 +8658,29 @@ function viewCookHtml() {
 /* ============================================================
    实时循环与局部刷新
    ============================================================ */
+let k4T9ChipSig = '';
+function k4SyncT9Chip() {
+  const chip = document.getElementById('kcT9Chip'); if (!chip) return;
+  let info = { pct: 0, supplyPct: 0, festPct: 0, supplyLeft: 0, fest: '', festLeft: 0 };
+  try { if (typeof T9 !== 'undefined' && T9.kitchenBonusInfo) info = T9.kitchenBonusInfo(); } catch (er) {}
+  if (!(info.pct > 0)) {
+    if (k4T9ChipSig !== 'off') { chip.style.display = 'none'; chip.innerHTML = ''; k4T9ChipSig = 'off'; }
+    return;
+  }
+  const parts = [];
+  if (info.supplyPct > 0) parts.push(`鲜货 +${Math.round(info.supplyPct * 100)}% · 剩 ${info.supplyLeft} 单`);
+  if (info.festPct > 0) { const mm = Math.floor(info.festLeft / 60000), ss = Math.floor((info.festLeft % 60000) / 1000); parts.push(`🏮 ${info.fest} +${Math.round(info.festPct * 100)}% · ${mm}:${String(ss).padStart(2, '0')}`); }
+  const sig = parts.join('|');
+  if (sig === k4T9ChipSig) return;
+  k4T9ChipSig = sig;
+  chip.innerHTML = `<i>🔗</i><b>堂食加价 +${Math.round(info.pct * 100)}%</b><small>${parts.join(' ｜ ')}</small>`;
+  chip.style.display = '';
+}
 function k4Sync() {
   const day = ui.day; if (!day || ui.serve) return;
   const clock = day.clock;
   kcSyncHud();
+  k4SyncT9Chip();
   for (const slot of day.slots) {
     if (!slot) continue;
     const pct = clamp((slot.deadline - clock) / slot.patience * 100, 0, 100);
@@ -9069,20 +9101,20 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.2</span>
+      <span class="v2m-kicker">掌柜手册 · v9.3</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
     <div class="help-grid help-grid-9">
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e05a9a">🌍</span><b>8 · 开新城（环球航线）</b><p>点底部「环球」→ 选下一座城市 → 付盘缠开城：地球转一圈飞到新城，展示当地地标与招牌小吃，进店就有新的原料、作坊、加工品和菜式。8 城：曼谷 → 东京 → 开罗 → 巴黎 → 罗马 → 墨西哥城 → 悉尼 → 纽约。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#c22a1c">🏮</span><b>9 · 庙会夜市（限时活动）</b><p>每 45 分钟（开 20 分钟、歇 25 分钟）小镇会开办一场「庙会夜市」：活动期间街坊单 / 贵客单盘缠 +50%、作坊制作速度 ×2，小镇上空灯笼升起，顶部显示倒计时。鲜货备料 +8%～+22% 的堂食加价也别忘了用。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#c22a1c">🏮</span><b>9 · 庙会夜市（限时活动）</b><p>每 45 分钟（开 20 分钟、歇 25 分钟）小镇会开办一场「庙会夜市」：活动期间街坊单 / 贵客单盘缠 +50%、作坊制作速度 ×2、<b>3D 后厨堂食售价 +20%</b>；小镇上空灯笼升起，顶部倒计时条写明三项加成，后厨 HUD 也会挂出「🏮 庙会夜市 +20%」。节庆里交订单、进后厨掌勺还能拿「赶集达人」「夜市掌勺」两枚成就。</p></div>
     </div>
     <div class="help-traits">
       <b>9 种食客脾性</b>
@@ -10917,6 +10949,7 @@ const T9_FEST = {
   gapMs: 25 * 60000,     // 两场之间歇 25 分钟（每 45 分钟一场）
   orderPct: 50,          // 节庆期间：街坊单 / 贵客单盘缠 +50%
   facSpeed: 2,           // 节庆期间：作坊制作速度 ×2
+  kitchenPct: 20,        // v9.3：节庆期间 3D 后厨堂食售价 +20%（app.js basePrice 读 T9.kitchenMult）
   names: ['庙会夜市', '湖畔灯会', '街头美食节', '丰收集市', '花灯游园会', '环球小吃节', '月光茶会', '灯笼市集']
 };
 
@@ -11011,7 +11044,9 @@ const T9_ACHIEVEMENTS = [
   { id: 'a12', name: '博物馆奇妙夜', icon: '🏛️', desc: '博物馆收藏 3 件文物', check: s => s.artifacts >= 3, reward: { coins: 600 } },
   { id: 'a13', name: '鲜货满堂', icon: '🍱', desc: '累计使用 5 次鲜货备料', check: s => s.supplies >= 5, reward: { coins: 300 } },
   { id: 'a14', name: '环球大亨', icon: '🌍', desc: '累计赚取 10000 盘缠', check: s => P.totalEarned >= 10000, reward: { coins: 888, mats: { nail: 2 } } },
-  { id: 'a15', name: '好房东', icon: '💰', desc: '累计向镇民收租 300 盘缠', check: s => s.rent >= 300, reward: { coins: 360, mats: { wood: 2 } } }
+  { id: 'a15', name: '好房东', icon: '💰', desc: '累计向镇民收租 300 盘缠', check: s => s.rent >= 300, reward: { coins: 360, mats: { wood: 2 } } },
+  { id: 'a16', name: '赶集达人', icon: '🏮', desc: '庙会夜市期间交付 10 单街坊订单', check: s => (s.festOrders || 0) >= 10, reward: { coins: 380, mats: { wood: 2 } } },
+  { id: 'a17', name: '夜市掌勺', icon: '🍳', desc: '庙会夜市期间后厨堂食完成 5 单', check: s => (s.festServed || 0) >= 5, reward: { coins: 320, mats: { brick: 1 } } }
 ];
 
 /* 街坊订单的闲聊话术（按订单类型抽） */
@@ -11072,7 +11107,7 @@ const T9_GUIDE = [
 
   /* ---------- 存档根 / 单城小镇 ---------- */
   T9.root = function () {
-    const fresh = { xp: 0, mats: { wood: 0, brick: 0, steel: 0, nail: 0 }, towns: {}, seenServed: Math.max(0, Number(typeof P !== 'undefined' ? P.served : 0) || 0), stats: { harvests: 0, crafts: 0, orders: 0, trains: 0, flights: 0, airServed: 0, built: 0, digs: 0, trades: 0, zooCoins: 0, supplies: 0, animals: 0, artifacts: 0, plants: 0, rent: 0 }, claimed: [], guide: { i: 0 }, plane: { lvl: 1, up: { oven: 0, cart: 0, charm: 0, tip: 0 }, flights: 0, bestScore: 0, bestCombo: 0, lastDest: '' } };
+    const fresh = { xp: 0, mats: { wood: 0, brick: 0, steel: 0, nail: 0 }, towns: {}, seenServed: Math.max(0, Number(typeof P !== 'undefined' ? P.served : 0) || 0), stats: { harvests: 0, crafts: 0, orders: 0, trains: 0, flights: 0, airServed: 0, built: 0, digs: 0, trades: 0, zooCoins: 0, supplies: 0, animals: 0, artifacts: 0, plants: 0, rent: 0, festOrders: 0, festServed: 0 }, claimed: [], guide: { i: 0 }, plane: { lvl: 1, up: { oven: 0, cart: 0, charm: 0, tip: 0 }, flights: 0, bestScore: 0, bestCombo: 0, lastDest: '' } };
     if (!P.t9 || typeof P.t9 !== 'object') {
       P.t9 = fresh;
       // v9 小镇开张红包：新老掌柜第一次进小镇都送一笔本钱，买种子、起步经营
@@ -11241,6 +11276,19 @@ const T9_GUIDE = [
     return { active, name, left: active ? T9_FEST.durMs - t : 0, nextIn: active ? 0 : C - t, orderPct: active ? T9_FEST.orderPct : 0, facSpeed: active ? T9_FEST.facSpeed : 1, key: k };
   };
 
+  /* ---------- v9.3 后厨联动：备料鲜货 + 庙会夜市 都按比例加进堂食售价（app.js basePrice 调 T9.kitchenMult） ---------- */
+  T9.kitchenBonusInfo = function (now) {
+    try {
+      const supplyPct = T9.supplyPct();
+      const f = T9.fest(now);
+      const festPct = f.active ? (Number(T9_FEST.kitchenPct) || 0) / 100 : 0;
+      let supplyLeft = 0;
+      try { const town = P.t9.towns[P.currentCity]; supplyLeft = (town && town.supply && Number(town.supply.orders)) || 0; } catch (e) {}
+      return { supplyPct, festPct, pct: supplyPct + festPct, supplyLeft, fest: f.active ? f.name : '', festLeft: f.active ? f.left : 0 };
+    } catch (e) { return { supplyPct: 0, festPct: 0, pct: 0, supplyLeft: 0, fest: '', festLeft: 0 }; }
+  };
+  T9.kitchenMult = function (now) { const i = T9.kitchenBonusInfo(now); return 1 + i.pct; };
+
   /* ---------- 订单生成 ---------- */
   T9.pool = function (town, cityId) {
     const c = T9_CITY[cityId] || T9_CITY[START_CITY];
@@ -11392,7 +11440,7 @@ const T9_GUIDE = [
           changed = true;
           if (!quiet) {
             try {
-              if (f.active) { sfx('unlock'); toast(`🏮「${f.name}」开张啦！20 分钟内订单盘缠 +${f.orderPct}%、作坊制作 ×${f.facSpeed}`, 'gold'); }
+              if (f.active) { sfx('unlock'); toast(`🏮「${f.name}」开张啦！20 分钟内订单 +${f.orderPct}%、作坊 ×${f.facSpeed}、后厨堂食 +${T9_FEST.kitchenPct}%`, 'gold'); }
               else { sfx('click'); toast(`「${f.name}」散场了，下一场 ${Math.max(1, Math.ceil(f.nextIn / 60000))} 分钟后开张`, ''); }
             } catch (er) {}
           }
@@ -11410,6 +11458,7 @@ const T9_GUIDE = [
     if (n > 0) {
       root.seenServed = served;
       T9.addXp(n * 8);
+      try { if (T9.fest().active) root.stats.festServed = (root.stats.festServed || 0) + n; } catch (er) {}
       const town = T9.curTown();
       if (town.supply && town.supply.orders > 0) {
         town.supply.orders = Math.max(0, town.supply.orders - n);
@@ -11921,7 +11970,7 @@ function t9SvgOrdersBoard() {
   }
   function festBandHtml() {
     const f = T9.fest();
-    return `<div class="t9-festband" data-festband role="status"><i>🏮</i><b data-festname>${f.name}</b><span>订单盘缠 +${T9_FEST.orderPct}% · 作坊制作 ×${T9_FEST.facSpeed}</span><em data-festleft>剩 ${Math.max(0, Math.ceil(f.left / 1000))} 秒</em></div>`;
+    return `<div class="t9-festband" data-festband role="status"><i>🏮</i><b data-festname>${f.name}</b><span>订单 +${T9_FEST.orderPct}% · 作坊 ×${T9_FEST.facSpeed} · 堂食 +${T9_FEST.kitchenPct}%</span><em data-festleft>剩 ${Math.max(0, Math.ceil(f.left / 1000))} 秒</em></div>`;
   }
   T9.worldInner = function (city, town, lv, info, now, dish, price) {
     return `${t9BackdropSvg(city)}${festDecoHtml()}<div class="t9-stage" id="t9Stage">${stageHtml(city, town, lv, now, dish, price)}</div>`;
@@ -12882,7 +12931,7 @@ function t9SvgOrdersBoard() {
     T9.takeGoods(town, o.items);
     const bonus = T9.orderBonus(town); const coins = Math.round(o.coins * bonus.mult);
     T9.addCoins(coins); T9.addXp(o.xp); const got = o.mat ? T9.addMats({ [o.mat]: 1 }) : [];
-    const root = T9.root(); root.stats.orders = (root.stats.orders || 0) + 1;
+    const root = T9.root(); root.stats.orders = (root.stats.orders || 0) + 1; try { if (T9.fest().active) root.stats.festOrders = (root.stats.festOrders || 0) + 1; } catch (er) {}
     if (!quiet) { try { toast(`交付成功：+¥${coins}、+${o.xp} 经验${got.length ? '、' + fmtMats(got) : ''}`, 'gold'); sfx('coin'); } catch (er) {} }
     town.orders[idx] = T9.genOrder(town, P.currentCity);
     return true;
@@ -13631,7 +13680,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.2 · 环球小镇 · 庙会夜市 + 掌柜指引 + 镇民房租 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.3 · 环球小镇 · 庙会夜市 + 三线联动 + 掌柜指引 + 镇民房租 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
