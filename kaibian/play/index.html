@@ -1368,6 +1368,225 @@ body.in-cook{background:#17110d;overflow:hidden}
   .heat-labels{width:94%}
 }
 
+/* ============================================================
+   v1.3 动效衔接与画风升级
+   ============================================================ */
+@keyframes viewIn{0%{opacity:0;transform:translateY(12px) scale(.992)}100%{opacity:1;transform:none}}
+@keyframes kitchenIn{0%{opacity:.55;transform:scale(1.018)}100%{opacity:1;transform:none}}
+@keyframes kitchenInnerIn{0%{opacity:0;transform:translateY(12px) scale(.994)}100%{opacity:1;transform:none}}
+@keyframes stageIn{0%{opacity:0;transform:translateX(26px) scale(.985)}100%{opacity:1;transform:none}}
+@keyframes stageOut{0%{opacity:1;transform:none;filter:blur(0)}100%{opacity:0;transform:translateX(-24px) scale(.985);filter:blur(1.5px)}}
+@keyframes custStageIn{0%{opacity:0;transform:translateY(14px) scale(.98)}100%{opacity:1;transform:none}}
+@keyframes ticketSwap{0%{opacity:0;transform:translateX(10px)}100%{opacity:1;transform:none}}
+@keyframes resultCardIn{0%{opacity:0;transform:translateY(22px) scale(.975)}100%{opacity:1;transform:none}}
+@keyframes resultArtPop{0%{opacity:0;transform:scale(.78) rotate(-6deg)}65%{opacity:1;transform:scale(1.04) rotate(1deg)}100%{opacity:1;transform:none}}
+@keyframes sealStamp{0%{opacity:0;transform:rotate(7deg) scale(1.8)}60%{opacity:1;transform:rotate(4deg) scale(.93)}100%{opacity:1;transform:rotate(7deg) scale(1)}}
+@keyframes statIn{0%{opacity:0;transform:translateY(10px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes rowIn{0%{opacity:0;transform:translateX(16px)}100%{opacity:1;transform:none}}
+@keyframes payIn{0%{opacity:0;transform:translateY(10px)}100%{opacity:1;transform:none}}
+@keyframes globeOut{0%{opacity:1;transform:scale(1);filter:blur(0)}100%{opacity:0;transform:scale(1.14);filter:blur(5px)}}
+@keyframes revealSceneIn{0%{opacity:0;transform:scale(1.045)}100%{opacity:1;transform:none}}
+@keyframes revealDishIn{0%{opacity:0;transform:translateY(14px) scale(.97)}100%{opacity:1;transform:none}}
+@keyframes flashRing{0%{opacity:.85;transform:scale(.92)}100%{opacity:0;transform:scale(1.14)}}
+@keyframes burstRays{to{transform:translate(-50%,-50%) rotate(360deg)}}
+@keyframes burstOut{0%{opacity:1;transform:none;filter:blur(0)}100%{opacity:0;transform:translateY(-14px) scale(.97);filter:blur(2px)}}
+@keyframes ribbonIn{0%{opacity:0;transform:translateY(8px) scale(.9)}100%{opacity:1;transform:none}}
+@keyframes burstAvatarIn{0%{opacity:0;transform:translateX(-18px) scale(.8)}65%{opacity:1;transform:translateX(2px) scale(1.05)}100%{opacity:1;transform:none}}
+@keyframes avatarHappy{0%{transform:scale(1)}40%{transform:scale(1.14) rotate(-4deg)}100%{transform:scale(1)}}
+@keyframes servePlateIn{0%{opacity:0;transform:scale(.68) rotate(-8deg)}60%{opacity:1;transform:scale(1.04) rotate(2deg)}100%{opacity:1;transform:none}}
+@keyframes flameGlow{0%,100%{opacity:.6;transform:scaleX(.94)}50%{opacity:1;transform:scaleX(1.06)}}
+
+/* 1. 场景/工位/顾客衔接 */
+#app > .app-main:not(.view-cook),#app > .title-screen{animation:viewIn .42s cubic-bezier(.22,.8,.25,1) both}
+.kitchen.view-enter{animation:kitchenIn .52s cubic-bezier(.2,.75,.25,1) both}
+.kitchen.view-enter .k-inner{animation:kitchenInnerIn .5s cubic-bezier(.2,.75,.25,1) both}
+.kitchen.view-enter .ks,.kitchen.step-enter .ks,.kitchen.customer-enter .ks{animation:stageIn .44s cubic-bezier(.2,.8,.25,1) both}
+.kitchen.step-enter .k-bubble{animation:none}
+.kitchen.step-enter .k-ticket-step{animation:ticketSwap .34s var(--ease) both}
+.kitchen.customer-enter .k-cust-stage{animation:custStageIn .5s cubic-bezier(.2,.8,.25,1) both}
+.ks.ks-leaving{animation:stageOut .26s cubic-bezier(.4,0,.75,.35) .06s both !important;pointer-events:none}
+.k-flash::before{content:"";position:absolute;inset:-8px;border-radius:24px;border:2px solid rgba(231,178,77,.45);pointer-events:none;animation:flashRing .55s ease-out forwards}
+
+/* 2. 窗景与后厨氛围 */
+.k-window{z-index:1;overflow:visible}
+.k-window .city-scene{filter:brightness(.95) saturate(1.06) contrast(1.03);transform:scale(1.035)}
+.k-window::after{background:linear-gradient(180deg,rgba(12,9,7,.42),rgba(12,9,7,.1) 34%,rgba(28,18,11,.48) 80%,#241710 100%)}
+.k-window::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(112deg,rgba(255,255,255,0) 18%,rgba(255,246,224,.07) 28%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 62%,rgba(255,244,216,.05) 70%,rgba(255,255,255,0) 80%);pointer-events:none}
+.k-mullion{position:absolute;z-index:3;pointer-events:none;background:linear-gradient(90deg,#2a170d,#6f4527 40%,#4a2b17 70%,#22120a);box-shadow:0 0 0 1px rgba(0,0,0,.45),0 0 14px rgba(0,0,0,.4)}
+.k-mullion.v{top:0;bottom:0;width:9px}
+.k-mullion.v.l{left:13%}
+.k-mullion.v.r{right:13%}
+.k-mullion.h{left:0;right:0;top:66%;height:8px;background:linear-gradient(180deg,#744a2a,#3d2413 60%,#23130a)}
+.k-sill{position:absolute;left:-2%;right:-2%;bottom:-4px;height:18px;z-index:4;border-radius:3px;background:linear-gradient(180deg,#8a5a35 0%,#5c3820 46%,#3a2111 100%);box-shadow:0 5px 0 #1d0f08,0 9px 14px rgba(0,0,0,.55),inset 0 1px 0 rgba(255,224,180,.45)}
+.k-sill::after{content:"";position:absolute;left:4%;right:4%;top:3px;height:2px;border-radius:2px;background:rgba(255,228,190,.22)}
+.k-wall{top:43%;z-index:0;background:
+  radial-gradient(ellipse at 50% 0,rgba(255,190,95,.24),transparent 56%),
+  repeating-linear-gradient(90deg,rgba(255,230,190,.035) 0 1px,transparent 1px 56px),
+  repeating-linear-gradient(0deg,rgba(255,230,190,.02) 0 1px,transparent 1px 44px),
+  linear-gradient(180deg,#332014,#1d120b 78%)}
+.k-lamps{z-index:2}
+.k-counter{border:3px solid #6b4325;background:linear-gradient(180deg,rgba(255,255,255,.5),transparent 16%),linear-gradient(180deg,#fbf1dc 0%,#f3e2c4 58%,#e8d1aa 100%);box-shadow:0 0 0 1px #241308,0 26px 46px -22px rgba(0,0,0,.9),inset 0 2px 0 rgba(255,246,226,.9),inset 0 -18px 34px rgba(110,70,35,.12)}
+
+/* 3. 工位材质：瓷砖备料龛 / 瓷碟料盘 / 铁锅火苗 / 木砧板 */
+.ks-vessel{background:
+  radial-gradient(ellipse at 50% 0%,rgba(255,219,152,.34),transparent 58%),
+  repeating-linear-gradient(0deg,rgba(120,80,40,.055) 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,rgba(120,80,40,.055) 0 1px,transparent 1px 28px),
+  radial-gradient(circle at 50% 44%,#fffaf0,#f1dfc2 80%);
+  border:1px solid rgba(110,72,38,.28);
+  box-shadow:inset 0 3px 12px rgba(96,62,28,.12),inset 0 0 0 4px rgba(255,251,240,.35)}
+.k-bin{border:3px solid #c79b65;background:linear-gradient(180deg,#fffaf0,#efdcc0);box-shadow:0 6px 0 #9e7445,0 12px 18px -12px rgba(70,40,15,.55),inset 0 0 0 2px rgba(255,248,232,.8);transition:transform .14s var(--ease),box-shadow .14s var(--ease),filter .15s}
+.k-bin::before{content:"";position:absolute;left:50%;top:36%;width:58px;height:58px;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle at 40% 32%,#fffdf8,#f2e4cb 68%,#e0c8a3 100%);box-shadow:inset 0 0 0 2px rgba(255,255,255,.9),inset 0 -4px 8px rgba(120,80,40,.16),0 5px 9px -5px rgba(70,40,15,.5);pointer-events:none;z-index:0}
+.k-bin:hover{filter:brightness(1.03);box-shadow:0 7px 0 #9e7445,0 14px 20px -12px rgba(70,40,15,.6),inset 0 0 0 2px rgba(255,248,232,.8)}
+.k-bin:active{transform:translateY(3px);box-shadow:0 3px 0 #9e7445,inset 0 0 0 2px rgba(255,248,232,.8)}
+.k-bin .k-bin-emoji{position:relative;z-index:1;font-size:32px}
+.k-bin strong{position:relative;z-index:1;color:#3b2818}
+.k-bin.done::after{content:"✓";position:absolute;right:6px;top:6px;z-index:3;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;background:var(--jade);color:#f7f2e2;font-size:11px;font-weight:900;box-shadow:0 2px 4px rgba(0,0,0,.2)}
+.k-bin.done::before{opacity:.5}
+.k-bins-build .k-bin::before{width:46px;height:46px;top:35%}
+.k-bins-build .k-bin .k-bin-emoji{font-size:26px}
+.k-bin-pip,.k-bin-minus{z-index:4}
+.wok-rig{width:min(66%,262px);isolation:isolate}
+.wok-rig::before{content:"";position:absolute;left:8%;right:8%;bottom:2%;height:22%;border-radius:50%;background:radial-gradient(ellipse,rgba(255,150,55,.7),rgba(255,110,40,.2) 55%,transparent 74%);filter:blur(5px);z-index:0;animation:flameGlow 1.8s ease-in-out infinite}
+.wok-rig::after{content:"";position:absolute;right:-7%;top:47%;width:36%;height:15px;border-radius:7px 12px 12px 7px;background:linear-gradient(180deg,#7a4a28,#3a2010 65%,#241208);box-shadow:0 5px 7px rgba(30,15,5,.45),inset 0 1px 0 rgba(255,214,168,.35);transform:rotate(16deg);z-index:0}
+.wok-steam{top:-4%;height:58%}
+.wok-steam i:nth-child(1){left:14%;animation-delay:.1s}
+.wok-steam i:nth-child(2){left:32%;animation-delay:.7s;height:56px}
+.wok-steam i:nth-child(3){left:50%;animation-delay:1.3s;height:62px}
+.wok-steam i:nth-child(4){left:68%;animation-delay:.45s;height:52px}
+.wok-steam i:nth-child(5){left:84%;animation-delay:1.05s}
+.heat-rig::before{content:"";position:absolute;left:50%;top:50%;width:min(70%,430px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:radial-gradient(circle,rgba(255,166,64,.28),rgba(255,150,50,.08) 46%,transparent 70%);pointer-events:none}
+.heat-pan{background:radial-gradient(circle at 44% 34%,#fffdf7 0%,#f8ead2 62%,#e7cca3 100%);box-shadow:inset 0 0 0 9px #fbf3e4,inset 0 0 0 12px rgba(140,85,35,.32),inset 0 -10px 20px rgba(150,95,40,.14),0 22px 30px -18px rgba(60,35,15,.6),0 0 0 12px rgba(255,246,228,.55),0 0 0 23px rgba(180,120,50,.14)}
+.swipe-board{background:
+  radial-gradient(ellipse at 50% 36%,rgba(255,238,205,.38),transparent 62%),
+  repeating-linear-gradient(90deg,rgba(110,65,25,.09) 0 2px,transparent 2px 15px),
+  repeating-linear-gradient(0deg,rgba(255,230,190,.05) 0 1px,transparent 1px 34px),
+  linear-gradient(180deg,#e5b981 0%,#d09c61 58%,#b98147 100%);
+  border:3px solid #7d4f2c;box-shadow:inset 0 2px 0 rgba(255,238,208,.55),inset 0 -10px 20px rgba(80,45,20,.28),0 16px 24px -18px rgba(60,35,15,.6)}
+.swipe-board::before{inset:11px;border:2px dashed rgba(255,241,215,.4);border-radius:10px}
+.swipe-dish{filter:drop-shadow(0 18px 16px rgba(50,25,8,.45))}
+.swipe-tool{filter:drop-shadow(0 7px 7px rgba(40,20,8,.5))}
+.swipe-particle{color:#fff8e6;text-shadow:0 2px 0 #9a3c2a,0 0 10px rgba(255,214,140,.7)}
+
+/* 4. 上菜与爆发结算 */
+.serve-plate{animation:servePlateIn .55s cubic-bezier(.2,.85,.25,1) both,serveFloat 2.4s .55s ease-in-out infinite}
+.serve-dish.grabbing .serve-plate,.serve-dish.served .serve-plate{animation:none}
+.serve-dish.served{animation:serveFly .42s cubic-bezier(.3,.7,.35,1) forwards}
+@keyframes serveFly{0%{transform:translate(0,0) scale(1);opacity:1}70%{transform:translate(84px,-108px) scale(.62) rotate(8deg);opacity:.85}100%{transform:translate(104px,-124px) scale(.45) rotate(10deg);opacity:0}}
+.ks-serve-zone.served-zone .serve-path i{animation-duration:.28s}
+.ks-serve-zone.served-zone .serve-avatar{animation:avatarHappy .42s var(--ease)}
+.burst-kitchen .k-window .city-scene{filter:brightness(.82) saturate(1.02) blur(1px);transform:scale(1.06)}
+.burst-kitchen .k-back::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 48%,rgba(48,26,10,.1),rgba(12,8,5,.62) 78%);pointer-events:none}
+.burst-stage{position:relative;isolation:isolate;gap:9px}
+.burst-rays{position:absolute;left:50%;top:50%;width:min(120vw,1000px);aspect-ratio:1;transform:translate(-50%,-50%);z-index:0;pointer-events:none;background:repeating-conic-gradient(from 0deg,rgba(255,206,120,.16) 0deg 7deg,transparent 7deg 20deg);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 26%,transparent 64%);mask-image:radial-gradient(circle,rgba(0,0,0,.95) 0%,rgba(0,0,0,.6) 26%,transparent 64%);animation:burstRays 22s linear infinite}
+.burst-rays::after{content:"";position:absolute;inset:22%;border-radius:50%;background:radial-gradient(circle,rgba(255,204,118,.32),rgba(255,170,70,.08) 46%,transparent 70%);filter:blur(6px)}
+.burst-coins{top:45%;z-index:5}
+.burst-coins span{width:28px;height:28px;font-size:13px;animation-duration:1.45s;animation-delay:calc(var(--i)*.035s + .08s)}
+.burst-coins span:nth-child(3n){width:24px;height:24px;font-size:11px}
+.burst-coins span:nth-child(4n+1){width:32px;height:32px;font-size:14px}
+.burst-avatar{animation:burstAvatarIn .5s cubic-bezier(.2,.85,.25,1) both,custBob 1.9s .5s ease-in-out infinite}
+.burst-bubble{animation:bubbleIn .42s var(--ease) .05s both}
+.burst-ribbon{display:inline-flex;align-items:center;gap:8px;padding:4px 16px;border-radius:99px;background:linear-gradient(180deg,#f8d788,#d99a35);color:#4a2a08;font-family:var(--font-serif);font-weight:900;font-size:14px;letter-spacing:.14em;box-shadow:0 8px 16px -8px rgba(0,0,0,.7),inset 0 1px 0 rgba(255,244,210,.7);z-index:2;animation:ribbonIn .46s var(--ease) .08s both}
+.burst-ribbon i{font-style:normal;font-size:12px;opacity:.8}
+.burst-dish{width:min(27vh,220px);filter:drop-shadow(0 26px 22px rgba(0,0,0,.6));position:relative;z-index:2;isolation:isolate;animation:burstDish .62s cubic-bezier(.2,.85,.25,1) both}
+.burst-dish::before{content:"";position:absolute;inset:-18%;border-radius:50%;background:radial-gradient(circle,rgba(255,225,160,.32),rgba(255,200,110,.08) 52%,transparent 70%);z-index:-1}
+.burst-dish::after{content:"";position:absolute;left:6%;right:6%;bottom:-8%;height:16%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.5),transparent 70%);z-index:-1;filter:blur(3px)}
+.burst-dish .dish-svg{position:relative;z-index:1;width:100%;height:auto}
+.burst-meta{z-index:2;padding:5px 13px;border-radius:99px;background:rgba(20,14,10,.58);border:1px solid rgba(255,238,210,.18);text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.burst-next{z-index:2}
+.burst-leave{animation:burstOut .3s cubic-bezier(.45,0,.7,.35) both;pointer-events:none}
+.burst-leaving .k-back{filter:blur(1.5px) brightness(.75);opacity:.8;transition:filter .3s,opacity .3s}
+
+/* 5. 打烊账本入场 */
+.view-result .result-card{animation:resultCardIn .55s cubic-bezier(.2,.8,.25,1) both}
+.view-result .result-art{animation:resultArtPop .7s cubic-bezier(.2,.85,.25,1) both,floaty 5s .7s ease-in-out infinite}
+.view-result .rating-seal{animation:sealStamp .5s cubic-bezier(.2,.9,.3,1.15) .32s both}
+.view-result .day-stats>div{animation:statIn .42s var(--ease) both}
+.view-result .day-stats>div:nth-child(1){animation-delay:.14s}
+.view-result .day-stats>div:nth-child(2){animation-delay:.21s}
+.view-result .day-stats>div:nth-child(3){animation-delay:.28s}
+.view-result .day-stats>div:nth-child(4){animation-delay:.35s}
+.view-result .day-log-row{animation:rowIn .4s var(--ease) both;animation-delay:calc(.2s + var(--ri,0)*.07s)}
+.view-result .pay-box{animation:payIn .45s var(--ease) .42s both}
+.view-result .unlock-ready,.view-result .result-actions{animation:payIn .45s var(--ease) .5s both}
+
+/* 6. 开城过场衔接 */
+.globe-stage.globe-leaving{animation:globeOut .36s cubic-bezier(.45,0,.75,.4) both}
+.reveal-panel{animation:revealUp .5s var(--ease) both}
+.reveal-head{animation:revealUp .55s var(--ease) .02s both}
+.reveal-scene{animation:revealSceneIn .68s var(--ease) .06s both}
+.reveal-dish{animation:revealDishIn .5s var(--ease) both}
+.reveal-dish:nth-child(2){animation-delay:.1s}
+.reveal-actions{animation:revealDishIn .5s var(--ease) .2s both}
+
+@media (max-width:720px){
+  .k-counter{border-width:2px}
+  .k-mullion.v{width:6px}
+  .k-mullion.v.l{left:9%}
+  .k-mullion.v.r{right:9%}
+  .k-mullion.h{height:6px;top:70%}
+  .k-sill{height:13px;bottom:-3px}
+  .k-bin{padding:5px 4px;border-width:2px;box-shadow:0 3px 0 #9e7445,0 7px 11px -8px rgba(70,40,15,.5),inset 0 0 0 2px rgba(255,248,232,.8)}
+  .k-bin::before{width:42px;height:42px;top:34%}
+  .k-bin .k-bin-emoji{font-size:23px}
+  .k-bins-build .k-bin::before{width:34px;height:34px;top:33%}
+  .k-bins-build .k-bin .k-bin-emoji{font-size:21px}
+  .wok-rig{width:auto}
+  .burst-stage{gap:7px}
+  .burst-dish{width:min(24vh,168px)}
+  .burst-rays{width:150vw}
+  .burst-ribbon{font-size:12px;padding:3px 12px}
+  .view-result .result-art{width:min(56%,270px)}
+}
+
+/* v1.3 细节微调 */
+.ks-timing-body{padding:8px 10px 6px;border-radius:16px;border:1px solid rgba(110,72,38,.22);box-shadow:inset 0 2px 12px rgba(96,62,28,.1),inset 0 0 0 4px rgba(255,251,240,.3);background:
+  radial-gradient(ellipse at 50% 46%,rgba(255,222,158,.42),transparent 56%),
+  repeating-linear-gradient(0deg,rgba(120,80,40,.045) 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,rgba(120,80,40,.045) 0 1px,transparent 1px 28px),
+  radial-gradient(circle at 50% 46%,#fffaf0,#f2e1c5 86%)}
+.heat-rig::before{z-index:0;background:radial-gradient(circle,rgba(255,170,65,.32),rgba(255,130,40,.1) 44%,transparent 68%)}
+.heat-ring{z-index:1}
+.ks-serve-zone{border:1px solid rgba(110,72,38,.22);box-shadow:inset 0 2px 12px rgba(96,62,28,.08),inset 0 0 0 4px rgba(255,251,240,.3);background:
+  radial-gradient(circle at 33% 52%,rgba(255,224,160,.5),transparent 34%),
+  radial-gradient(circle at 73% 52%,rgba(255,224,160,.26),transparent 30%),
+  repeating-linear-gradient(0deg,rgba(120,80,40,.045) 0 1px,transparent 1px 28px),
+  repeating-linear-gradient(90deg,rgba(120,80,40,.045) 0 1px,transparent 1px 28px),
+  linear-gradient(180deg,#fff9ec,#efdcc0)}
+.serve-path i{height:4px;background:repeating-linear-gradient(90deg,rgba(150,92,34,.62) 0 8px,transparent 8px 16px)}
+.k-bin .k-bin-emoji{font-size:34px}
+.k-bins-build .k-bin::before{width:50px;height:50px;top:36%}
+.k-bins-build .k-bin .k-bin-emoji{font-size:30px}
+.burst-coins{top:51%}
+.burst-coins span{animation-duration:1.65s;animation-delay:calc(var(--i)*.03s)}
+.view-result .result-card{animation-duration:.46s}
+.view-result .day-stats>div:nth-child(1){animation-delay:.06s}
+.view-result .day-stats>div:nth-child(2){animation-delay:.12s}
+.view-result .day-stats>div:nth-child(3){animation-delay:.18s}
+.view-result .day-stats>div:nth-child(4){animation-delay:.24s}
+.view-result .day-log-row{animation-duration:.36s;animation-delay:calc(.1s + var(--ri,0)*.05s)}
+.view-result .pay-box{animation-delay:.26s;animation-duration:.4s}
+.view-result .unlock-ready,.view-result .result-actions{animation-delay:.32s;animation-duration:.4s}
+@media (max-width:720px){
+  .k-bin::before{width:46px;height:46px}
+  .k-bin .k-bin-emoji{font-size:27px}
+  .k-bins-build .k-bin::before{width:38px;height:38px;top:34%}
+  .k-bins-build .k-bin .k-bin-emoji{font-size:24px}
+  .ks-timing-body{padding:6px 6px 4px;border-radius:12px}
+  .ks-serve-zone{border-radius:12px}
+}
+
+/* v1.3 料盘比例与爆发页层级微调 */
+.k-bins-seq .k-bin::before{width:min(32%,74px);height:auto;aspect-ratio:1;top:36%}
+.k-bins-seq .k-bin .k-bin-emoji{font-size:clamp(30px,3.2vw,40px)}
+.burst-coins{z-index:4}
+.burst-cust{z-index:6}
+.burst-ribbon{z-index:6}
+@media (max-width:720px){
+  .k-bins-seq .k-bin::before{width:min(34%,56px);top:35%}
+  .k-bins-seq .k-bin .k-bin-emoji{font-size:clamp(28px,7.2vw,34px)}
+}
+
 </style>
 </head>
 <body>
@@ -3762,7 +3981,7 @@ function viewCookHtml() {
     return `<div class="k-station ${state}"><i>${state === 'done' ? '✓' : i + 1}</i><span><b>${STATION_META[st.type].verb}</b><small>${st.title}</small></span></div>`;
   }).join('');
   return `<main class="app-main view-cook"><section class="kitchen" id="kitchen">
-    <div class="k-back"><div class="k-window">${sceneSvg(city.id, 'kitchen')}</div><div class="k-wall"></div><div class="k-lamps"><i></i><i></i><i></i></div></div>
+    <div class="k-back"><div class="k-window">${sceneSvg(city.id, 'kitchen')}<i class="k-mullion v l"></i><i class="k-mullion v r"></i><i class="k-mullion h"></i><b class="k-sill"></b></div><div class="k-wall"></div><div class="k-lamps"><i></i><i></i><i></i></div></div>
     <div class="k-inner">
       ${kitchenHudHtml(city, day)}
       <section class="k-customer">
@@ -3801,15 +4020,23 @@ function viewCookHtml() {
 }
 function viewServeBurstHtml() {
   const r = ui.serve, order = r.order, dish = r.dish, city = r.city, day = ui.day || { count: 0, earned: 0 };
-  return `<main class="app-main view-cook view-burst"><section class="kitchen burst-kitchen">
-    <div class="k-back"><div class="k-window">${sceneSvg(city.id, 'kitchen')}</div><div class="k-wall"></div><div class="k-lamps"><i></i><i></i><i></i></div></div>
+  const narrow = typeof window !== 'undefined' && window.innerWidth < 720;
+  const coinGap = narrow ? 21 : 26, coinBaseY = narrow ? -104 : -130;
+  const burstCoins = Array.from({ length: 14 }, (_, i) => {
+    const dx = Math.round((i - 6.5) * coinGap), dy = coinBaseY - (i % 4) * 30;
+    return `<span style="--i:${i};--dx:${dx}px;--dy:${dy}px">¥</span>`;
+  }).join('');
+  return `<main class="app-main view-cook view-burst"><section class="kitchen burst-kitchen" id="kitchen">
+    <div class="k-back"><div class="k-window">${sceneSvg(city.id, 'kitchen')}<i class="k-mullion v l"></i><i class="k-mullion v r"></i><i class="k-mullion h"></i><b class="k-sill"></b></div><div class="k-wall"></div><div class="k-lamps"><i></i><i></i><i></i></div></div>
     <div class="k-inner">
       ${kitchenHudHtml(city, day)}
       <div class="burst-stage">
-        <div class="burst-coins">${Array.from({ length: 10 }, (_, i) => `<span style="--i:${i}">¥</span>`).join('')}</div>
+        <div class="burst-rays" aria-hidden="true"></div>
+        <div class="burst-coins">${burstCoins}</div>
         <div class="burst-cust"><span class="burst-avatar" style="--av-color:${order.customer.color}">${order.customer.emoji}</span>
           <div class="burst-bubble"><b>${order.customer.name} ${vipTag(order.vip)}</b><p>“${r.reaction}”</p></div>
         </div>
+        <div class="burst-ribbon"><i>✦</i><span>上菜成功</span><i>✦</i></div>
         <div class="burst-dish">${dishSvg(dish.art)}</div>
         <div class="burst-stamp ${r.tone}"><span>${r.rating}</span><strong>${r.score}<small>分</small></strong><em>+￥${r.total}</em></div>
         <div class="burst-meta">${r.combo >= 2 ? `连击 ×${r.combo} · 连击奖励 +￥${r.comboBonus}` : '稳稳出餐'} · ${r.timeLabel}</div>
@@ -3863,7 +4090,7 @@ function viewResultHtml() {
           <div><span>平均评分</span><strong>${dayAvg}<small> 分</small></strong></div>
           <div><span>当前连击</span><strong>×${P.combo}</strong></div>
         </div>
-        <div class="day-log">${log.map((e, i) => `<div class="day-log-row ${e.tone}"><span class="dl-no">${i + 1}</span><span class="dl-emoji">${e.customerEmoji}</span><div class="dl-main"><b>${e.dishName}</b><small>${e.customerName} · ${e.rating} · ${e.score} 分</small></div><em>+￥${e.total}</em></div>`).join('')}</div>
+        <div class="day-log">${log.map((e, i) => `<div class="day-log-row ${e.tone}" style="--ri:${i}"><span class="dl-no">${i + 1}</span><span class="dl-emoji">${e.customerEmoji}</span><div class="dl-main"><b>${e.dishName}</b><small>${e.customerName} · ${e.rating} · ${e.score} 分</small></div><em>+￥${e.total}</em></div>`).join('')}</div>
         <div class="pay-box">
           <div class="pay-line"><span>今日营业额</span><b>+ ￥${dayEarned}</b></div>
           <div class="pay-line"><span>灶台口碑</span><b>${dayAvg >= 89 ? '街坊都在夸' : dayAvg >= 75 ? '客人吃得满意' : '还得再练练手'}</b></div>
@@ -4119,7 +4346,8 @@ function overlayHtml() {
 /* ============================================================
    渲染管线
    ============================================================ */
-function renderApp() {
+function renderApp(opts = {}) {
+  const anim = opts.anim || 'view';
   runAppCleanups();
   const app = $('#app');
   if (ui.view === 'title') {
@@ -4134,6 +4362,14 @@ function renderApp() {
   else if (ui.view === 'result') view = viewResultHtml();
   app.innerHTML = topbarHtml() + view;
   document.body.classList.toggle('in-cook', ui.view === 'cook');
+  if (ui.view === 'cook') {
+    const kitchen = $('#kitchen', app);
+    if (kitchen) {
+      if (anim === 'view') kitchen.classList.add('view-enter');
+      else if (anim === 'step') kitchen.classList.add('step-enter');
+      else if (anim === 'customer') kitchen.classList.add('customer-enter');
+    }
+  }
   if (ui.view === 'cook' && !ui.serve) mountCookStep();
 }
 function renderOverlay() {
@@ -4148,16 +4384,20 @@ function renderOverlay() {
   document.body.classList.add('no-scroll');
   mountOverlay();
 }
-function renderAll() { renderApp(); renderOverlay(); }
+function renderAll(opts = {}) { renderApp(opts); renderOverlay(); }
 function mountOverlay() {
   if (ui.overlay === 'cutscene' && ui.cutscene && ui.cutscene.phase === 'globe') {
     sfx('whoosh');
     const from = getCity(ui.cutscene.fromId), to = getCity(ui.cutscene.toId), cap = $('#cutCaption');
     addOverlayTimer(setTimeout(() => { if (cap) cap.textContent = `飞越「${to.region}」上空，航程约 ${fmtKm(flightKm(from, to))} 公里…`; }, 1150));
-    addOverlayTimer(setTimeout(() => { if (cap) cap.textContent = `前方到站 · ${to.name} · ${to.en}`; sfx('good'); }, 2380));
+    addOverlayTimer(setTimeout(() => { if (cap) cap.textContent = `前方到站 · ${to.name} · ${to.en}`; sfx('good'); }, 2320));
+    addOverlayTimer(setTimeout(() => {
+      const gs = document.querySelector('.globe-stage');
+      if (gs) gs.classList.add('globe-leaving');
+    }, 3120));
     addOverlayTimer(setTimeout(() => {
       if (ui.overlay === 'cutscene' && ui.cutscene && ui.cutscene.phase === 'globe') { ui.cutscene.phase = 'reveal'; renderOverlay(); }
-    }, 3600));
+    }, 3480));
   } else if (ui.overlay === 'cutscene' && ui.cutscene && ui.cutscene.phase === 'reveal') {
     if (!ui.cutscene.soundPlayed) { ui.cutscene.soundPlayed = true; sfx('unlock'); }
   }
@@ -4197,7 +4437,7 @@ function mountSequence(stage, step, order, dish) {
     </div>
     <div class="ks-body">
       <div class="ks-vessel" id="seqVessel">
-        <div class="wok-rig"><div class="wok-steam"><i></i><i></i><i></i></div><div class="wok-food">${dishSvg(dish.art)}</div><div class="wok-pan"></div></div>
+        <div class="wok-rig"><div class="wok-steam"><i></i><i></i><i></i><i></i><i></i></div><div class="wok-food">${dishSvg(dish.art)}</div><div class="wok-pan"></div></div>
         <div class="ks-vessel-cap"><b>锅中 · ${dish.name}</b><span>照着上面口诀，把料依次下锅；点错会扣分</span></div>
       </div>
       <div class="k-bins k-bins-seq" id="seqBins">${orderIdx.map(i => `<button class="k-bin" type="button" data-seq="${i}"><span class="k-bin-emoji">${seq[i].emoji}</span><strong>${seq[i].name}</strong><i class="k-bin-depth"></i></button>`).join('')}</div>
@@ -4508,7 +4748,8 @@ function mountServeStage(stage, order, dish) {
   function launch() {
     if (done) return; done = true; sfx('pop');
     el.classList.add('served'); el.style.transform = '';
-    addStepCleanup(setTimeout(() => { if (ui.session && ui.session.stage === 'serve') finishOrder(); }, 380));
+    const zone = el.closest('.ks-serve-zone'); if (zone) zone.classList.add('served-zone');
+    addStepCleanup(setTimeout(() => { if (ui.session && ui.session.stage === 'serve') finishOrder(); }, 430));
   }
   el.addEventListener('pointerdown', (e) => {
     if (done) return; dragging = true; sx = e.clientX; sy = e.clientY; dx = 0; dy = 0;
@@ -4583,7 +4824,10 @@ function completeStep(result) {
   if (!step || sess.locked) return; sess.locked = true;
   runStepCleanups();
   sess.results.push({ ...result, stepIndex: sess.stepIndex, stepTitle: step.title });
-  const stageEl = $('#stepStage'); if (stageEl) stageEl.classList.add('locked');
+  const stageEl = $('#stepStage'); if (stageEl) {
+    stageEl.classList.add('locked');
+    const ks = stageEl.querySelector('.ks'); if (ks) ks.classList.add('ks-leaving');
+  }
   showKitchenFlash(result);
   sfx(result.tone === 'perfect' ? 'perfect' : result.tone === 'good' ? 'good' : 'ok');
   if (result.tone === 'perfect' || result.tone === 'good') {
@@ -4595,8 +4839,8 @@ function completeStep(result) {
     if (ui.session !== sess) return;
     if (last) { sess.stage = 'serve'; sess.stepIndex = dish.steps.length; sess.locked = false; }
     else { sess.stepIndex++; sess.locked = false; }
-    renderApp();
-  }, 820);
+    renderApp({ anim: 'step' });
+  }, 600);
   addTimer(t);
 }
 function beginOrder(order) {
@@ -4604,7 +4848,7 @@ function beginOrder(order) {
   if (!ui.day) ui.day = { count: 0, earned: 0, log: [], startedAt: performance.now() };
   ui.session = { stepIndex: 0, results: [], startedAt: performance.now(), orderId: order.id, locked: false, stage: 'cook', heatPos: null };
   ui.view = 'cook'; ui.overlay = null;
-  renderAll(); window.scrollTo(0, 0); sfx('good');
+  renderAll({ anim: 'view' }); window.scrollTo(0, 0); sfx('good');
 }
 function nextCustomer() {
   if (ui.view !== 'cook' || !ui.day || ui.day.count >= DAY_ORDERS) return;
@@ -4612,7 +4856,7 @@ function nextCustomer() {
   const order = makeOrder(P.currentCity);
   ui.order = order;
   ui.session = { stepIndex: 0, results: [], startedAt: performance.now(), orderId: order.id, locked: false, stage: 'cook', heatPos: null };
-  renderAll(); window.scrollTo(0, 0);
+  renderAll({ anim: 'customer' }); window.scrollTo(0, 0);
 }
 function finishOrder() {
   const sess = ui.session, order = ui.order; if (!sess || !order) return;
@@ -4659,8 +4903,14 @@ function finishOrder() {
   save();
   if (day.count < DAY_ORDERS) {
     ui.serve = orderResult; ui.order = null; ui.session = null; ui.view = 'cook';
-    renderAll(); sfx('coin');
-    addTimer(setTimeout(() => { if (ui.view === 'cook' && ui.serve) nextCustomer(); }, 1750));
+    renderAll({ anim: 'view' }); sfx('coin');
+    addTimer(setTimeout(() => {
+      if (ui.view === 'cook' && ui.serve) {
+        const bs = document.querySelector('.burst-stage'); if (bs) bs.classList.add('burst-leave');
+        const kt = $('#kitchen'); if (kt) kt.classList.add('burst-leaving');
+      }
+    }, 1460));
+    addTimer(setTimeout(() => { if (ui.view === 'cook' && ui.serve) nextCustomer(); }, 1780));
   } else {
     const dayLog = day.log.slice();
     const dayAvg = Math.round(dayLog.reduce((a, e) => a + e.score, 0) / Math.max(1, dayLog.length));
@@ -4711,7 +4961,7 @@ function handleAction(action, el, e) {
     case 'start': startGame(); break;
     case 'close-overlay': closeOverlay(); break;
     case 'toggle-sound': {
-      P.sound = !P.sound; save(); renderApp();
+      P.sound = !P.sound; save(); renderApp({ anim: 'none' });
       if (P.sound) sfx('click');
       toast(P.sound ? '音效已开启' : '音效已关闭');
       break;
