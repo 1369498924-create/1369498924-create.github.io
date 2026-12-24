@@ -9626,21 +9626,30 @@ function v8Haptic(ms) {
   function buildFryer(w, d) {
     const g = new THREE.Group();
     const bw = w * 0.94, bd = Math.min(d * 0.86, w * 0.68), bh = 0.44;
-    const body = rboxMesh(bw, bh, bd, 0.055, M.steel()); body.position.y = bh / 2; g.add(body);
-    // 不锈钢包边 + 四角立柱
-    addBox(g, bw * 1.02, 0.045, bd * 1.03, M.steelDim(), 0, bh + 0.012, 0);
+    const body = rboxMesh(bw, bh, bd, 0.055, M.steelDim()); body.position.y = bh / 2; g.add(body);
+    // 顶部不锈钢台框：前后左右四块围边，中间留出油槽开口（v8.1 修复：不再用整块钢板把油面盖住）
+    const vw = bw * 0.74, vd = bd * 0.66;
+    {
+      const topY = bh + 0.012, topT = 0.05;
+      const fx = vw + 0.20, fz = vd + 0.20, outW = bw * 1.02, outD = bd * 1.03;
+      const fb = (outD - fz) / 2, fl = (outW - fx) / 2;
+      addBox(g, outW, topT, fb, M.steel(), 0, topY, fz / 2 + fb / 2);
+      addBox(g, outW, topT, fb, M.steel(), 0, topY, -fz / 2 - fb / 2);
+      addBox(g, fl, topT, fz, M.steel(), fx / 2 + fl / 2, topY, 0);
+      addBox(g, fl, topT, fz, M.steel(), -fx / 2 - fl / 2, topY, 0);
+    }
     for (const sx of [-1, 1]) for (const sz of [-1, 1]) addBox(g, 0.075, bh, 0.075, M.steelDim(), sx * (bw / 2 - 0.03), bh / 2, sz * (bd / 2 - 0.03));
-    // 油槽开口（四周内壁 + 黑底）
-    const vw = bw * 0.72, vd = bd * 0.62;
+    // 油槽开口（四周翻边 + 槽内壁）
     const rimY = bh + 0.036;
     addBox(g, vw + 0.10, 0.05, 0.06, M.steelDim(), 0, rimY, vd / 2 + 0.03);
     addBox(g, vw + 0.10, 0.05, 0.06, M.steelDim(), 0, rimY, -vd / 2 - 0.03);
     addBox(g, 0.06, 0.05, vd + 0.12, M.steelDim(), vw / 2 + 0.03, rimY, 0);
     addBox(g, 0.06, 0.05, vd + 0.12, M.steelDim(), -vw / 2 - 0.03, rimY, 0);
-    // 槽内壁
-    addBox(g, vw, 0.10, 0.02, M.steelDark(), 0, bh - 0.02, -vd / 2 + 0.01);
-    addBox(g, 0.02, 0.10, vd, M.steelDark(), vw / 2 - 0.01, bh - 0.02, 0);
-    addBox(g, 0.02, 0.10, vd, M.steelDark(), -vw / 2 + 0.01, bh - 0.02, 0);
+    // 油槽内衬：贴着机身顶面往上 7cm 的深色槽壁（油面嵌在机身上方的浅槽里，不会被机身顶板盖住）
+    addBox(g, vw, 0.07, 0.028, M.steelDark(), 0, bh + 0.035, -vd / 2 + 0.014);
+    addBox(g, vw, 0.07, 0.028, M.steelDark(), 0, bh + 0.035, vd / 2 - 0.014);
+    addBox(g, 0.028, 0.07, vd, M.steelDark(), vw / 2 - 0.014, bh + 0.035, 0);
+    addBox(g, 0.028, 0.07, vd, M.steelDark(), -vw / 2 + 0.014, bh + 0.035, 0);
     // 正面控制面板：黑条 + 两个旋钮 + 指示灯
     addBox(g, bw * 0.86, 0.115, 0.022, M.black(), 0, bh * 0.42, bd / 2 + 0.006);
     const knob1 = addCyl(g, 0.045, 0.045, 0.035, M.steelDim(), -bw * 0.28, bh * 0.42, bd / 2 + 0.03, 10); knob1.rotation.x = Math.PI / 2;
@@ -9651,7 +9660,7 @@ function v8Haptic(ms) {
     addBox(g, bw * 0.2, 0.03, 0.012, M.amberGlow(), bw * 0.08, bh * 0.42, bd / 2 + 0.02);
 
     // 油面（自定义着色器：沸腾的浪、气泡、泡沫，随火候变色）
-    const oilY = bh - 0.048;
+    const oilY = bh + 0.016;
     const oilUniforms = {
       uTime: { value: 0 }, uBoil: { value: 0.15 }, uFoam: { value: 0.2 },
       uColA: { value: COL.oil0a.clone() }, uColB: { value: COL.oil0b.clone() }
@@ -9682,17 +9691,17 @@ function v8Haptic(ms) {
           float edge = 1.0 - smoothstep(0.0, 0.17, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y)));
           col = mix(col, vec3(1.0, 0.86, 0.55), edge * uFoam * (0.45 + 0.35 * sin(uTime * 3.0 + uv.x * 17.0)));
           col *= mix(0.74, 1.0, smoothstep(0.0, 0.2, min(min(uv.x, 1.0 - uv.x), min(uv.y, 1.0 - uv.y))) + 0.2);
-          gl_FragColor = vec4(col, 0.88);
+          gl_FragColor = vec4(col, 0.84);
         }`
     });
-    const oil = new THREE.Mesh(new THREE.PlaneGeometry(vw - 0.03, vd - 0.03), oilMat);
+    const oil = new THREE.Mesh(new THREE.PlaneGeometry(vw - 0.006, vd - 0.006), oilMat);
     oil.rotation.x = -Math.PI / 2; oil.position.y = oilY; oil.renderOrder = 6; g.add(oil);
-    // 槽底暗影（油下面的深色底）
-    addBox(g, vw, 0.02, vd, M.darkVoid(), 0, oilY - 0.12, 0);
+    // 槽底（油面下面的深色底，紧贴机身顶面，只比油面低 4 毫米）
+    addBox(g, vw - 0.004, 0.012, vd - 0.004, M.darkVoid(), 0, bh + 0.006, 0);
 
     // 炸篮（金属丝框 + 长柄）
     const basket = new THREE.Group();
-    const iw = vw * 0.76, id = vd * 0.72, ibh = 0.17, br = 0.011, wire = M.steelDim();
+    const iw = vw * 0.88, id = vd * 0.84, ibh = 0.17, br = 0.012, wire = M.steel();
     const hw = iw / 2, hd = id / 2;
     addBar(basket, V3(-hw, ibh, -hd), V3(hw, ibh, -hd), br, wire);
     addBar(basket, V3(-hw, ibh, hd), V3(hw, ibh, hd), br, wire);
@@ -9707,11 +9716,11 @@ function v8Haptic(ms) {
     addBar(basket, V3(hw, ibh, -hd), V3(hw + bd * 0.55, ibh + 0.30, -hd - 0.03), 0.019, M.steel());
     const grip = addBar(basket, V3(hw + bd * 0.55, ibh + 0.30, -hd - 0.03), V3(hw + bd * 0.55 + 0.26, ibh + 0.30 + 0.19, -hd - 0.03), 0.034, M.woodDark());
     // 炸篮里的薯条（实例化，每根单独变色）
-    const NF = 44;
-    const fries = new THREE.InstancedMesh(new THREE.BoxGeometry(0.052, 0.052, iw * 0.42), new THREE.MeshLambertMaterial({ color: 0xffffff }), NF);
+    const NF = 56;
+    const fries = new THREE.InstancedMesh(new THREE.BoxGeometry(0.056, 0.056, iw * 0.34), new THREE.MeshLambertMaterial({ color: 0xffffff }), NF);
     const fr = rng(20261224); const dummy = new THREE.Object3D();
     for (let i = 0; i < NF; i++) {
-      dummy.position.set((fr() - 0.5) * (iw - 0.1), 0.035 + (i % 3) * 0.012, (fr() - 0.5) * (id - 0.1));
+      dummy.position.set((fr() - 0.5) * (iw - 0.1), 0.065 + (i % 3) * 0.02, (fr() - 0.5) * (id - 0.1));
       dummy.rotation.set(0, fr() * Math.PI, 0);
       dummy.updateMatrix(); fries.setMatrixAt(i, dummy.matrix);
       fries.setColorAt(i, COL.fryRaw);
@@ -9746,7 +9755,7 @@ function v8Haptic(ms) {
         _c2.copy(COL.oil0b).lerp(COL.oil1b, sstep(0, 0.8, a)).lerp(COL.oil2b, sstep(0.05, 0.95, b));
         oilUniforms.uColA.value.copy(_c1); oilUniforms.uColB.value.copy(_c2);
         // 炸篮升降 + 轻晃
-        const targetY = o ? (oilY - 0.135 + Math.sin(t * 2.6) * 0.022) : (oilY + 0.17 + Math.sin(t * 1.4) * 0.012);
+        const targetY = o ? (oilY - 0.02 + Math.sin(t * 2.6) * 0.012) : (oilY + 0.075 + Math.sin(t * 1.4) * 0.010);
         basket.position.y = lerp(basket.position.y, targetY, Math.min(1, dt * 6));
         basket.rotation.z = Math.sin(t * 1.9) * (o ? 0.03 : 0.015);
         // 薯条变色
@@ -9777,12 +9786,12 @@ function v8Haptic(ms) {
   function buildMicro(w, d) {
     const g = new THREE.Group();
     const bw = w * 0.94, bd = Math.min(d * 0.86, w * 0.68), bh = 0.52;
-    const body = rboxMesh(bw, bh, bd, 0.05, M.cream()); body.position.y = bh / 2; g.add(body);
+    const body = rboxMesh(bw, bh, bd, 0.05, lam(0xdcd2bd)); body.position.y = bh / 2; g.add(body);
     addBox(g, bw * 1.01, 0.03, bd * 1.01, M.steelDim(), 0, bh - 0.005, 0);
     // 门框（正面）+ 玻璃窗 + 内腔
     const fz = bd / 2 + 0.004;
     const doorW = bw * 0.66, doorX = -bw * 0.12;
-    addBox(g, doorW + 0.05, bh * 0.82, 0.03, M.steelDim(), doorX, bh * 0.5, fz);
+    addBox(g, doorW + 0.05, bh * 0.82, 0.03, M.steelDark(), doorX, bh * 0.5, fz);
     addBox(g, doorW - 0.02, bh * 0.82 - 0.07, 0.028, M.black(), doorX, bh * 0.5, fz + 0.006);
     // 内腔（发光小窗）：底板、碗、转盘
     const cav = new THREE.Group(); cav.position.set(doorX, bh * 0.5, bd * 0.2); g.add(cav);
@@ -9793,7 +9802,7 @@ function v8Haptic(ms) {
     addCyl(cav, doorW * 0.2, doorW * 0.14, 0.11, bowlMat, 0, -bh * 0.16, 0.02, 14);
     addCyl(cav, doorW * 0.17, doorW * 0.17, 0.012, M.soup(), 0, -bh * 0.10, 0.02, 14);
     // 玻璃门罩在窗格前面（半透明）
-    const glass = new THREE.Mesh(new THREE.PlaneGeometry(doorW - 0.03, bh * 0.74), M.glass()); glass.position.set(doorX, bh * 0.5, fz + 0.023); g.add(glass);
+    const glass = new THREE.Mesh(new THREE.PlaneGeometry(doorW - 0.03, bh * 0.74), new THREE.MeshPhongMaterial({ color: 0x6fb6d6, transparent: true, opacity: 0.30, shininess: 120, depthWrite: false })); glass.position.set(doorX, bh * 0.5, fz + 0.023); g.add(glass);
     // 门把手
     addBox(g, 0.04, bh * 0.58, 0.055, M.steel(), doorX + doorW / 2 - 0.035, bh * 0.5, fz + 0.045);
     // 右侧控制区：黑面板 + 数字（Canvas 纹理）+ 旋钮
@@ -9895,9 +9904,9 @@ function v8Haptic(ms) {
     addRing(g, R, 0.026, M.steelDim(), 0, potY + potH, 0, Math.PI / 2);
     // 双耳
     for (const sx of [-1, 1]) { addBox(g, R * 0.30, 0.05, R * 0.22, M.steelDim(), sx * (R + R * 0.14), potY + potH - 0.07, 0); }
-    // 汤面
-    const soupY = potY + potH - 0.035;
-    const soup = addCyl(g, R * 0.9, R * 0.9, 0.02, M.soup(), 0, soupY, 0, 22);
+    // 汤面（v8.1 修复：抬到锅沿顶面之上，不再被实心锅体盖住）
+    const soupY = potY + potH + 0.004;
+    const soup = addCyl(g, R * 0.93, R * 0.93, 0.02, M.soup(), 0, soupY, 0, 22);
     // 汤里的料（简化为几块小方块，浮在汤面）
     const bits = []; for (let i = 0; i < 7; i++) { const b = addBox(g, 0.06, 0.035, 0.06, i % 2 ? M.meat() : M.green(), (Math.random() - 0.5) * R * 1.1, soupY + 0.02, (Math.random() - 0.5) * R * 1.1); bits.push(b); }
     // 冒泡
@@ -9973,32 +9982,39 @@ function v8Haptic(ms) {
     // 砖块纹理：几块凸起的小砖
     for (let i = 0; i < 5; i++) { addBox(g, bw * 0.15, 0.055, 0.03, M.brick(), -bw * 0.38 + i * bw * 0.19, bh * 0.5, bd / 2 + 0.012); }
     // 拱形炉体（半球压低）
-    const dome = new THREE.Mesh(new THREE.SphereGeometry(bw * 0.46, 20, 12, 0, TAU, 0, Math.PI / 2), M.brick());
-    dome.scale.set(1, 1.12, bd / (bw * 0.92) * 1.25); dome.position.set(0, bh - 0.01, -bd * 0.04); g.add(dome);
+    const dome = new THREE.Mesh(new THREE.SphereGeometry(1, 24, 12, 0, TAU, 0, Math.PI / 2), M.brick());
+    dome.scale.set(bw * 0.44, bw * 0.36, bd * 0.44); dome.position.set(0, bh - 0.01, -bd * 0.05); g.add(dome);
+    // 穹顶砖箍（三道环形砖缝，让砖炉一眼看出是砌出来的）
+    for (const kk of [0.24, 0.54, 0.80]) {
+      const rr = Math.sqrt(Math.max(0.02, 1 - kk * kk));
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(1, 0.024, 6, 28), M.brickDark());
+      ring.rotation.x = Math.PI / 2; ring.scale.set(bw * 0.44 * rr, bd * 0.44 * rr, 1);
+      ring.position.set(0, bh - 0.01 + bw * 0.36 * kk, -bd * 0.05); g.add(ring);
+    }
     // 炉口：黑拱 + 发光内膛 + 火焰
     const mouthX = bw * 0.02, mouthY = bh + 0.075;
     const arch = new THREE.Mesh(new THREE.CircleGeometry(bw * 0.185, 18, 0, Math.PI), basic(0x1a0c06));
-    arch.position.set(mouthX, mouthY, bd * 0.355); g.add(arch);
-    addBox(g, bw * 0.37, 0.085, 0.02, basic(0x1a0c06), mouthX, mouthY - 0.042, bd * 0.356);
+    arch.position.set(mouthX, mouthY, bd * 0.385); g.add(arch);
+    addBox(g, bw * 0.37, 0.085, 0.02, basic(0x1a0c06), mouthX, mouthY - 0.042, bd * 0.386);
     const glowMat = new THREE.MeshBasicMaterial({ color: 0x8a3208 });
     const glow = new THREE.Mesh(new THREE.CircleGeometry(bw * 0.135, 14, 0, Math.PI), glowMat);
-    glow.position.set(mouthX, mouthY - 0.005, bd * 0.375); g.add(glow);
-    const glowBase = addBox(g, bw * 0.27, 0.02, 0.02, glowMat, mouthX, mouthY - 0.048, bd * 0.378);
+    glow.position.set(mouthX, mouthY - 0.005, bd * 0.394); g.add(glow);
+    const glowBase = addBox(g, bw * 0.27, 0.02, 0.02, glowMat, mouthX, mouthY - 0.048, bd * 0.398);
     // 柴火
-    addBar(g, V3(mouthX - bw * 0.10, mouthY - 0.09, bd * 0.43), V3(mouthX + bw * 0.02, mouthY - 0.055, bd * 0.43), 0.026, M.woodDark());
-    addBar(g, V3(mouthX + bw * 0.11, mouthY - 0.09, bd * 0.43), V3(mouthX - bw * 0.02, mouthY - 0.05, bd * 0.44), 0.026, M.wood());
-    for (let i = 0; i < 3; i++) addFlame(g, mouthX - bw * 0.06 + i * bw * 0.06, mouthY - 0.02, bd * 0.41, 0.95 + (i % 2) * 0.25, 0xff7a1e);
+    addBar(g, V3(mouthX - bw * 0.10, mouthY - 0.09, bd * 0.41), V3(mouthX + bw * 0.02, mouthY - 0.055, bd * 0.41), 0.026, M.woodDark());
+    addBar(g, V3(mouthX + bw * 0.11, mouthY - 0.09, bd * 0.41), V3(mouthX - bw * 0.02, mouthY - 0.05, bd * 0.42), 0.026, M.wood());
+    for (let i = 0; i < 3; i++) addFlame(g, mouthX - bw * 0.06 + i * bw * 0.06, mouthY - 0.02, bd * 0.40, 0.95 + (i % 2) * 0.25, 0xff7a1e);
     // 烟囱
-    addCyl(g, bw * 0.075, bw * 0.10, 0.34, M.brick(), bw * 0.24, bh + 0.38, -bd * 0.26, 12);
-    addCyl(g, bw * 0.10, bw * 0.10, 0.035, M.brickDark(), bw * 0.24, bh + 0.56, -bd * 0.26, 12);
+    addCyl(g, bw * 0.075, bw * 0.10, 0.30, M.brick(), bw * 0.24, bh + 0.62, -bd * 0.26, 12);
+    addCyl(g, bw * 0.10, bw * 0.10, 0.04, M.brickDark(), bw * 0.24, bh + 0.79, -bd * 0.26, 12);
     // 炉前烤盘 + 两张烤饼
     addBox(g, bw * 0.56, 0.03, bd * 0.20, M.steelDim(), 0, bh - 0.015 + 0.03, bd * 0.52);
     for (let i = 0; i < 2; i++) { const p = addCyl(g, bw * 0.125, bw * 0.13, 0.035, lam(0xe0a24e), -bw * 0.14 + i * bw * 0.28, bh + 0.05, bd * 0.52, 14); p.rotation.x = 0.1; }
-    const puffs = addPuffs(g, 3, bw * 0.24, -bd * 0.26, { y0: bh + 0.6, rise: 0.6, size: 0.30, speed: 0.5, color: 0xe8e2da });
+    const puffs = addPuffs(g, 3, bw * 0.24, -bd * 0.26, { y0: bh + 0.84, rise: 0.6, size: 0.30, speed: 0.5, color: 0xe8e2da });
     addShadow(g, bw * 1.05, bd * 1.06, 0.28);
     const flames = g.children.filter(o => o.geometry && o.geometry.type === 'ConeGeometry');
     return {
-      group: g, h: bh + 0.62, w, d,
+      group: g, h: bh + 0.84, w, d,
       upd(dt, t, s) {
         const on = !!s.any; const heat = on ? 1 : 0.35;
         const pulse = 0.75 + 0.25 * Math.sin(t * 8.5) * Math.sin(t * 3.1);
@@ -10266,7 +10282,7 @@ function v8Haptic(ms) {
     const slabX0 = stoves.xL - 0.45, slabX1 = stoves.xR + 0.45;
     const slabZ0 = counter.zBack - 0.05, slabZ1 = trays.zFront + 0.5;
     const slabW = slabX1 - slabX0, slabD = slabZ1 - slabZ0;
-    addBox(g, slabW, 0.16, slabD, M.steelDim(), (slabX0 + slabX1) / 2, -0.08, (slabZ0 + slabZ1) / 2);
+    addBox(g, slabW, 0.16, slabD, lam(0x8794a0), (slabX0 + slabX1) / 2, -0.08, (slabZ0 + slabZ1) / 2);
     // 台面高光条（拉丝钢纹）
     for (let i = 0; i < 4; i++) addBox(g, slabW * 0.99, 0.006, 0.03, M.steel(), (slabX0 + slabX1) / 2, 0.004, slabZ0 + 0.5 + i * (slabD - 1) / 3.4);
     // 台面前沿包边
@@ -10293,7 +10309,7 @@ function v8Haptic(ms) {
 
     /* ---- 出餐口：不锈钢传菜台 + 保温灯架 ---- */
     const pW = pickup.w * 0.86, pD = pickup.d * 0.78;
-    addBox(g, pW, 0.06, pD, M.steel(), pickup.x, 0.03, pickup.z);
+    addBox(g, pW, 0.06, pD, lam(0x9ba6ae), pickup.x, 0.03, pickup.z);
     addBox(g, pW, 0.03, 0.03, M.steelDim(), pickup.x, 0.095, pickup.z + pD / 2 - 0.04);
     addBox(g, pW, 0.03, 0.03, M.steelDim(), pickup.x, 0.095, pickup.z - pD / 2 + 0.04);
     addBox(g, 0.03, 0.5, 0.03, M.steelDim(), pickup.x - pW / 2 + 0.04, 0.27, pickup.z - pD / 2 + 0.04);
@@ -10341,9 +10357,9 @@ function v8Haptic(ms) {
       S.camMode = mode;
     };
     S.ray = new THREE.Raycaster(); S.ndc = new THREE.Vector2();
-    S.scene.add(new THREE.HemisphereLight(0xfff4e4, 0x7a6250, 0.80));
-    const sun = new THREE.DirectionalLight(0xfff1da, 0.66); sun.position.set(-7, 13, 9); S.scene.add(sun);
-    const fill = new THREE.DirectionalLight(0xffddb8, 0.26); fill.position.set(8, 6, 5); S.scene.add(fill);
+    S.scene.add(new THREE.HemisphereLight(0xfff4e4, 0x7a6250, 0.66));
+    const sun = new THREE.DirectionalLight(0xfff1da, 0.58); sun.position.set(-7, 13, 9); S.scene.add(sun);
+    const fill = new THREE.DirectionalLight(0xffddb8, 0.20); fill.position.set(8, 6, 5); S.scene.add(fill);
     _roomG = new THREE.Group(); _stRoot = new THREE.Group(); _custRoot = new THREE.Group();
     S.scene.add(_roomG); S.scene.add(_stRoot); S.scene.add(_custRoot);
   }
@@ -10403,7 +10419,7 @@ function v8Haptic(ms) {
         e = S.stations[st.id] = { obj, w, d, x: 0, z: 0 };
         K.stationList = Object.keys(S.stations);
       }
-      e.x = rc.x; e.z = rc.z + rc.d * 0.14;
+      e.x = rc.x; e.z = rc.z + rc.d * 0.08;
       e.obj.group.position.set(e.x, 0, e.z);
       e.obj.group.visible = true;
     }
