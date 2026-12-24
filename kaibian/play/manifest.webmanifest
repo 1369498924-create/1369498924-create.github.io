@@ -1,0 +1,26 @@
+{
+ "name": "开遍全球餐馆",
+ "short_name": "开遍全球餐馆",
+ "description": "一灶烟火，百城风味：真 3D 明档厨房的中餐做饭经营游戏",
+ "lang": "zh-CN",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "orientation": "landscape",
+ "background_color": "#12508f",
+ "theme_color": "#1c7fd6",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any maskable"
+  }
+ ]
+}
