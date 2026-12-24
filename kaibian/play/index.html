@@ -1587,6 +1587,70 @@ body.in-cook{background:#17110d;overflow:hidden}
   .k-bins-seq .k-bin .k-bin-emoji{font-size:clamp(28px,7.2vw,34px)}
 }
 
+/* ============================================================
+   v1.4.0 食客多样性：72 张专属肖像 + 食客图鉴
+   ============================================================ */
+.avatar,.k-avatar,.serve-avatar,.burst-avatar{font-size:0;line-height:0}
+.avatar .av-svg,.k-avatar .av-svg,.serve-avatar .av-svg,.burst-avatar .av-svg{width:100%;height:100%;display:block;border-radius:50%;position:relative;z-index:1}
+.avatar::after{z-index:3}
+.k-avatar-ring{z-index:2;pointer-events:none}
+.burst-avatar{position:relative}
+.vip-tag.birthday{background:linear-gradient(180deg,#e26a8a,#b84468);color:#fff6ea}
+.vip-tag.vlogger{background:linear-gradient(180deg,#5a7ac5,#3f5a9a);color:#fff6ea}
+
+.dl-avatar{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:#f2e2c8;box-shadow:0 2px 5px -3px rgba(30,20,10,.5)}
+.dl-avatar .av-svg{width:100%;height:100%;display:block}
+
+.cust-book-btn{display:flex;align-items:center;gap:10px;width:100%;margin-top:9px;padding:8px 11px 8px 10px;border-radius:14px;background:linear-gradient(90deg,rgba(255,251,243,.94),rgba(246,236,217,.92));border:1px solid var(--line-strong,#d8c7a8);cursor:pointer;text-align:left;box-shadow:0 2px 0 rgba(120,90,50,.1);transition:transform .16s,box-shadow .16s,border-color .16s}
+.cust-book-btn:hover{transform:translateY(-1px);border-color:rgba(197,58,47,.45);box-shadow:0 6px 15px -9px rgba(70,40,15,.5)}
+.cbb-avs{display:flex;align-items:center;padding-left:4px;flex:none}
+.cbb-avs>span{width:30px;height:30px;border-radius:50%;overflow:hidden;border:2px solid #fff8ea;margin-left:-7px;box-shadow:0 2px 6px -3px rgba(30,20,10,.55);background:#f2e2c8}
+.cbb-avs>span:first-child{margin-left:0}
+.cbb-avs .av-svg{width:100%;height:100%;display:block}
+.cbb-copy{display:flex;flex-direction:column;line-height:1.35;min-width:0;flex:1}
+.cbb-copy b{font-family:var(--font-serif);font-size:13.5px;font-weight:800;color:var(--ink)}
+.cbb-copy small{font-size:10.5px;color:var(--ink-3);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cust-book-btn>svg{width:17px;height:17px;color:var(--ink-3);flex:none}
+
+.modal.cust-modal{padding-bottom:18px}
+.cust-book{display:flex;flex-direction:column;gap:15px}
+.cb-strip{display:flex;flex-wrap:wrap;gap:6px}
+.cb-strip>span{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;font-weight:700;color:#6d4418;background:rgba(211,161,61,.12);border:1px solid rgba(177,122,32,.22);padding:4px 7px;border-radius:8px;white-space:nowrap}
+.cb-strip i{font-style:normal}
+.cb-strip small{font-size:9.5px;color:#8a6535;font-weight:600}
+.cb-group header{display:flex;align-items:baseline;gap:9px;margin-bottom:8px;padding-bottom:6px;border-bottom:1px dashed rgba(32,48,42,.16)}
+.cb-group h3{font-family:var(--font-serif);font-size:17px;font-weight:900;color:var(--ink);letter-spacing:.05em;display:flex;align-items:center;gap:6px}
+.cb-group h3 em{font-style:normal;font-size:9.5px;font-weight:700;color:#fff4e2;background:var(--red);padding:2px 6px;border-radius:5px;letter-spacing:0}
+.cb-group header small{font-size:11px;color:var(--ink-3)}
+.cb-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cb-card{display:flex;gap:9px;padding:8px 9px 8px 11px;border-radius:14px;background:rgba(255,252,246,.82);border:1px solid var(--line);align-items:center;position:relative;overflow:hidden;animation:cbCardIn .3s var(--ease) both}
+.cb-card::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--cb-accent,#c53a2f);opacity:.78}
+.cb-av{width:58px;height:58px;border-radius:50%;flex:none;overflow:hidden;background:#f2e2c8;box-shadow:0 4px 10px -5px rgba(30,20,10,.55);border:2px solid #fff7e7}
+.cb-av .av-svg{width:100%;height:100%;display:block}
+.cb-info{min-width:0;display:flex;flex-direction:column;gap:2px;flex:1}
+.cb-name{display:flex;align-items:center;gap:5px;flex-wrap:wrap}
+.cb-name b{font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
+.cb-trait{font-style:normal;display:inline-flex;align-items:center;gap:2px;font-size:9px;font-weight:700;color:#7a4c1c;background:rgba(211,161,61,.16);padding:1px 5px;border-radius:5px;white-space:nowrap}
+.cb-trait i{font-style:normal}
+.cb-tag{font-size:10px;color:var(--ink-3);line-height:1.35;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cb-line{font-size:11px;color:var(--ink-2);line-height:1.45;font-family:var(--font-serif);font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:1px}
+
+@keyframes cbCardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+@media(max-width:620px){
+  .modal.cust-modal{padding:16px 13px 16px}
+  .cb-grid{grid-template-columns:1fr}
+  .cb-av{width:52px;height:52px}
+  .cb-strip>span{font-size:10px;padding:3px 6px}
+  .cb-strip small{display:none}
+  .cbb-avs>span{width:26px;height:26px}
+  .cust-book-btn{padding:7px 9px;gap:8px}
+  .cbb-copy small{font-size:9.5px}
+}
+/* 账本头像改成 32px 后收紧行距，保证四行客人完整露出不出现滚动裁切 */
+.day-log{max-height:204px}
+.day-log-row{padding:6px 10px 6px 8px}
+.dl-avatar{width:32px;height:32px}
+
 </style>
 </head>
 <body>
@@ -2159,11 +2223,11 @@ function nextLockedCity() { return CITIES.find(c => !P.unlocked.includes(c.id)) 
 
 /* ===== customers.js ===== */
 /* ============================================================
-   食客图鉴：40 位有来历、有脾性、有口音的话痨客人
-   - 8 座全球城市各 4 位本地常客（cityId 指向本城）
-   - 8 位走遍世界的过路食客（cityId 为 null，任何城市都可能遇到）
-   - 6 种“食客脾性”会真实影响售价 / 小费 / 耐心
-   - 12 种“话风”负责出餐碎碎念与通用反应，每位客人另有专属台词
+   食客图鉴：72 位有来历、有脾性、有口音的话痨客人
+   - 8 座全球城市各 6 位本地常客（cityId 指向本城）
+   - 24 位走遍世界的过路食客（cityId 为 null，任何城市都可能遇到）
+   - 9 种“食客脾性”会真实影响售价 / 小费 / 耐心
+   - 6 种特殊客人 + 12 种“话风”，每位客人另有专属台词与肖像
    ============================================================ */
 
 const CUSTOMER_TRAITS = {
@@ -2190,6 +2254,18 @@ const CUSTOMER_TRAITS = {
   hot: {
     id: 'hot', label: '急脾气', icon: '🔥', payMul: 1.00, tipMul: 1.18, parMul: 0.88,
     short: '小费↑18% 耐心↓12%', desc: '嘴上催得急、心里不记仇：手快出餐，小费给得大方。'
+  },
+  senior: {
+    id: 'senior', label: '慢悠悠长辈', icon: '🍵', payMul: 1.02, tipMul: 1.14, parMul: 1.22,
+    short: '耐心↑22% 小费↑14%', desc: '不催不赶、慢慢等：愿意多给小费，也愿意多等你一会儿。'
+  },
+  kid: {
+    id: 'kid', label: '放学娃', icon: '🎒', payMul: 0.94, tipMul: 0.88, parMul: 1.12,
+    short: '耐心↑12% 售价↓6%', desc: '零花钱有限但脾气好：付得少一点，愿意乖乖等你出餐。'
+  },
+  hearty: {
+    id: 'hearty', label: '豪爽食客', icon: '🍻', payMul: 1.12, tipMul: 1.28, parMul: 1.00,
+    short: '售价↑12% 小费↑28%', desc: '吃得痛快、给得也痛快：点单不还价，满意了小费格外大方。'
   }
 };
 
@@ -2226,6 +2302,34 @@ const VIP_TYPES = {
       good: ['赶上了赶上了，这口热乎的真舒服。', '速度在线，味道也稳。'],
       ok: ['算是赶上了，下回还能再快一点。', '差点迟到，不过味道还行！'],
       low: ['完了完了，赶是赶上了，可这味道……', '时间没耽误，味道耽误了。']
+    }
+  },
+  birthday: {
+    id: 'birthday', label: '今天生日', payMul: 1.3, tipMul: 1.6, parMul: 1.06,
+    quotes: [
+      '今天我过生日，{dish}就当是长寿面啦！',
+      '朋友说要带我来吃顿好的，{dish}给我做得热闹点！',
+      '吹蜡烛前先吃口热的，{dish}麻烦多给点心意！'
+    ],
+    reactions: {
+      perfect: ['这是我今年收到最惊喜的一份生日餐！', '太好吃了！这个生日过得太值了！'],
+      good: ['好吃！吃完这顿，新的一岁肯定顺顺利利。', '不错，够热闹，也够香！'],
+      ok: ['味道不错，就是蜡烛都快烧完了。', '还行，生日嘛，开心最重要！'],
+      low: ['没关系，新的一岁要学会包容。', '唔，希望明年生日能吃到更好吃的。']
+    }
+  },
+  vlogger: {
+    id: 'vlogger', label: '探店直播', payMul: 1.22, tipMul: 1.16, parMul: 0.88,
+    quotes: [
+      '家人们看好了，今天来探这家{dish}！',
+      '直播间的宝宝们，这道{dish}马上出锅，快截图！',
+      '我不收推广费，{dish}好吃我就免费夸！'
+    ],
+    reactions: {
+      perfect: ['家人们冲！这家店我直接给满分！', '绝了绝了，这一口镜头都拍不出有多香！'],
+      good: ['不错不错，值得专门来打卡。', '味道在线，链接我放评论区了。'],
+      ok: ['味道还行，就是家人们等得都快划走了。', '可以，下次让老板再快一点就更好。'],
+      low: ['这一段……家人们就当没看见吧。', '嗯，实话实说，今天这口有点翻车。']
     }
   },
   critic: {
@@ -2619,18 +2723,32 @@ const CUSTOMERS = [
 
 /* ---------- 选客 / 话术工具 ---------- */
 let lastCustomerId = null;
+let recentCustomerIds = [];
+const CUSTOMER_BOOK = {
+  voices: Object.keys(VOICES).length,
+  traits: Object.keys(CUSTOMER_TRAITS).length,
+  localsPerCity: 6,
+  roamers: CUSTOMERS.filter(c => !c.cityId).length,
+  total: CUSTOMERS.length
+};
 
 function pickCustomer(cityId) {
   const locals = CUSTOMERS.filter(c => c.cityId === cityId);
   const roamers = CUSTOMERS.filter(c => !c.cityId);
-  const pool = (locals.length && Math.random() < 0.62) ? locals : roamers;
-  let c = pool[Math.floor(Math.random() * pool.length)] || CUSTOMERS[0];
-  if (c.id === lastCustomerId && pool.length > 1) {
-    const idx = pool.indexOf(c);
-    c = pool[(idx + 1 + Math.floor(Math.random() * (pool.length - 1))) % pool.length];
-  }
+  const base = (locals.length && Math.random() < 0.62) ? locals : roamers;
+  // 尽量错开最近见过的三位，四单之内客人不重样，跨天也更有新鲜感
+  let pool = base.filter(c => !recentCustomerIds.includes(c.id));
+  if (pool.length < 2) pool = base.filter(c => c.id !== lastCustomerId);
+  if (!pool.length) pool = base;
+  const c = pool[Math.floor(Math.random() * pool.length)] || CUSTOMERS[0];
   lastCustomerId = c.id;
+  recentCustomerIds.unshift(c.id);
+  recentCustomerIds = recentCustomerIds.slice(0, 3);
   return c;
+}
+
+function customerById(id) {
+  return CUSTOMERS.find(c => c.id === id) || null;
 }
 
 function hashStr(s) {
@@ -2642,6 +2760,583 @@ function hashStr(s) {
 
 function fillLine(str, dish) {
   return String(str || '').replace(/\{dish\}/g, dish ? dish.name : '这道菜');
+}
+
+/* ===== customers_more.js ===== */
+/* ============================================================
+   食客扩充包：32 位新食客
+   - 8 座城市各补 2 位街坊（每城 6 位本地常客）
+   - 16 位来自世界各地的过路食客（共 24 位）
+   - 每位 3 句点单、每档反应 2 句、2 句等待碎碎念
+   ============================================================ */
+const EXTRA_CUSTOMERS = [
+  /* ===== 曼谷 · 新增 2 位 ===== */
+  {
+    id: 'bkk-kanya', emoji: '👵', name: '花市阿婆甘雅', color: '#c46a75', cityId: 'bangkok', tag: '帕空鲜花市场花贩', trait: 'senior', voice: 'sawasdee',
+    orders: ['先把这串茉莉挂好，再来份{dish}慢慢吃。', '花市刚收摊，{dish}给我做软和一点。', '小伙子，闻着香就走过来了，{dish}来一份。'],
+    mutter: '不急，我先把花桶摆整齐。', mutters: ['不急，我先把花桶摆整齐。', '今天的茉莉开得正好，等你出餐。'],
+    lines: { perfect: ['香得很！这手艺跟刚摘的茉莉一样鲜亮。', '好吃，吃完连花香都更清楚了。'], good: ['不错，味道稳稳的，吃着舒心。', '很好，酸辣都照顾到了。'], ok: ['味道不差，就是等得我把花都修完了。', '还行，下回早一点就更好了。'], low: ['今天这口有点急，味道还没站稳。', '唔，阿婆实话实说，差了点意思。'] }
+  },
+  {
+    id: 'bkk-boom', emoji: '🥊', name: '泰拳少年布姆', color: '#b0472f', cityId: 'bangkok', tag: '仑披尼拳馆少年', trait: 'kid', voice: 'sawasdee',
+    orders: ['放学饿坏了，来份{dish}，吃完还要去练拳！', '教练说吃饱才有力气，{dish}来一份！', '今天躲过了三记扫踢，必须用{dish}庆祝！'],
+    mutter: '我先绑一下拳带。', mutters: ['我先绑一下拳带。', '不催不催，我在原地跳两下热身。'],
+    lines: { perfect: ['太好吃啦！感觉能打满五回合！', '这一口下去，拳头都硬了！'], good: ['好吃！吃完跑步都有劲。', '不错不错，味道很泰！'], ok: ['味道可以，就是等到我汗都凉了。', '还行，下回快一点，我还要训练。'], low: ['唔……这味道让我有点站不稳。', '今天这口可扛不住训练啊。'] }
+  },
+
+  /* ===== 东京 · 新增 2 位 ===== */
+  {
+    id: 'ty-ren', emoji: '🐟', name: '筑地鱼贩阿莲', color: '#3f7f86', cityId: 'tokyo', tag: '筑地市场鱼摊老板娘', trait: 'hearty', voice: 'tokyo',
+    orders: ['早市收摊了，{dish}给我来份大的，多放料！', '一早上搬冰块，饿得能吃下一整条鱼，{dish}快上！', '听说你家{dish}汤头鲜，我这张被海风吹刁的嘴来验验货。'],
+    mutter: '不急，我先把围裙上的水擦干。', mutters: ['不急，我先把围裙上的水擦干。', '让我闻闻，嗯，后厨有点真东西。'],
+    lines: { perfect: ['好吃！鲜得像我刚挑回来的头茬鱼！', '漂亮！这一口够豪爽，老板娘服了。'], good: ['很好，料给得实在，味道不糊弄。', '不错，吃完又有力气吆喝了。'], ok: ['味道可以，就是让我等得冰都化完了。', '还行，下回手脚再麻利点。'], low: ['这味道可有点不新鲜啊。', '唔，今天这锅没拿出待客的诚意。'] }
+  },
+  {
+    id: 'ty-miku', emoji: '🎮', name: '游戏主播美空', color: '#6a5aa0', cityId: 'tokyo', tag: '秋叶原夜档游戏主播', trait: 'worker', voice: 'tokyo',
+    orders: ['直播刚下播，弹幕都在催我吃饭，{dish}快一点！', '今晚冲榜，先来份{dish}续命，越快越好！', '室友强烈安利你家{dish}，给我来一份，我赶着回去开播！'],
+    mutter: '我先调一下耳机，不耽误你出餐。', mutters: ['我先调一下耳机，不耽误你出餐。', '弹幕说别催，那我就等一会儿。'],
+    lines: { perfect: ['太顶了！这波操作必须剪进高光集锦！', '满分好评！我要在直播间给你打广告！'], good: ['好吃，吃完状态都回来了。', '不错，味道和节奏都在线。'], ok: ['味道还行，就是等得我直播间都掉粉了。', '可以，下次速度再快一点就完美。'], low: ['这体验……弹幕都要刷问号了。', '唔，今天这口很难剪出好效果。'] }
+  },
+
+  /* ===== 开罗 · 新增 2 位 ===== */
+  {
+    id: 'cai-karim', emoji: '⛵', name: '帆船手卡里姆', color: '#3f6a7a', cityId: 'cairo', tag: '尼罗河三角帆船船夫', trait: 'hearty', voice: 'arab',
+    orders: ['跑了一上午风，{dish}给我来一份扎实的！', '帆船刚靠岸，闻着味就来了，{dish}多给点！', '今天河里风顺，心情好，来份{dish}庆祝一下！'],
+    mutter: '不急，我正好把帆绳收一收。', mutters: ['不急，我正好把帆绳收一收。', '你慢慢做，我在这吹会儿河风。'],
+    lines: { perfect: ['太好了！这一口像顺风一样痛快！', '好吃！这味道够意思，香料都活了！'], good: ['很不错，吃完又有力气拉帆了。', '味道很正，暖胃又顶饱。'], ok: ['味道可以，就是等得船都靠稳了。', '还行，下回再快一点更好。'], low: ['今天这口有点偏，香味没追上。', '唔，这味道像逆风，划得费劲。'] }
+  },
+  {
+    id: 'cai-salma', emoji: '🧑‍🏫', name: '考古助教萨尔玛', color: '#9a4c76', cityId: 'cairo', tag: '开罗大学考古助教', trait: 'foodie', voice: 'arab',
+    orders: ['刚从墓葬绘图室出来，来份{dish}，请按老做法做。', '我研究香料贸易的，{dish}里的香料可瞒不过我。', '下课后饿得厉害，来份{dish}，火候别马虎。'],
+    mutter: '不急，我正好整理一下笔记。', mutters: ['不急，我正好整理一下笔记。', '这面墙的纹样，倒让我想起辛香料。'],
+    lines: { perfect: ['太精彩了！香料层次像一条完整的贸易路线。', '这一口值得记进我的田野笔记。'], good: ['很好，搭配有章法，细节也讲究。', '不错，香料的顺序很清楚。'], ok: ['味道尚可，就是等待把香气磨淡了。', '还行，离让人眼前一亮还差一点。'], low: ['有点可惜，今天的香料没有融进汤里。', '这味道……恐怕写不进推荐清单。'] }
+  },
+
+  /* ===== 巴黎 · 新增 2 位 ===== */
+  {
+    id: 'par-ines', emoji: '☕', name: '侍应伊内斯', color: '#7a5a8a', cityId: 'paris', tag: '左岸咖啡馆侍应', trait: 'worker', voice: 'paris',
+    orders: ['换班前垫一口，{dish}麻烦快一点，我只有一刻钟。', '端了一早上的咖啡，终于轮到我吃口热的了，{dish}！', '今天客人特别多，{dish}来一份，吃完还要回去翻台。'],
+    mutter: '不急，我正好把围裙带子系紧。', mutters: ['不急，我正好把围裙带子系紧。', '我知道后厨忙，先给我来杯水就好。'],
+    lines: { perfect: ['Très bien！这出品比我们馆子的招牌菜还稳。', '太漂亮了，摆盘和味道都干净利落。'], good: ['很好吃，吃完又能笑着端盘子了。', '不错，味道有层次，不腻。'], ok: ['味道不错，只是我的休息时间也快结束了。', '还行，下回上菜更利落些就更好。'], low: ['唔，今天这份可端不上客人的桌。', '有点遗憾，味道还没站稳。'] }
+  },
+  {
+    id: 'par-marcel', emoji: '🪗', name: '手风琴艺人马塞尔', color: '#c46a3f', cityId: 'paris', tag: '蒙马特街头手风琴师', trait: 'hearty', voice: 'paris',
+    orders: ['刚在台阶上拉完三支曲子，来份{dish}，热乎的！', '手风琴都饿得跑调了，{dish}给我来一大份！', '今天游客听得高兴，我也得吃顿好的，{dish}！'],
+    mutter: '不急，我先给手风琴松松风箱。', mutters: ['不急，我先给手风琴松松风箱。', '你忙你的，我哼两句小调等着。'],
+    lines: { perfect: ['Bravo！这味道像一首让人想跳舞的圆舞曲！', '太妙了！我要把这一口编进今晚的曲子。'], good: ['好吃，吃得人心里暖洋洋的。', '很不错，味道很热闹。'], ok: ['味道可以，就是等得我曲子都唱完三轮了。', '还行，下回快些，我还能赶上晚场。'], low: ['唔，今天这口有点跑调啊。', '有点可惜，像一首没调准的琴。'] }
+  },
+
+  /* ===== 罗马 · 新增 2 位 ===== */
+  {
+    id: 'rom-nonna', emoji: '🍝', name: '面馆奶奶罗莎', color: '#a4513f', cityId: 'rome', tag: '巷口手工面馆奶奶', trait: 'senior', voice: 'roma',
+    orders: ['我揉了一辈子面，来份{dish}，让我尝尝你的手上功夫。', '慢慢做，给我来份{dish}，软硬要正好。', '刚从教堂出来，来份{dish}，多给点热乎气。'],
+    mutter: '不急，我正好把披肩裹紧点。', mutters: ['不急，我正好把披肩裹紧点。', '别慌，灶上的东西越急越容易坏。'],
+    lines: { perfect: ['Mamma mia！这一口让我想起年轻时的小馆子。', '好孩子，火候和味道都到你手心里了。'], good: ['不错，味道实在，吃着像家里做的。', '很好，热热乎乎的真舒服。'], ok: ['味道还行，就是让我这把老骨头等久了。', '还可以，下回再稳一点。'], low: ['唉，今天这口有点急躁了。', '孩子，火候没到，味道就不肯出来。'] }
+  },
+  {
+    id: 'rom-matteo', emoji: '🚴', name: '送报员马泰奥', color: '#3f7a6a', cityId: 'rome', tag: '罗马清晨送报员', trait: 'worker', voice: 'roma',
+    orders: ['天没亮就送报，来份{dish}顶顶饿，快点哈！', '还有半条街没送完，{dish}麻烦快一点。', '送完报终于能坐下，来份{dish}，多加点热的！'],
+    mutter: '我先把车停好，很快的。', mutters: ['我先把车停好，很快的。', '腿还在蹬车，老板你抓紧。'],
+    lines: { perfect: ['太棒了！这一口比早晨第一缕阳光还提神！', '太快了，味道还这么稳，服气！'], good: ['不错，吃完又能骑半座城。', '好吃，热乎的正好上路。'], ok: ['味道可以，就是等得我车链子都快凉了。', '还行，下回快一点就更好了。'], low: ['今天这口有点没睡醒啊。', '唔，味道没跟上我的车轮子。'] }
+  },
+
+  /* ===== 墨西哥城 · 新增 2 位 ===== */
+  {
+    id: 'mx-lupita', emoji: '🌼', name: '花船奶奶卢皮塔', color: '#c9636f', cityId: 'mexicocity', tag: '霍奇米尔科花船奶奶', trait: 'senior', voice: 'mexico',
+    orders: ['船上的花卖完了，来份{dish}，慢慢做没关系。', '我撑了一早上的船，{dish}给我来一份暖和的。', '年轻人，闻着香味就把船靠过来了，来份{dish}。'],
+    mutter: '不急，我先把花篮摆好。', mutters: ['不急，我先把花篮摆好。', '水面风大，我坐一会儿，你慢慢来。'],
+    lines: { perfect: ['¡Qué rico！这味道让我想起年轻时赶集吃的饭。', '好香啊，吃一口心里都亮堂了。'], good: ['不错，酸辣都照顾到了。', '好吃，暖到胃里了。'], ok: ['味道还可以，就是我坐得腿都麻了。', '还行，下回热乎点、快一点点。'], low: ['哎呀，今天这口有点不够用心。', '没关系，下次把味道找回来就好。'] }
+  },
+  {
+    id: 'mx-tomas', emoji: '🎺', name: '小号手托马斯', color: '#c9873a', cityId: 'mexicocity', tag: '街头少年小号手', trait: 'kid', voice: 'mexico',
+    orders: ['等会儿要去广场演出，{dish}快点来一份！', '刚练完一长串音阶，饿坏了，来份{dish}！', '我用零花钱凑够了，来一份{dish}！'],
+    mutter: '我先把小号擦亮。', mutters: ['我先把小号擦亮。', '不着急，我在心里默一遍谱。'],
+    lines: { perfect: ['太棒了！比我吹完一整首歌还开心！', '好吃！我要用这个节奏吹一首新曲子！'], good: ['好吃，吃完还能再吹两小时。', '不错不错，味道够带劲！'], ok: ['味道不错，就是等到我嘴唇都干了。', '还行，下次能再快一点吗？'], low: ['哎呀，今天这口有点走音。', '唔，和我期待的旋律不一样。'] }
+  },
+
+  /* ===== 悉尼 · 新增 2 位 ===== */
+  {
+    id: 'syd-mia', emoji: '🏄‍♀️', name: '救生员米娅', color: '#3f7a8a', cityId: 'sydney', tag: '邦迪海滩救生员', trait: 'hearty', voice: 'aussie',
+    orders: ['刚换岗，来份{dish}，料给足一点！', '盯了一早上海浪，饿坏了，{dish}来一份大的！', '今天救了个新手，值得用一份{dish}犒劳自己！'],
+    mutter: '不急，我先把哨子收好。', mutters: ['不急，我先把哨子收好。', '我在这儿晒会儿太阳，你慢慢做。'],
+    lines: { perfect: ['Amazing！这味道比冲完浪还畅快！', '太棒了，热乎又够味，满分！'], good: ['好吃，吃完还能再游两公里。', '不错，味道很清爽，不腻。'], ok: ['味道可以，就是等得我防晒都干透了。', '还行，下回快一点更好。'], low: ['唔，今天这份有点不在状态啊。', '这味道可救不了我的肚子。'] }
+  },
+  {
+    id: 'syd-noah', emoji: '🪶', name: '向导诺亚', color: '#8a5a3a', cityId: 'sydney', tag: '蓝山文化向导', trait: 'foodie', voice: 'aussie',
+    orders: ['刚带完一趟山间徒步，来份{dish}，想尝点实在的。', '我走过不少地方，{dish}可要拿出当地的诚意。', '今天讲了一上午草木故事，来份{dish}润润嗓子。'],
+    mutter: '不急，我正好听听风从哪边来。', mutters: ['不急，我正好听听风从哪边来。', '慢慢来，好东西要顺着火候长。'],
+    lines: { perfect: ['Beautiful！这一口有土地的味道，真难得。', '好极了，香料的层次像山里的风一样清楚。'], good: ['很好吃，味道很踏实。', '不错，吃得人心里安静下来。'], ok: ['味道不错，就是等得我把故事都讲完了。', '还行，下回节奏再从容一点。'], low: ['嗯……今天的味道有点浮在表面。', '有点可惜，食材的心意没被煮出来。'] }
+  },
+
+  /* ===== 纽约 · 新增 2 位 ===== */
+  {
+    id: 'ny-gloria', emoji: '🥟', name: '点心师格洛丽亚', color: '#b0443a', cityId: 'newyork', tag: '唐人街茶楼点心师', trait: 'hearty', voice: 'ny',
+    orders: ['刚捏完两百个虾饺，来份{dish}，让我这个同行开开眼！', '早茶收档了，{dish}给我来一份，多放点热乎气！', '我家茶楼就在两条街外，今天特意来捧场，{dish}！'],
+    mutter: '不急，我正好活动活动手腕。', mutters: ['不急，我正好活动活动手腕。', '同行懂同行，灶上的事急不得。'],
+    lines: { perfect: ['太漂亮了！这火候，一看就是练家子！', '味道正！这手艺放到唐人街也站得住脚！'], good: ['好吃，层次分明，讲究。', '不错，吃完心里热乎。'], ok: ['味道可以，就是等得我的茶都续三壶了。', '还行，下回再利落一点。'], low: ['今天这口有点散，没拢住味。', '唔，同行也得说句实话，火候还差点。'] }
+  },
+  {
+    id: 'ny-marcus', emoji: '🎭', name: '群演马库斯', color: '#5a4a8a', cityId: 'newyork', tag: '百老汇音乐剧群演', trait: 'hot', voice: 'ny',
+    orders: ['十分钟后要彩排，{dish}快一点！', '刚跳完一整场，饿得能吃掉剧本，{dish}！', '导演在催了，{dish}来一份，越快越好！'],
+    mutter: '我先把台词再过一遍。', mutters: ['我先把台词再过一遍。', '等下要连跳三场，老板帮帮忙。'],
+    lines: { perfect: ['Bravo！这节奏感太好了，直接给我加戏！', 'Awesome！吃完感觉能连演八场！'], good: ['不错，吃完又能回台上蹦跶了。', '好吃，能量补得刚刚好。'], ok: ['味道可以，就是等到我妆都快花了。', '还行，下回快一点，我真要迟到了。'], low: ['今天这口有点抢拍啊。', '老板，这味道可撑不起首演之夜。'] }
+  },
+
+  /* ===== 过路食客 · 新增 16 位 ===== */
+  {
+    id: 'r-priya', emoji: '🌺', name: '香料买手普里娅', color: '#c96a3a', cityId: null, tag: '孟买香料买手', trait: 'foodie', voice: 'guoji',
+    orders: ['Namaste！我专做香料生意，来份{dish}，别手下留情。', '飞了六小时，第一顿就想吃{dish}，请做地道些。', '听说这里的香料很讲究，我要亲自验一验{dish}。'],
+    mutter: '不急，我正好记两笔采购账。', mutters: ['不急，我正好记两笔采购账。', '我闻得出来，你在炒什么香料。'],
+    lines: { perfect: ['Wah！这香料配得漂亮，我想谈笔长期生意！', '太好了，香气一层一层，像孟买的晚市。'], good: ['很好吃，香料的火候拿捏得不错。', '不错，味道有记忆点。'], ok: ['味道可以，就是等得我茶都喝了两杯。', '还可以，下次再快一点。'], low: ['嗯……香料没有炒开，有点可惜。', '这个味道，还过不了我的验货关。'] }
+  },
+  {
+    id: 'r-minho', emoji: '🎙️', name: '吃播民浩', color: '#4a5a9a', cityId: null, tag: '首尔美食吃播', trait: 'hearty', voice: 'guoji',
+    orders: ['안녕하세요！我开吃播的，{dish}给我来份大的！', '镜头已经架好了，{dish}快上，我要拍第一口！', '昨天直播被粉丝安利了{dish}，今天必须来试试！'],
+    mutter: '我先对着镜头打个招呼。', mutters: ['我先对着镜头打个招呼。', '没关系，观众最喜欢看现做现吃。'],
+    lines: { perfect: ['대박！这一口太绝了，播放量稳了！', '好吃到想把整锅都打包回去！'], good: ['好吃，味道很实在，观众肯定爱看。', '不错，这一口很有记忆点。'], ok: ['味道不错，就是等得我直播间都聊干了。', '还行，下回上菜快一点，剪辑更顺。'], low: ['嗯……这段可能得剪掉。', '今天这口有点辜负期待啊。'] }
+  },
+  {
+    id: 'r-lucia', emoji: '🌊', name: '旅游记者露西亚', color: '#3f8a6a', cityId: null, tag: '里约旅游记者', trait: 'traveler', voice: 'guoji',
+    orders: ['Oi！我刚下飞机，来份{dish}，要最有当地味道的！', '听说你家的{dish}值得专程来，我连机票都算进稿费了。', '采访了一上午海滩，来份{dish}补充能量！'],
+    mutter: '我先拍两张街景，不着急。', mutters: ['我先拍两张街景，不着急。', '这城市真热闹，我边等边看。'],
+    lines: { perfect: ['Maravilhoso！这味道值得一个大篇幅！', '太棒了，这一口像里约的海风一样热烈。'], good: ['很好吃，味道很有活力。', '不错，吃完又有力气赶稿了。'], ok: ['味道不错，就是等得我相机都拍完两张卡了。', '还可以，下回快一点就更好了。'], low: ['唔……这段我只能如实写进稿子里了。', '今天这口不够热情啊。'] }
+  },
+  {
+    id: 'r-tunde', emoji: '☕', name: '咖啡豆商通德', color: '#8a5a2f', cityId: null, tag: '拉各斯咖啡豆商', trait: 'hearty', voice: 'guoji',
+    orders: ['你好！我运咖啡豆的，来份{dish}，要多给点力气！', '飞了十几个小时，终于吃上热饭了，{dish}来一份！', '听说这里的灶火旺，我要一份{dish}见识见识！'],
+    mutter: '不急，我先把行李放到一边。', mutters: ['不急，我先把行李放到一边。', '我坐会儿就好，闻着香味已经很值。'],
+    lines: { perfect: ['太好了！这味道有劲，吃完能再飞一趟！', '太赞了，热烈又扎实，我喜欢！'], good: ['很好吃，味道很够朋友。', '不错，吃完浑身都暖了。'], ok: ['味道不错，就是等得我咖啡都凉了。', '还行，下次再快一点。'], low: ['嗯……今天这口有点没精神。', '这味道，可配不上这么好的香气。'] }
+  },
+  {
+    id: 'r-elif', emoji: '🧕', name: '地毯商艾莉芙', color: '#9a3f5a', cityId: null, tag: '伊斯坦布尔大巴扎地毯商', trait: 'foodie', voice: 'guoji',
+    orders: ['Merhaba！我挑了一上午地毯，来份{dish}，要精致的。', '我很挑剔的，{dish}请把拿手本事拿出来。', '大巴扎的老朋友都说这里的{dish}好，我特地绕过来。'],
+    mutter: '不急，我正好把店里的新花色记下来。', mutters: ['不急，我正好把店里的新花色记下来。', '好味道值得等，就像好地毯值得等织完。'],
+    lines: { perfect: ['Harika！这一口的层次像最好的手工地毯。', '太漂亮了，香气和味道都织得严丝合缝。'], good: ['很好吃，细节很讲究。', '不错，搭配得很有心思。'], ok: ['味道可以，就是等待稍微磨掉了一点惊喜。', '还行，下回再利落些会更好。'], low: ['唔，今天这口有一点脱线。', '有点遗憾，味道没有织完整。'] }
+  },
+  {
+    id: 'r-sofian', emoji: '📷', name: '摄影师苏菲安', color: '#8a4a3a', cityId: null, tag: '非斯古城摄影师', trait: 'traveler', voice: 'guoji',
+    orders: ['Salam！我先拍张照，再来份{dish}，要最上镜的！', '走了一天古城，来份{dish}歇歇脚。', '听说你家的{dish}颜色好看，我要来验证一下。'],
+    mutter: '我先调一下光圈。', mutters: ['我先调一下光圈。', '不急，这条巷子的光正好。'],
+    lines: { perfect: ['Magnifique！这颜色和味道都不用修图！', '太棒了，这一口能当杂志封面。'], good: ['很好吃，卖相和味道都在线。', '不错，很上镜。'], ok: ['味道不错，就是等得我相机都收起来了。', '还行，下回快些，我赶蓝调时刻。'], low: ['唔……今天这道菜不太上镜。', '有点可惜，颜色和味道都暗了一点。'] }
+  },
+  {
+    id: 'r-mei', emoji: '📚', name: '退休教师梅姨', color: '#7a5a8a', cityId: null, tag: '温哥华退休中文教师', trait: 'senior', voice: 'rechang',
+    orders: ['慢慢做，给我来份{dish}，少放点辣。', '刚从图书馆出来，来份{dish}，热乎就行。', '在国外待久了，最想念这一口{dish}，你用心做。'],
+    mutter: '不急，我正好给孙子回个语音。', mutters: ['不急，我正好给孙子回个语音。', '慢慢来，热乎的才好吃。'],
+    lines: { perfect: ['太好了，这一口有家里的味道。', '真不错，吃完心里熨帖极了。'], good: ['好吃，咸淡刚刚好。', '不错，热热乎乎的。'], ok: ['味道挺好，就是等得我茶都凉了。', '还行，下回快一点就更好了。'], low: ['唉，今天这口有点应付了。', '没关系，下次把火候看住就好。'] }
+  },
+  {
+    id: 'r-diego-es', emoji: '🎸', name: '吉他手迭戈', color: '#b0563a', cityId: null, tag: '马德里弗拉门戈吉他手', trait: 'hot', voice: 'guoji',
+    orders: ['¡Hola！等会儿要演出，{dish}快一点！', '刚排练完，饿得手都抖了，快给我来份{dish}！', '观众还等着返场呢，{dish}麻烦快些！'],
+    mutter: '我先给吉他换根弦。', mutters: ['我先给吉他换根弦。', '老板，节奏跟上，我马上要上台。'],
+    lines: { perfect: ['¡Olé！这味道太有节奏感了！', '太赞了！吃完手上全是劲！'], good: ['好吃，味道很热烈。', '不错，吃完能弹一整场。'], ok: ['味道可以，就是等到我观众都入场了。', '还行，下回快一点。'], low: ['今天这口有点走音啊。', '老板，这味道没踩上拍子。'] }
+  },
+  {
+    id: 'r-ingrid', emoji: '🚲', name: '骑行客英格丽', color: '#4a6a8a', cityId: null, tag: '柏林长途骑行客', trait: 'traveler', voice: 'guoji',
+    orders: ['哈喽，我骑了一上午车，来份{dish}补补体力！', '从城外骑过来的，听说这里{dish}好吃，专程拐一趟。', '我的水壶快空了，先来份{dish}，麻烦快一点。'],
+    mutter: '我先打点水，把车停稳。', mutters: ['我先打点水，把车停稳。', '不着急，我正好看看路线图。'],
+    lines: { perfect: ['太棒了！这一口比下坡还痛快！', '好吃，感觉又能骑五十公里。'], good: ['很好吃，分量和味道都扎实。', '不错，补充体力刚刚好。'], ok: ['味道可以，就是等得我码表都停了。', '还行，下回快一点，我趁天亮多骑一段。'], low: ['唔，今天这份有点掉链子。', '有点可惜，味道没跟上。'] }
+  },
+  {
+    id: 'r-aranya', emoji: '🌿', name: '咖啡农阿兰雅', color: '#6a7a4a', cityId: null, tag: '清迈山城咖啡农', trait: 'foodie', voice: 'sawasdee',
+    orders: ['刚从山上下来，来份{dish}，想尝尝城里的手艺。', '我种咖啡的，嘴巴还算灵，{dish}可别糊弄我。', '今天卖完好豆子，来份{dish}犒劳自己。'],
+    mutter: '不急，我正好闻闻城里的味道。', mutters: ['不急，我正好闻闻城里的味道。', '慢慢做，好味道要像咖啡一样慢慢出。'],
+    lines: { perfect: ['泰好了！这香气像刚烘焙好的豆子，层次真清楚。', '太棒了，酸辣和香料都站得住。'], good: ['很好吃，味道很干净。', '不错，吃完嘴里还有回甘。'], ok: ['味道不错，就是等得我的咖啡都凉了。', '还行，下回快一点更好。'], low: ['唔，今天这口像没烘熟的豆子。', '有点可惜，风味还没出来。'] }
+  },
+  {
+    id: 'r-hana', emoji: '🐙', name: '章鱼烧学徒花', color: '#c45a6a', cityId: null, tag: '大阪小吃摊学徒', trait: 'worker', voice: 'tokyo',
+    orders: ['刚下摊，来份{dish}，吃完还得回去备料！', '同行来取经，{dish}快一点，我只有半小时。', '师傅说让我多尝尝别家，{dish}来一份！'],
+    mutter: '我先系好围裙，不耽误。', mutters: ['我先系好围裙，不耽误。', '都是灶台边的人，我懂的，不急。'],
+    lines: { perfect: ['服了！这火候拿捏得太准了！', '太棒了，这一口值得记进我的修行笔记！'], good: ['很好吃，细节很干净。', '不错，吃完又有力气翻章鱼烧了。'], ok: ['味道可以，就是我的休息时间快到了。', '还行，下回节奏再利落一点。'], low: ['唔，今天这份基本功有点松。', '有点可惜，火候还没到家。'] }
+  },
+  {
+    id: 'r-zain', emoji: '✈️', name: '空乘扎因', color: '#3f6a8a', cityId: null, tag: '国际航班空乘', trait: 'worker', voice: 'arab',
+    orders: ['刚落地，下一班还有两小时，{dish}麻烦快一点。', '飞了一整夜，来份{dish}垫垫，别太辣。', '时差还没倒过来，就想吃口热的，{dish}来一份。'],
+    mutter: '我先回两条工作消息。', mutters: ['我先回两条工作消息。', '不急，我看看登机口信息。'],
+    lines: { perfect: ['太好了，这一口比落地还让人安心。', '很精致，吃完疲惫都散了一半。'], good: ['很好吃，味道很稳。', '不错，暖胃又清爽。'], ok: ['味道可以，就是我的登机时间快到了。', '还行，下回再快一点。'], low: ['唔，今天这口有点不在状态。', '有点遗憾，味道不够利落。'] }
+  },
+  {
+    id: 'r-pablo', emoji: '📮', name: '邮差巴勃罗', color: '#4a7a6a', cityId: null, tag: '瓦尔帕莱索邮差', trait: 'worker', voice: 'guoji',
+    orders: ['¡Hola！还有一袋信没送，{dish}快一点！', '爬了一上午山坡，来份{dish}补充体力。', '送完这条街了，来份{dish}，多给点热乎的！'],
+    mutter: '我把邮包放脚边，不挡路。', mutters: ['我把邮包放脚边，不挡路。', '山坡真陡，正好歇口气。'],
+    lines: { perfect: ['太棒了！这味道比送达最后一封信还开心！', '好吃，吃完又能爬十道坡！'], good: ['很不错，味道很扎实。', '好吃，热乎的正好上路。'], ok: ['味道可以，就是我的邮袋都放凉了。', '还行，下回快一点，趁天黑前送完。'], low: ['唔，今天这口有点送错地址。', '有点可惜，味道没送到点上。'] }
+  },
+  {
+    id: 'r-bao', emoji: '👨‍🍳', name: '邮轮主厨阿宝', color: '#b0443a', cityId: null, tag: '环球邮轮中餐主厨', trait: 'foodie', voice: 'rechang',
+    orders: ['靠港半天，特地来尝{dish}，同行可不留情面。', '在海上做了二十年菜，来份{dish}，让我看看真功夫。', '船员都推荐你家{dish}，我下船就来报到了。'],
+    mutter: '不急，我正好看看你的灶火。', mutters: ['不急，我正好看看你的灶火。', '同行看同行，一眼就知道有没有真东西。'],
+    lines: { perfect: ['漂亮！这锅气，一看就是天天守灶的人。', '太好了，咸淡、火候、香气，全都到位。'], good: ['不错，底子很正，再稳一点就是名菜。', '好吃，味道立得住。'], ok: ['味道可以，就是等得我船笛都响了。', '还行，细节再收一收会更好。'], low: ['同行说句实话，今天这火候散了。', '唔，这口可端不上邮轮的宴会桌。'] }
+  },
+  {
+    id: 'r-nadia', emoji: '🧣', name: '丝路留学生娜迪娅', color: '#6a5a9a', cityId: null, tag: '丝路交换生', trait: 'student', voice: 'guoji',
+    orders: ['下课啦！同学说这里的{dish}好吃，我也来一份！', '刚考完试，来份{dish}庆祝一下！', '我在写丝路饮食的论文，来份{dish}找点灵感。'],
+    mutter: '不急，我正好背几个单词。', mutters: ['不急，我正好背几个单词。', '我先把围巾整理一下。'],
+    lines: { perfect: ['太美味了！我要把这个味道写进论文里！', '好吃到想家，也像在这里找到了新家！'], good: ['很好吃，吃完又有精神了。', '不错，味道很温暖。'], ok: ['味道很好，就是等我同学都吃完走了。', '还行，下回快一点就好。'], low: ['唔……今天这份和我想的不太一样。', '有点可惜，味道还没出来。'] }
+  },
+  {
+    id: 'r-leo', emoji: '🤠', name: '牧场主里奥', color: '#7a6a4a', cityId: null, tag: '新西兰南岛牧场主', trait: 'hearty', voice: 'aussie',
+    orders: ['G\'day！干了一早上农活，{dish}给我来份大的！', '开了一上午拖拉机，饿得前胸贴后背，{dish}快上！', '听说这里的{dish}分量实在，我来验验货！'],
+    mutter: '不急，我先掸掸靴子上的土。', mutters: ['不急，我先掸掸靴子上的土。', '这儿的香味，比牧场上的风还勾人。'],
+    lines: { perfect: ['Mate！这味道太实在了，够劲！', '太棒了，吃完能再干一下午农活！'], good: ['好吃，分量和味道都不错。', '不错，吃饱了好干活。'], ok: ['味道可以，就是等得我的拖拉机都凉了。', '还行，下回快一点。'], low: ['唔，今天这份有点不够实在啊，mate。', '这味道可喂不饱干农活的人。'] }
+  }
+];
+CUSTOMERS.push(...EXTRA_CUSTOMERS);
+CUSTOMER_BOOK.total = CUSTOMERS.length;
+CUSTOMER_BOOK.roamers = CUSTOMERS.filter(c => !c.cityId).length;
+CUSTOMER_BOOK.localsPerCity = 6;
+
+/* ===== avatars.js ===== */
+/* ============================================================
+   食客肖像工坊：为 72 位食客各画一张专属 SVG 手绘肖像
+   - 肤色 8 档 / 年龄 5 档 / 16 种发型 / 14 种头饰 / 4 种胡须 / 4 种眼镜
+   - 每位食客另有服装、配饰、表情、背景纹样，不靠重复 emoji 撑场面
+   ============================================================ */
+
+let __avSeq = 0;
+const AV_SKINS = [
+  { b: '#ffe1cb', s: '#f2c5a6', h: '#fff1e3' },
+  { b: '#f8d2b4', s: '#e8b18e', h: '#ffe8d4' },
+  { b: '#efc19b', s: '#d99d74', h: '#f9dcc2' },
+  { b: '#e2aa7f', s: '#c88a5e', h: '#f2c9a5' },
+  { b: '#cf9465', s: '#b07649', h: '#e4b48b' },
+  { b: '#b87a4d', s: '#965c35', h: '#d09a72' },
+  { b: '#9a613a', s: '#7a4726', h: '#b47c54' },
+  { b: '#7c4a2b', s: '#5f351c', h: '#98623e' }
+];
+const AV_HAIR = {
+  black: '#241813', brown: '#4a2c1c', chestnut: '#6d3d25', auburn: '#8f4227',
+  copper: '#b85a2e', blonde: '#e2b45f', sand: '#d0a071', silver: '#cfcdc7',
+  white: '#eeeae2', rose: '#c85a7a', blue: '#3f6a8a', plum: '#6a4a8a', teal: '#3f7a76'
+};
+const AV_CLOTH = ['#b8453a', '#3f6f6a', '#3f5f8a', '#8a5a3f', '#7a4a7a', '#a8732f', '#4a7a4a', '#b0566a', '#536676', '#6a5a4a'];
+const AV_PATTERNS = ['dots', 'rays', 'waves', 'arches', 'stripes', 'grid', 'leaves', 'sun'];
+
+/* 每位食客的造型档案：肤色 年龄 发型:发色 胡须 眼镜 头饰 配饰 衣服颜色 */
+const AV_LOOKS = {
+  /* 曼谷 */
+  'bkk-somchai': 'skin:5 age:elder hair:short:silver beard:mustache hat:straw cloth:#8d6a3f',
+  'bkk-mali': 'skin:3 age:adult hair:bun:black hat:bandana acc:apron cloth:#c44b3a',
+  'bkk-niran': 'skin:2 age:young hair:bob:black acc:backpack cloth:#d97b4a',
+  'bkk-chai': 'skin:4 age:mid hair:buzz:black glasses:sun acc:scarf cloth:#4a6a7a',
+  'bkk-kanya': 'skin:3 age:elder hair:bun:silver hat:flower acc:earrings cloth:#c46a75',
+  'bkk-boom': 'skin:3 age:child hair:short:black hat:headband acc:none cloth:#b0472f',
+  /* 东京 */
+  'ty-hanako': 'skin:1 age:elder hair:bun:white glasses:round acc:apron cloth:#9a6a3f',
+  'ty-sora': 'skin:1 age:young hair:short:black glasses:square acc:headphones cloth:#3f7f86',
+  'ty-yui': 'skin:0 age:young hair:bob:rose acc:earrings cloth:#b0587a',
+  'ty-kenta': 'skin:2 age:young hair:spiky:black hat:bandana acc:apron cloth:#a4472f',
+  'ty-ren': 'skin:1 age:mid hair:short:black hat:bandana acc:apron cloth:#3f7f86',
+  'ty-miku': 'skin:0 age:young hair:twintails:blue acc:headphones cloth:#6a5aa0',
+  /* 开罗 */
+  'cai-omar': 'skin:5 age:mid hair:short:black beard:beard hat:turban cloth:#8d5a3b',
+  'cai-laila': 'skin:4 age:adult hair:hijab:teal hat:hijab acc:earrings cloth:#9a4c76',
+  'cai-yusuf': 'skin:4 age:young hair:curly:black acc:backpack cloth:#c9874a',
+  'cai-mona': 'skin:3 age:mid hair:hijab:plum hat:hijab acc:apron cloth:#b4513f',
+  'cai-karim': 'skin:6 age:adult hair:short:black beard:stubble hat:turban acc:scarf cloth:#3f6a7a',
+  'cai-salma': 'skin:3 age:young hair:hijab:brown hat:hijab glasses:round cloth:#9a4c76',
+  /* 巴黎 */
+  'par-henri': 'skin:1 age:elder hair:short:silver glasses:round hat:beret acc:scarf cloth:#8d6a56',
+  'par-claire': 'skin:0 age:adult hair:bob:chestnut acc:earrings cloth:#b0587a',
+  'par-luc': 'skin:2 age:young hair:short:brown acc:apron cloth:#3f7f86',
+  'par-amelie': 'skin:0 age:young hair:long:chestnut acc:scarf cloth:#7a6a9a',
+  'par-ines': 'skin:3 age:young hair:ponytail:brown acc:apron cloth:#7a5a8a',
+  'par-marcel': 'skin:1 age:mid hair:short:chestnut beard:mustache hat:beret acc:scarf cloth:#c46a3f',
+  /* 罗马 */
+  'rom-marco': 'skin:2 age:mid hair:bald:brown beard:mustache acc:apron cloth:#8d5a3b',
+  'rom-giulia': 'skin:1 age:young hair:wavy:auburn hat:bandana cloth:#b0587a',
+  'rom-luca': 'skin:3 age:young hair:short:black hat:headband acc:none cloth:#3f7a8a',
+  'rom-sofia': 'skin:0 age:young hair:braids:brown acc:backpack cloth:#c97a4a',
+  'rom-nonna': 'skin:2 age:elder hair:bun:silver hat:headscarf acc:apron cloth:#a4513f',
+  'rom-matteo': 'skin:3 age:young hair:short:brown hat:cap acc:backpack cloth:#3f7a6a',
+  /* 墨西哥城 */
+  'mx-diego': 'skin:4 age:elder hair:short:silver hat:straw acc:scarf cloth:#8d6a3f',
+  'mx-sofia': 'skin:3 age:adult hair:braids:black hat:bandana acc:apron cloth:#c44b3a',
+  'mx-ana': 'skin:2 age:young hair:long:black acc:earrings cloth:#b0587a',
+  'mx-carlos': 'skin:3 age:young hair:curly:black glasses:square acc:backpack cloth:#4a6a9a',
+  'mx-lupita': 'skin:4 age:elder hair:braids:silver hat:flower acc:scarf cloth:#c9636f',
+  'mx-tomas': 'skin:3 age:child hair:short:black hat:sombrero acc:none cloth:#c9873a',
+  /* 悉尼 */
+  'syd-jack': 'skin:1 age:mid hair:wavy:blonde beard:stubble acc:none cloth:#8d6a3f',
+  'syd-emma': 'skin:2 age:adult hair:bun:brown hat:cap acc:scarf cloth:#3f5f8a',
+  'syd-liam': 'skin:0 age:young hair:short:sand beard:stubble glasses:round acc:apron cloth:#3f7a8a',
+  'syd-chloe': 'skin:1 age:young hair:ponytail:blonde acc:backpack cloth:#c97a4a',
+  'syd-mia': 'skin:2 age:adult hair:ponytail:copper hat:cap acc:none cloth:#3f7a8a',
+  'syd-noah': 'skin:6 age:adult hair:curly:black hat:headband acc:none cloth:#8a5a3a',
+  /* 纽约 */
+  'ny-frank': 'skin:1 age:elder hair:bald:silver hat:cap acc:scarf cloth:#8d6a3f',
+  'ny-maya': 'skin:5 age:adult hair:bob:black glasses:square acc:earrings cloth:#3f5f8a',
+  'ny-jay': 'skin:6 age:adult hair:afro:black glasses:sun acc:none cloth:#5a4a8a',
+  'ny-ethan': 'skin:0 age:young hair:short:brown glasses:round acc:backpack cloth:#4a6a9a',
+  'ny-gloria': 'skin:2 age:mid hair:bun:black acc:apron cloth:#b0443a',
+  'ny-marcus': 'skin:6 age:young hair:short:black hat:beanie acc:scarf cloth:#5a4a8a',
+  /* 过路食客 */
+  'r-yuan': 'skin:3 age:young hair:short:black hat:sunhat acc:backpack cloth:#4a7a6a',
+  'r-anna': 'skin:0 age:young hair:long:blonde hat:beanie acc:scarf cloth:#c98a4a',
+  'r-louis': 'skin:1 age:mid hair:wavy:brown beard:goatee acc:camera cloth:#3f6a8a',
+  'r-lin': 'skin:1 age:young hair:bun:black acc:earrings cloth:#4a8a8a',
+  'r-fei': 'skin:3 age:young hair:short:black hat:cap acc:backpack cloth:#d98a3a',
+  'r-su': 'skin:0 age:adult hair:long:black glasses:round acc:earrings cloth:#7a5a7a',
+  'r-shan': 'skin:2 age:adult hair:short:brown glasses:square acc:camera cloth:#6a7a4a',
+  'r-fan': 'skin:4 age:mid hair:short:black beard:stubble hat:cap cloth:#536676',
+  'r-priya': 'skin:4 age:adult hair:braids:black acc:earrings cloth:#c96a3a',
+  'r-minho': 'skin:1 age:young hair:bowl:black acc:headphones cloth:#4a5a9a',
+  'r-lucia': 'skin:3 age:young hair:curly:brown hat:sunhat acc:camera cloth:#3f8a6a',
+  'r-tunde': 'skin:7 age:mid hair:short:black beard:beard hat:kufi acc:none cloth:#8a5a2f',
+  'r-elif': 'skin:2 age:adult hair:hijab:auburn hat:hijab acc:earrings cloth:#9a3f5a',
+  'r-sofian': 'skin:4 age:young hair:curly:black hat:beanie acc:camera cloth:#8a4a3a',
+  'r-mei': 'skin:1 age:elder hair:bun:silver glasses:round acc:scarf cloth:#7a5a8a',
+  'r-diego-es': 'skin:3 age:young hair:short:black hat:beret beard:goatee cloth:#b0563a',
+  'r-ingrid': 'skin:0 age:young hair:braids:blonde glasses:round hat:sunhat acc:backpack cloth:#4a6a8a',
+  'r-aranya': 'skin:3 age:adult hair:long:black hat:headband acc:earrings cloth:#6a7a4a',
+  'r-hana': 'skin:0 age:young hair:bob:rose hat:bandana acc:apron cloth:#c45a6a',
+  'r-zain': 'skin:4 age:young hair:short:black hat:cap acc:scarf cloth:#3f6a8a',
+  'r-pablo': 'skin:3 age:mid hair:short:brown hat:cap beard:mustache acc:camera cloth:#4a7a6a',
+  'r-bao': 'skin:2 age:mid hair:short:black hat:chef acc:apron cloth:#b0443a',
+  'r-nadia': 'skin:1 age:young hair:long:chestnut hat:beanie acc:scarf cloth:#6a5a9a',
+  'r-leo': 'skin:1 age:mid hair:wavy:sand beard:beard hat:sunhat cloth:#7a6a4a'
+};
+
+function avLight(hex, amt) {
+  try {
+    const n = parseInt(hex.replace('#', ''), 16);
+    const f = v => clamp(Math.round(v + (amt > 0 ? (255 - v) * amt : v * amt)), 0, 255);
+    const r = f((n >> 16) & 255), g = f((n >> 8) & 255), b = f(n & 255);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  } catch (e) { return hex; }
+}
+function avDark(hex, amt) { return avLight(hex, -Math.abs(amt)); }
+
+function lookOf(c) {
+  const h = hashStr((c && (c.id || c.name)) || 'guest');
+  const spec = AV_LOOKS[c.id] || '';
+  const kv = {};
+  spec.split(/\s+/).filter(Boolean).forEach(tok => { const a = tok.split(':'); kv[a[0]] = a.slice(1); });
+  const hairStyleList = ['short', 'bob', 'long', 'bun', 'ponytail', 'curly', 'braids', 'wavy', 'bowl', 'buzz', 'bald', 'afro', 'spiky', 'twintails', 'mohawk', 'short'];
+  const hairColList = Object.keys(AV_HAIR);
+  const hatList = ['none', 'none', 'none', 'cap', 'beanie', 'bandana', 'straw', 'headband'];
+  const patList = AV_PATTERNS;
+  const bg = (c && c.color) || AV_CLOTH[h % AV_CLOTH.length];
+  const L = {
+    skin: kv.skin ? Number(kv.skin[0]) : (h % AV_SKINS.length),
+    age: kv.age ? kv.age[0] : (h % 5 === 0 ? 'young' : 'adult'),
+    hair: kv.hair ? kv.hair[0] : hairStyleList[h % hairStyleList.length],
+    hairColor: kv.hair && kv.hair[1] ? kv.hair[1] : hairColList[(h >> 4) % hairColList.length],
+    beard: kv.beard ? kv.beard[0] : (kv.age && kv.age[0] === 'elder' && (h % 3 === 0) ? 'stubble' : 'none'),
+    glasses: kv.glasses ? kv.glasses[0] : ((h >> 6) % 7 === 0 ? 'round' : 'none'),
+    hat: kv.hat ? kv.hat[0] : hatList[(h >> 8) % hatList.length],
+    acc: kv.acc ? kv.acc[0] : ['none', 'none', 'earrings', 'scarf'][(h >> 11) % 4],
+    cloth: kv.cloth ? kv.cloth[0] : AV_CLOTH[(h >> 13) % AV_CLOTH.length],
+    bg,
+    pattern: patList[(h >> 17) % patList.length]
+  };
+  if (L.age === 'elder' && ['black', 'brown', 'chestnut'].includes(L.hairColor)) L.hairColor = (h % 2 ? 'silver' : 'gray');
+  if (L.hair === 'hijab') L.hat = 'hijab';
+  if (L.hat === 'hijab') { L.hair = 'hijab'; L.hairColor = kv.hair && kv.hair[1] ? kv.hair[1] : 'teal'; }
+  if (!AV_HAIR[L.hairColor] && L.hairColor !== 'gray') L.hairColor = 'black';
+  return L;
+}
+
+function avPatternSvg(type, color, id) {
+  let inner = '';
+  if (type === 'dots') inner = `<circle cx="6" cy="6" r="2.2" fill="${color}"/><circle cx="16" cy="15" r="1.4" fill="${color}"/>`;
+  else if (type === 'rays') inner = `<path d="M10 0 L14 10 L10 20 L6 10Z" fill="${color}"/>`;
+  else if (type === 'waves') inner = `<path d="M0 5 Q5 0 10 5 T20 5 M0 15 Q5 10 10 15 T20 15" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+  else if (type === 'arches') inner = `<path d="M0 20 V10 A10 10 0 0 1 20 10 V20 M-10 20 V10 A10 10 0 0 1 10 10" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+  else if (type === 'stripes') inner = `<path d="M-6 22 L22 -6 M4 26 L28 2" stroke="${color}" stroke-width="4.5"/>`;
+  else if (type === 'grid') inner = `<path d="M0 10 H20 M10 0 V20" stroke="${color}" stroke-width="1.8"/>`;
+  else if (type === 'leaves') inner = `<path d="M4 16 Q4 7 12 6 Q12 14 4 16Z M14 8 Q18 2 22 4 Q20 10 14 8Z" fill="${color}"/>`;
+  else inner = `<circle cx="10" cy="10" r="4" fill="none" stroke="${color}" stroke-width="2"/><path d="M10 1 V4 M10 16 V19 M1 10 H4 M16 10 H19 M4 4 L6 6 M14 14 L16 16 M16 4 L14 6 M6 14 L4 16" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`;
+  return `<pattern id="${id}" width="20" height="20" patternUnits="userSpaceOnUse">${inner}</pattern>`;
+}
+
+function avHairBack(L, col) {
+  const st = L.hair;
+  if (st === 'long') return `<path d="M31 52 C27 76 26 98 31 112 C39 105 42 88 42 68Z M89 52 C93 76 94 98 89 112 C81 105 78 88 78 68Z" fill="${avDark(col, .16)}"/>`;
+  if (st === 'bob') return `<path d="M30 54 C28 31 43 19 60 19 C77 19 92 31 90 54 L88 76 C84 82 78 81 76 76 L44 76 C42 81 36 82 32 76Z" fill="${col}"/>`;
+  if (st === 'wavy') return `<path d="M31 50 C26 68 28 86 24 98 C34 96 36 88 38 78 L40 60Z M89 50 C94 68 92 86 96 98 C86 96 84 88 82 78 L80 60Z" fill="${avDark(col, .14)}"/>`;
+  if (st === 'curly') {
+    let s = `<g fill="${col}">`;
+    for (let i = 0; i < 12; i++) {
+      const a = Math.PI * (0.82 + i * 0.118), x = 60 + Math.cos(a) * 31, y = 50 + Math.sin(a) * 27;
+      s += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="${i % 2 ? 11 : 12.5}"/>`;
+    }
+    return s + '</g>';
+  }
+  if (st === 'afro') return `<g fill="${col}"><circle cx="60" cy="34" r="31"/><circle cx="34" cy="50" r="17"/><circle cx="86" cy="50" r="17"/><circle cx="42" cy="27" r="16"/><circle cx="78" cy="27" r="16"/></g>`;
+  if (st === 'ponytail') return `<path d="M79 36 C99 34 108 53 103 74 C100 86 91 91 86 83 C90 68 88 51 76 43Z" fill="${col}"/><circle cx="84" cy="39" r="5" fill="#e2b45f"/>`;
+  if (st === 'braids') return `<g fill="${avDark(col, .08)}">${[0, 1].map(side => [0, 1, 2, 3].map(i => `<circle cx="${side ? 86 - i * 2 : 34 + i * 2}" cy="${70 + i * 9}" r="${6.2 - i * 0.5}"/>`).join('')).join('')}</g><path d="M31 99 H39 M81 99 H89" stroke="#e2b45f" stroke-width="3" stroke-linecap="round"/>`;
+  if (st === 'twintails') return `<g fill="${col}"><path d="M36 42 C20 48 16 68 22 88 C27 80 30 68 31 54Z"/><path d="M84 42 C100 48 104 68 98 88 C93 80 90 68 89 54Z"/><circle cx="36" cy="43" r="5" fill="#e26a8a"/><circle cx="84" cy="43" r="5" fill="#e26a8a"/></g>`;
+  return '';
+}
+
+function avHairFront(L, col) {
+  const st = L.hair;
+  if (st === 'hijab') return '';
+  if (st === 'bald') return `<path d="M36 48 C35 53 35 59 37 63 L41 60 L41 50Z M84 48 C85 53 85 59 83 63 L79 60 L79 50Z" fill="${col}"/>`;
+  if (st === 'buzz') return `<path d="M36 52 C35 31 46 21 60 21 C74 21 85 31 84 52 C80 41 72 35 62 34 C52 35 42 41 36 52Z" fill="${col}" opacity=".9"/>`;
+  if (st === 'mohawk') return `<path d="M50 42 L48 22 L55 27 L58 12 L64 26 L70 18 L72 42Z" fill="${col}"/><path d="M36 50 C36 38 43 29 52 26 L52 38 C45 40 40 45 36 50Z M84 50 C84 38 77 29 68 26 L68 38 C75 40 80 45 84 50Z" fill="${col}" opacity=".25"/>`;
+  if (st === 'bob') return `<path d="M34 54 C34 31 45 20 60 20 C76 20 86 32 86 53 C80 42 72 37 60 37 C50 37 41 43 34 54Z" fill="${col}"/><path d="M50 32 Q62 27 73 33" stroke="rgba(255,255,255,.22)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (st === 'long') return `<path d="M36 54 C34 32 45 20 61 20 C77 20 87 33 85 55 C78 42 70 36 58 37 C48 38 41 44 36 54Z" fill="${col}"/><path d="M46 30 Q57 24 69 27" stroke="rgba(255,255,255,.2)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+  if (st === 'bowl') return `<path d="M34 54 C33 30 45 19 60 19 C75 19 87 30 86 54 C82 45 76 42 70 43 C62 45 52 45 44 42 C40 44 37 48 34 54Z" fill="${col}"/>`;
+  if (st === 'spiky') return `<path d="M35 52 L32 34 L41 37 L43 21 L52 30 L59 15 L66 29 L76 20 L78 36 L88 35 L84 53 C78 42 70 37 60 37 C50 37 42 42 35 52Z" fill="${col}"/>`;
+  if (st === 'curly') return `<g fill="${col}"><circle cx="46" cy="28" r="9"/><circle cx="58" cy="23" r="10"/><circle cx="71" cy="27" r="9"/><circle cx="39" cy="41" r="8"/><circle cx="81" cy="41" r="8"/></g>`;
+  if (st === 'afro') return `<path d="M35 47 C37 31 47 24 60 24 C73 24 83 31 85 47 C76 38 68 35 58 37 C49 39 41 42 35 47Z" fill="${col}"/>`;
+  if (st === 'braids') return `<path d="M35 53 C35 31 46 21 60 21 C74 21 86 31 84 53 C79 42 71 36 60 36 C50 36 42 42 35 53Z" fill="${col}"/>`;
+  if (st === 'wavy') return `<path d="M35 55 C34 32 45 20 61 20 C77 20 87 33 85 56 C80 45 75 43 69 39 C63 43 55 40 49 43 C43 44 38 49 35 55Z" fill="${col}"/>`;
+  if (st === 'bun') return `<circle cx="60" cy="14" r="10" fill="${col}"/><path d="M36 54 C35 32 46 21 60 21 C74 21 86 32 84 54 C78 43 70 37 60 37 C50 37 43 43 36 54Z" fill="${col}"/><path d="M52 13 Q60 8 68 14" stroke="rgba(255,255,255,.22)" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  if (st === 'ponytail') return `<path d="M35 54 C35 32 46 21 60 21 C74 21 86 32 84 54 C78 43 71 37 61 37 C51 37 43 43 35 54Z" fill="${col}"/>`;
+  if (st === 'twintails') return `<path d="M35 53 C35 31 46 21 60 21 C74 21 86 31 84 53 C78 43 70 37 60 37 C51 37 43 43 35 53Z" fill="${col}"/>`;
+  return `<path d="M35 54 C34 32 45 20 60 20 C75 20 86 32 85 54 C79 43 72 38 63 35 C54 36 44 41 35 54Z" fill="${col}"/><path d="M45 31 Q56 24 68 27" stroke="rgba(255,255,255,.2)" stroke-width="3" fill="none" stroke-linecap="round"/>`;
+}
+
+function avHat(L, col, accent) {
+  const hat = L.hat;
+  if (hat === 'chef') return `<g><circle cx="46" cy="17" r="11" fill="#fffaf0"/><circle cx="60" cy="12" r="12.5" fill="#fffaf0"/><circle cx="74" cy="17" r="11" fill="#fffaf0"/><rect x="43" y="22" width="34" height="12" rx="4" fill="#f6ecd8"/><path d="M43 29 H77" stroke="#d9c9ad" stroke-width="1.6"/></g>`;
+  if (hat === 'straw') return `<g><ellipse cx="60" cy="31" rx="35" ry="9" fill="#d9b26f"/><path d="M37 31 C38 15 47 9 60 9 C73 9 82 15 83 31Z" fill="#e6c384"/><path d="M39 26 Q60 31 81 26 L81 31 Q60 36 39 31Z" fill="#b4433a"/><path d="M44 18 Q60 12 76 18" stroke="rgba(255,255,255,.3)" stroke-width="2.4" fill="none"/></g>`;
+  if (hat === 'sombrero') return `<g><ellipse cx="60" cy="30" rx="39" ry="10" fill="#c99a4a"/><path d="M41 30 C41 12 50 6 60 6 C70 6 79 12 79 30Z" fill="#d9ad5c"/><path d="M42 26 Q60 33 78 26 L78 31 Q60 38 42 31Z" fill="#8a3a2f"/><path d="M60 6 L55 14 L60 12 L65 14Z" fill="#e9c77a"/></g>`;
+  if (hat === 'cap') return `<g><path d="M37 32 C37 16 49 11 61 11 C73 11 82 18 82 32Z" fill="${accent}"/><path d="M76 29 Q96 28 102 36 Q90 39 76 35Z" fill="${avDark(accent, .18)}"/><circle cx="60" cy="11" r="2.6" fill="${avLight(accent, .3)}"/><path d="M44 23 Q60 18 76 23" stroke="rgba(255,255,255,.28)" stroke-width="2.2" fill="none"/></g>`;
+  if (hat === 'beanie') return `<g><path d="M35 34 C35 16 47 9 60 9 C73 9 85 16 85 34Z" fill="${accent}"/><rect x="34" y="28" width="52" height="10" rx="5" fill="${avLight(accent, .14)}"/><circle cx="60" cy="8" r="7" fill="${avLight(accent, .24)}"/><path d="M43 27 V35 M52 26 V36 M60 26 V36 M68 26 V36 M77 27 V35" stroke="rgba(255,255,255,.22)" stroke-width="2"/></g>`;
+  if (hat === 'beret') return `<g><ellipse cx="56" cy="19" rx="27" ry="11" fill="${accent}" transform="rotate(-9 56 19)"/><path d="M37 28 Q57 34 78 24" stroke="${avDark(accent, .24)}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M62 9 Q64 4 68 6" stroke="${avDark(accent, .2)}" stroke-width="3" fill="none" stroke-linecap="round"/></g>`;
+  if (hat === 'sailor') return `<g><ellipse cx="60" cy="28" rx="30" ry="8" fill="#f6eedd"/><path d="M41 28 C42 14 50 10 60 10 C70 10 78 14 79 28Z" fill="#f6eedd"/><path d="M40 26 Q60 32 80 26 L80 31 Q60 37 40 31Z" fill="${accent}"/></g>`;
+  if (hat === 'sunhat') return `<g><ellipse cx="60" cy="34" rx="40" ry="10" fill="#e3c489" transform="rotate(-5 60 34)"/><path d="M38 33 C39 12 48 5 60 5 C72 5 81 12 82 33Z" fill="#efd49d"/><path d="M40 27 Q60 32 80 27 L81 33 Q60 38 39 33Z" fill="${accent}"/><path d="M49 30 Q61 25 72 28" stroke="${accent}" stroke-width="3" fill="none" stroke-linecap="round" opacity=".85"/><circle cx="55" cy="31" r="4" fill="#e26a8a"/><circle cx="66" cy="30" r="3.4" fill="#e26a8a"/></g>`;
+  if (hat === 'headband') return `<path d="M35 40 Q60 31 85 40 L85 48 Q60 39 35 48Z" fill="${accent}"/><path d="M82 39 Q93 35 97 42 Q90 42 86 47Z" fill="${avDark(accent, .12)}"/>`;
+  if (hat === 'bandana') return `<g><path d="M35 40 Q60 28 85 40 L85 48 Q60 36 35 48Z" fill="${accent}"/><path d="M82 41 Q93 42 95 51 L89 48 L87 55 Q84 47 80 46Z" fill="${avDark(accent, .12)}"/><circle cx="47" cy="40" r="1.7" fill="#fff6e2"/><circle cx="62" cy="38" r="1.7" fill="#fff6e2"/><circle cx="74" cy="41" r="1.7" fill="#fff6e2"/></g>`;
+  if (hat === 'headscarf') return `<g><path d="M34 52 C30 30 44 16 60 16 C76 16 91 30 86 52 C82 62 74 68 72 76 L48 76 C46 68 38 62 34 52Z" fill="${accent}"/><path d="M39 33 Q59 21 80 34" stroke="rgba(255,255,255,.25)" stroke-width="3" fill="none"/><path d="M79 68 Q92 74 91 88 L82 84 Q82 77 74 76Z" fill="${avDark(accent, .14)}"/><circle cx="48" cy="41" r="2.2" fill="#fff3dc" opacity=".7"/><circle cx="64" cy="34" r="2.2" fill="#fff3dc" opacity=".7"/><circle cx="74" cy="45" r="2.2" fill="#fff3dc" opacity=".7"/></g>`;
+  if (hat === 'flower') return `<g transform="translate(80 31)"><circle cx="0" cy="-5" r="4.2" fill="#fff4e4"/><circle cx="5" cy="-1.5" r="4.2" fill="#ffe9d2"/><circle cx="3" cy="4.5" r="4.2" fill="#fff4e4"/><circle cx="-3" cy="4.5" r="4.2" fill="#ffe9d2"/><circle cx="-5" cy="-1.5" r="4.2" fill="#fff4e4"/><circle cx="0" cy="0" r="3" fill="#e2b04a"/></g>`;
+  if (hat === 'turban') return `<g><path d="M32 44 C30 22 47 12 62 15 C80 12 92 25 87 44 C78 35 69 32 60 35 C49 32 40 37 32 44Z" fill="${accent}"/><path d="M36 34 Q58 24 84 35 M40 25 Q60 18 78 27 M45 40 Q61 33 78 41" stroke="rgba(255,255,255,.3)" stroke-width="2.6" fill="none" stroke-linecap="round"/><circle cx="61" cy="31" r="4.2" fill="#f2cf7a" stroke="#b98a2c" stroke-width="1.4"/></g>`;
+  if (hat === 'kufi') return `<g><path d="M38 29 C38 14 48 9 60 9 C72 9 82 14 82 29Z" fill="${accent}"/><rect x="37" y="26" width="46" height="7" rx="3.5" fill="${avLight(accent, .18)}"/><path d="M46 22 L50 15 M55 22 L59 14 M64 22 L68 15 M73 22 L76 17" stroke="rgba(255,255,255,.35)" stroke-width="1.8"/></g>`;
+  if (hat === 'hijab') return avHijab(L, col);
+  return '';
+}
+
+function avHijab(L, col) {
+  const scarf = AV_HAIR[L.hairColor] || '#3f6a7a';
+  const dark = avDark(scarf, .18), light = avLight(scarf, .2);
+  return `<g><path fill-rule="evenodd" d="M27 62 C24 29 41 12 60 12 C79 12 96 29 93 62 L100 106 H20Z M39 48 C39 34 48 27 60 27 C72 27 81 34 81 48 C83 64 74 81 60 83 C46 81 37 64 39 48Z" fill="${scarf}"/>
+    <path d="M42 40 Q60 24 80 41" stroke="${light}" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+    <path d="M39 58 C42 72 51 82 60 84 C70 82 79 71 82 57" stroke="${dark}" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M33 72 C36 88 35 96 31 104 M87 70 C86 86 90 96 95 103" stroke="${dark}" stroke-width="2.2" fill="none" opacity=".65"/>
+    <path d="M60 84 C66 91 75 95 84 96" stroke="${light}" stroke-width="2.2" fill="none" opacity=".6"/></g>`;
+}
+
+function avBeard(kind, col) {
+  if (kind === 'beard') return `<path d="M39 56 C40 68 46 77 52 80 C52 87 56 92 60 93 C64 92 68 87 68 80 C74 77 80 68 81 56 L77 61 C74 70 68 74 60 74 C52 74 46 70 43 61Z" fill="${col}"/>`;
+  if (kind === 'goatee') return `<path d="M53 77 Q60 73 67 77 Q65 86 60 88 Q55 86 53 77Z" fill="${col}"/>`;
+  return '';
+}
+
+function avMoustache(col) {
+  return `<path d="M51 66 Q55 62.5 60 65.5 Q65 62.5 69 66 Q65 68.5 60 67.5 Q55 68.5 51 66Z" fill="${col}"/>`;
+}
+
+function avFace(L, skin, col, h) {
+  const elder = L.age === 'elder';
+  const child = L.age === 'child';
+  const eyeY = child ? 55 : 54;
+  const eyeMode = elder ? 'happy' : ['open', 'open', 'open', 'happy', 'wink'][h % 5];
+  const mouthMode = ['smile', 'grin', 'smile', 'neutral', 'smirk', 'smile'][(h >> 3) % 6];
+  const browLift = L.age === 'young' || child ? 43 : 44;
+  let eyes = '';
+  if (eyeMode === 'happy') eyes = `<path d="M44 ${eyeY} Q49 ${eyeY - 5} 54 ${eyeY}" stroke="#3b2418" stroke-width="2.6" fill="none" stroke-linecap="round"/><path d="M66 ${eyeY} Q71 ${eyeY - 5} 76 ${eyeY}" stroke="#3b2418" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+  else {
+    const eye = (x, open, look = 0) => open
+      ? `<ellipse cx="${x}" cy="${eyeY}" rx="${child ? 4.8 : 4.2}" ry="${child ? 5.4 : 4.8}" fill="#fffaf2"/><circle cx="${x + look}" cy="${eyeY + 0.4}" r="${child ? 2.9 : 2.5}" fill="#2c1b14"/><circle cx="${x + look - 0.9}" cy="${eyeY - 0.9}" r="1" fill="#fff"/>`
+      : `<path d="M${x - 5} ${eyeY} Q${x} ${eyeY - 4.6} ${x + 5} ${eyeY}" stroke="#3b2418" stroke-width="2.6" fill="none" stroke-linecap="round"/>`;
+    eyes = eye(49, true, h % 2 ? 0.7 : -0.4) + eye(71, eyeMode !== 'wink', h % 2 ? 0.6 : 0);
+  }
+  const brows = `<path d="M43 ${browLift} Q49 ${browLift - 3.4} 55 ${browLift}" stroke="${avDark(col, .2)}" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M65 ${browLift} Q71 ${browLift - 3.4} 77 ${browLift}" stroke="${avDark(col, .2)}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  let mouth = '';
+  if (mouthMode === 'grin') mouth = `<path d="M50 68.5 Q60 80 70 68.5 Q60 72 50 68.5Z" fill="#7c3a2e"/><path d="M53 70 Q60 74.6 67 70Z" fill="#fffaf3"/>`;
+  else if (mouthMode === 'neutral') mouth = `<path d="M54 71 Q60 72.6 66 71" stroke="#7c3a2e" stroke-width="2.3" fill="none" stroke-linecap="round"/>`;
+  else if (mouthMode === 'smirk') mouth = `<path d="M53 71.5 Q60 74.5 68 68.5" stroke="#7c3a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  else mouth = `<path d="M52 69.5 Q60 76.5 68 69.5" stroke="#7c3a2e" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
+  const wrinkles = elder ? `<path d="M51 38.5 Q60 36.5 69 38.5 M39 54 L35 52 M39 58 L35 59 M81 54 L85 52 M81 58 L85 59" stroke="${avDark(skin.s, .12)}" stroke-width="1.3" fill="none" stroke-linecap="round" opacity=".7"/>` : '';
+  const stubble = L.beard === 'stubble' ? `<path d="M39 56 C40 68 46 77 52 80 C52 87 56 92 60 93 C64 92 68 87 68 80 C74 77 80 68 81 56 L77 61 C74 70 68 74 60 74 C52 74 46 70 43 61Z" fill="${col}" opacity=".26"/>` : '';
+  return `<ellipse cx="44" cy="64" rx="6" ry="3.2" fill="#e06454" opacity=".22"/><ellipse cx="76" cy="64" rx="6" ry="3.2" fill="#e06454" opacity=".22"/>${wrinkles}${brows}${eyes}<path d="M60 58 Q57.5 62.5 60 63.8 Q62.5 62.5 60 58Z" fill="${avDark(skin.s, .14)}" opacity=".8"/>${stubble}${avBeard(L.beard, col)}${mouth}${L.beard === 'beard' || L.beard === 'mustache' ? avMoustache(col) : ''}`;
+}
+
+function avGlasses(kind) {
+  if (kind === 'round') return `<g fill="none" stroke="#3b2a20" stroke-width="2.2"><circle cx="49" cy="54" r="8"/><circle cx="71" cy="54" r="8"/><path d="M57 54 Q60 51.5 63 54 M41 52 L36 50 M79 52 L84 50"/></g><circle cx="46" cy="51" r="2.2" fill="rgba(255,255,255,.45)"/><circle cx="68" cy="51" r="2.2" fill="rgba(255,255,255,.45)"/>`;
+  if (kind === 'square') return `<g fill="rgba(255,255,255,.12)" stroke="#3b2a20" stroke-width="2.2"><rect x="39" y="46" width="20" height="15" rx="4"/><rect x="61" y="46" width="20" height="15" rx="4"/><path d="M59 53 H61 M39 51 L35 49 M81 51 L85 49" fill="none"/></g>`;
+  if (kind === 'sun') return `<g stroke="#2c211a" stroke-width="2.4"><path d="M38 48 Q49 42 58 48 L57 60 Q49 64 40 59Z" fill="#2f3a44"/><path d="M62 48 Q71 42 82 48 L80 59 Q71 64 63 60Z" fill="#2f3a44"/><path d="M58 51 Q60 49 62 51 M38 48 L34 47 M82 48 L86 47" fill="none"/></g><path d="M42 49 L52 47 M66 49 L76 47" stroke="rgba(255,255,255,.45)" stroke-width="2" stroke-linecap="round"/>`;
+  return '';
+}
+
+function avAccessories(L, cloth2, skin) {
+  let s = '';
+  const acc = L.acc;
+  if (acc === 'earrings') s += `<circle cx="35" cy="66" r="3.6" fill="none" stroke="#e6b84f" stroke-width="2.2"/><circle cx="85" cy="66" r="3.6" fill="none" stroke="#e6b84f" stroke-width="2.2"/>`;
+  if (acc === 'headphones') s += `<path d="M32 48 C32 22 88 22 88 48" stroke="#33404a" stroke-width="6" fill="none" stroke-linecap="round"/><rect x="26" y="43" width="12" height="21" rx="6" fill="${cloth2}" stroke="#33404a" stroke-width="2.2"/><rect x="82" y="43" width="12" height="21" rx="6" fill="${cloth2}" stroke="#33404a" stroke-width="2.2"/>`;
+  if (acc === 'camera') s += `<path d="M46 88 L54 108 M74 88 L66 108" stroke="#4a3427" stroke-width="3"/><rect x="49" y="103" width="22" height="14" rx="4" fill="#3a4752" stroke="#f6ead4" stroke-width="1.6"/><circle cx="60" cy="110" r="4.4" fill="#8fb9c6" stroke="#26323a" stroke-width="1.6"/><circle cx="67" cy="106" r="1.6" fill="#f2cf7a"/>`;
+  if (acc === 'scarf') s += `<path d="M44 86 Q60 95 76 86 L80 95 Q60 105 40 95Z" fill="${cloth2}"/><path d="M72 94 Q82 100 80 112 L72 109 Q75 102 68 98Z" fill="${avDark(cloth2, .12)}"/>`;
+  if (acc === 'tie') s += `<path d="M56 94 L64 94 L67 101 L60 105 L53 101Z" fill="${cloth2}"/><path d="M60 105 L65 114 L60 122 L55 114Z" fill="${cloth2}"/>`;
+  if (acc === 'backpack') s += `<path d="M43 90 Q39 98 42 108 M77 90 Q81 98 78 108" stroke="${cloth2}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
+  return s;
+}
+
+function avatarSvg(c, opts = {}) {
+  if (!c) return '';
+  const L = lookOf(c), h = hashStr(c.id || c.name || 'guest');
+  const skin = AV_SKINS[clamp(L.skin, 0, AV_SKINS.length - 1)];
+  let col = AV_HAIR[L.hairColor] || AV_HAIR.black;
+  if (L.hairColor === 'gray' || (L.age === 'elder' && L.hairColor === 'silver')) col = L.hairColor === 'gray' ? '#a9a7a3' : '#d3d0ca';
+  const cloth = L.cloth, cloth2 = avLight(cloth, .72), bg = L.bg;
+  const uid = 'av' + h.toString(36) + (opts.uid || '');
+  __avSeq++;
+  const patternCol = 'rgba(255,248,230,.26)';
+  const bg1 = avLight(bg, .16), bg2 = avDark(bg, .32);
+  const isHijab = L.hair === 'hijab' || L.hat === 'hijab';
+  const accent = isHijab ? avDark(AV_HAIR[L.hairColor] || '#3f6a7a', .12) : (['#b8453a', '#3f6f6a', '#3f5f8a', '#a8732f', '#7a4a7a'][h % 5]);
+  const apron = L.acc === 'apron';
+  const torso = `<path d="M12 124 C14 102 30 92 45 89 L75 89 C90 92 106 102 108 124Z" fill="${cloth}"/>
+    <path d="M38 94 C45 104 53 106 60 106 C67 106 75 104 82 94 L74 88 L46 88Z" fill="${cloth2}"/>
+    <path d="M45 89 L52 99 L48 104 L38 93Z M75 89 L68 99 L72 104 L82 93Z" fill="${avDark(cloth, .16)}"/>`;
+  const apronPiece = apron ? `<path d="M43 99 H77 V124 H43Z" fill="#f6ead4"/><path d="M46 99 L52 88 M74 99 L68 88" stroke="#f6ead4" stroke-width="4" stroke-linecap="round"/><path d="M50 112 H70 V119 H50Z" fill="none" stroke="#d8c29f" stroke-width="1.6"/>` : '';
+  const neck = `<path d="M52 78 H68 V94 Q60 99 52 94Z" fill="${skin.s}"/>`;
+  const head = `<path d="M38 51 C38 32 47 24 60 24 C73 24 82 32 82 51 C82 68 74 80 60 83 C46 80 38 68 38 51Z" fill="${skin.b}"/>
+    <path d="M73 31 C79 38 81 45 81 52 C81 68 73 80 60 83 C71 79 76 67 76 52 C76 43 75 36 73 31Z" fill="${skin.s}" opacity=".45"/>
+    <ellipse cx="38" cy="58" rx="5.5" ry="7" fill="${skin.b}" stroke="${skin.s}" stroke-width="1.2"/><ellipse cx="82" cy="58" rx="5.5" ry="7" fill="${skin.b}" stroke="${skin.s}" stroke-width="1.2"/>`;
+  const bangs = avHairFront(L, col);
+  const hatArt = avHat(L, col, accent);
+  const glasses = avGlasses(L.glasses);
+  const accs = avAccessories(L, cloth2, skin);
+  const party = opts.vip === 'birthday' ? `<g transform="rotate(14 74 12)"><path d="M66 28 L74 2 L84 28Z" fill="#e2504a"/><path d="M69 20 L79 20 M71 13 L77 13" stroke="#f6d36a" stroke-width="2.4"/><circle cx="74" cy="2" r="3.4" fill="#f6d36a"/></g>` : '';
+  const crown = opts.vip === 'vlogger' ? `<g transform="translate(98 18)"><circle cx="0" cy="0" r="10" fill="#d94f6a" stroke="#fff6e4" stroke-width="2"/><path d="M-4 -2 L0 -5 L4 -2 L4 4 L-4 4Z" fill="#fff6e4"/><circle cx="0" cy="0" r="1.6" fill="#d94f6a"/></g>` : '';
+  return `<svg class="av-svg" viewBox="0 0 120 120" role="img" aria-label="${c.name || '食客'}的肖像" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="${uid}bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${bg1}"/><stop offset="1" stop-color="${bg2}"/></linearGradient>
+      <radialGradient id="${uid}glow" cx=".32" cy=".22" r=".8"><stop offset="0" stop-color="#fff8e8" stop-opacity=".38"/><stop offset=".65" stop-color="#fff8e8" stop-opacity="0"/></radialGradient>
+      <radialGradient id="${uid}sk" cx=".38" cy=".28" r=".85"><stop offset="0" stop-color="${skin.h}"/><stop offset=".55" stop-color="${skin.b}"/><stop offset="1" stop-color="${skin.s}"/></radialGradient>
+      <pattern id="${uid}pat" width="20" height="20" patternUnits="userSpaceOnUse">${avPatternBody(L.pattern, patternCol)}</pattern>
+      <clipPath id="${uid}clip"><circle cx="60" cy="60" r="60"/></clipPath>
+      <clipPath id="${uid}face"><path d="M38 51 C38 32 47 24 60 24 C73 24 82 32 82 51 C82 68 74 80 60 83 C46 80 38 68 38 51Z"/></clipPath>
+    </defs>
+    <g clip-path="url(#${uid}clip)">
+      <rect width="120" height="120" fill="url(#${uid}bg)"/>
+      <rect width="120" height="120" fill="url(#${uid}pat)"/>
+      <circle cx="60" cy="56" r="47" fill="rgba(255,244,220,.13)"/>
+      <ellipse cx="30" cy="18" rx="42" ry="30" fill="url(#${uid}glow)"/>
+      ${avHairBack(L, col)}
+      ${torso}${apronPiece}${neck}
+      <g clip-path="url(#${uid}face)"><rect x="36" y="22" width="50" height="64" fill="url(#${uid}sk)"/></g>
+      ${head}
+      <g clip-path="url(#${uid}face)">${avFace(L, skin, col, h)}</g>
+      ${bangs}${hatArt}${glasses}${accs}${party}${crown}
+      <circle cx="60" cy="60" r="58.5" fill="none" stroke="rgba(255,248,232,.38)" stroke-width="2.4"/>
+    </g>
+    ${opts.mini ? '' : ''}
+  </svg>`;
+}
+
+function avPatternBody(type, color) {
+  if (type === 'dots') return `<circle cx="6" cy="6" r="2.2" fill="${color}"/><circle cx="16" cy="15" r="1.4" fill="${color}"/>`;
+  if (type === 'rays') return `<path d="M10 0 L14 10 L10 20 L6 10Z" fill="${color}"/>`;
+  if (type === 'waves') return `<path d="M0 5 Q5 0 10 5 T20 5 M0 15 Q5 10 10 15 T20 15" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+  if (type === 'arches') return `<path d="M0 20 V10 A10 10 0 0 1 20 10 V20 M-10 20 V10 A10 10 0 0 1 10 10" fill="none" stroke="${color}" stroke-width="2.2"/>`;
+  if (type === 'stripes') return `<path d="M-6 22 L22 -6 M4 26 L28 2" stroke="${color}" stroke-width="4.5"/>`;
+  if (type === 'grid') return `<path d="M0 10 H20 M10 0 V20" stroke="${color}" stroke-width="1.8"/>`;
+  if (type === 'leaves') return `<path d="M4 16 Q4 7 12 6 Q12 14 4 16Z M14 8 Q18 2 22 4 Q20 10 14 8Z" fill="${color}"/>`;
+  return `<circle cx="10" cy="10" r="4" fill="none" stroke="${color}" stroke-width="2"/><path d="M10 1 V4 M10 16 V19 M1 10 H4 M16 10 H19 M4 4 L6 6 M14 14 L16 16 M16 4 L14 6 M6 14 L4 16" stroke="${color}" stroke-width="1.6" stroke-linecap="round"/>`;
 }
 
 /* ===== art_food.js ===== */
@@ -3708,9 +4403,12 @@ function pickVip(cityId) {
   const r = Math.random();
   const cid = cityId || P.currentCity;
   const cs = (P.cityStats && P.cityStats[cid]) || {};
-  if (P.unlocked.length >= 4 && r < 0.13) return VIP_TYPES.critic;
-  if (P.unlocked.length >= 2 && r < 0.26) return VIP_TYPES.rush;
-  if ((cs.served || 0) >= 2 && r >= 0.26 && r < 0.46) return VIP_TYPES.regular;
+  const n = P.unlocked.length;
+  if (n >= 2 && r < 0.08) return VIP_TYPES.birthday;
+  if (n >= 5 && r < 0.19) return VIP_TYPES.critic;
+  if (n >= 3 && r < 0.31) return VIP_TYPES.vlogger;
+  if (n >= 2 && r < 0.45) return VIP_TYPES.rush;
+  if ((cs.served || 0) >= 2 && r >= 0.45 && r < 0.62) return VIP_TYPES.regular;
   return VIP_TYPES.normal;
 }
 function ensurePreview() {
@@ -3739,9 +4437,10 @@ function quoteFor(order, dish) {
 function mutterFor(order, kind, seed) {
   const c = order.customer, dish = getDish(order.dishId), v = VOICES[c.voice] || {};
   const pool = [];
+  const own = (c.mutters && c.mutters.length) ? c.mutters : (c.mutter ? [c.mutter] : []);
   if (kind === 'urge') pool.push(...(v.urge || []));
-  else if (kind === 'cheer') { if (c.mutter) pool.push(c.mutter); pool.push(...(v.cheer || [])); }
-  else { if (c.mutter) pool.push(c.mutter); pool.push(...(v.calm || [])); }
+  else if (kind === 'cheer') { pool.push(...own); pool.push(...(v.cheer || [])); }
+  else { pool.push(...own); pool.push(...(v.calm || [])); }
   if (!pool.length) pool.push('……');
   const idx = hashStr(order.id + '|' + kind + '|' + (seed || 0)) % pool.length;
   return fillLine(pool[idx], dish);
@@ -3822,7 +4521,7 @@ function titleHtml() {
       <section class="title-copy">
         <div class="title-kicker">世界美食 · 城市经营 · 开遍全球</div>
         <h1 class="title-logo" aria-label="开遍全球餐馆"><span>开</span><span>遍</span><span>全</span><span>球</span><span>餐</span><span>馆</span><em class="logo-seal">开张</em></h1>
-        <p class="title-lead">一口锅，六大洲，八座城，十六道风味，四十位食客。<br>从<b>曼谷</b>的冬阴功汤开始，把灶台一路支到<b>纽约</b>。</p>
+        <p class="title-lead">一口锅，六大洲，八座城，十六道风味，七十二位食客。<br>从<b>曼谷</b>的冬阴功汤开始，把灶台一路支到<b>纽约</b>；每位客人都有专属手绘肖像和满肚子话。</p>
         <div class="title-feats">
           <span><i>🍳</i> 连续灶台</span><span><i>🔥</i> 看火候</span><span><i>🌏</i> 开城环游</span><span><i>🛠</i> 灶台升级</span>
         </div>
@@ -3873,6 +4572,7 @@ function viewCityHtml() {
   const par = Math.max(12, Math.round(parTotal(dish, order.vip, order.customer)));
   const stats = P.cityStats[city.id] || { served: 0, best: 0 };
   const foods = city.dishes.map(id => getDish(id));
+  const localsHere = CUSTOMERS.filter(c => c.cityId === city.id);
   return `<main class="app-main view-city"><section class="page city-page">
     <div class="city-layout">
       <article class="scene-frame">
@@ -3897,7 +4597,7 @@ function viewCityHtml() {
         <div class="desk-head"><div><span class="eyebrow">TODAY'S STOVE</span><h2>今日灶台</h2></div><span class="open-badge"><i></i>营业中</span></div>
         <article class="order-card">
           <div class="customer-row">
-            <span class="avatar" data-trait="${traitOf(order.customer).icon}" style="--av-color:${order.customer.color}">${order.customer.emoji}</span>
+            <span class="avatar" data-trait="${traitOf(order.customer).icon}" style="--av-color:${order.customer.color}">${avatarSvg(order.customer, { vip: order.vip.id })}</span>
             <div class="customer-meta">
               <div class="customer-name">${order.customer.name} ${vipTag(order.vip)}</div>
               ${customerTagsHtml(order.customer)}
@@ -3918,7 +4618,12 @@ function viewCityHtml() {
           </div>
         </article>
         <button class="btn btn-primary btn-xl btn-block start-btn" data-action="start-order"><span class="flame-dot">火</span> 接单 · 开火 ${icon('arrow')}</button>
-        <p class="micro-hint">${icon('info')} 一位接一位连轴转，今日要接待 4 位客人；下料、火候、打料、手速都会影响小费和连击。</p>
+        <button class="cust-book-btn" data-action="open-customers" type="button" aria-label="打开食客图鉴">
+          <span class="cbb-avs">${localsHere.slice(0, 5).map(c => `<span>${avatarSvg(c)}</span>`).join('')}</span>
+          <span class="cbb-copy"><b>本城街坊食客册</b><small>${city.name} 6 位常客 · 全球 ${CUSTOMER_BOOK.roamers} 位过客 · 共 ${CUSTOMER_BOOK.total} 位</small></span>
+          ${icon('arrow')}
+        </button>
+        <p class="micro-hint">${icon('info')} 一位接一位连轴转，今日要接待 4 位客人；每单来的食客都可能不同，下料、火候、打料、手速都会影响小费和连击。</p>
         <div class="sig-head"><h3>本城招牌</h3><span>${foods.length} 道 · 已出餐 ${stats.served} 单</span></div>
         <div class="dish-mini-grid">${foods.map(d => `<div class="dish-mini"><div class="dish-mini-art">${dishSvg(d.art)}</div><div><b>${d.name}</b><small>${d.desc}</small><em>￥${d.price} 起 · ${d.steps.map(s => stepTypeName(s.type)).join(' / ')}</em></div></div>`).join('')}</div>
       </aside>
@@ -3986,7 +4691,7 @@ function viewCookHtml() {
       ${kitchenHudHtml(city, day)}
       <section class="k-customer">
         <div class="k-cust-stage">
-          <div class="k-avatar" data-trait="${traitOf(order.customer).icon}" style="--av-color:${order.customer.color}">${order.customer.emoji}<i class="k-avatar-ring"></i></div>
+          <div class="k-avatar" data-trait="${traitOf(order.customer).icon}" style="--av-color:${order.customer.color}">${avatarSvg(order.customer, { vip: order.vip.id })}<i class="k-avatar-ring"></i></div>
           <div class="k-bubble">
             <div class="k-bubble-top"><span class="k-cust-name">${order.customer.name} ${vipTag(order.vip)}</span><span class="k-cust-tag">${order.customer.tag}</span>${customerTraitHtml(order.customer)}</div>
             <div class="k-order-line">${dishSvg(dish.art)}<div class="k-order-name"><b>${dish.name}</b><small>${labels.map(l => `<span>${l}</span>`).join('')}</small></div><em>￥${price}</em></div>
@@ -4033,7 +4738,7 @@ function viewServeBurstHtml() {
       <div class="burst-stage">
         <div class="burst-rays" aria-hidden="true"></div>
         <div class="burst-coins">${burstCoins}</div>
-        <div class="burst-cust"><span class="burst-avatar" style="--av-color:${order.customer.color}">${order.customer.emoji}</span>
+        <div class="burst-cust"><span class="burst-avatar" style="--av-color:${order.customer.color}">${avatarSvg(order.customer, { vip: order.vip.id })}</span>
           <div class="burst-bubble"><b>${order.customer.name} ${vipTag(order.vip)}</b><p>“${r.reaction}”</p></div>
         </div>
         <div class="burst-ribbon"><i>✦</i><span>上菜成功</span><i>✦</i></div>
@@ -4090,7 +4795,7 @@ function viewResultHtml() {
           <div><span>平均评分</span><strong>${dayAvg}<small> 分</small></strong></div>
           <div><span>当前连击</span><strong>×${P.combo}</strong></div>
         </div>
-        <div class="day-log">${log.map((e, i) => `<div class="day-log-row ${e.tone}" style="--ri:${i}"><span class="dl-no">${i + 1}</span><span class="dl-emoji">${e.customerEmoji}</span><div class="dl-main"><b>${e.dishName}</b><small>${e.customerName} · ${e.rating} · ${e.score} 分</small></div><em>+￥${e.total}</em></div>`).join('')}</div>
+        <div class="day-log">${log.map((e, i) => `<div class="day-log-row ${e.tone}" style="--ri:${i}"><span class="dl-no">${i + 1}</span><span class="dl-avatar">${avatarSvg(e.customer || customerById(e.customerId), { mini: true })}</span><div class="dl-main"><b>${e.dishName}</b><small>${e.customerName} · ${e.rating} · ${e.score} 分</small></div><em>+￥${e.total}</em></div>`).join('')}</div>
         <div class="pay-box">
           <div class="pay-line"><span>今日营业额</span><b>+ ￥${dayEarned}</b></div>
           <div class="pay-line"><span>灶台口碑</span><b>${dayAvg >= 89 ? '街坊都在夸' : dayAvg >= 75 ? '客人吃得满意' : '还得再练练手'}</b></div>
@@ -4169,12 +4874,12 @@ function helpModalHtml() {
   return modalShell(`
     <div class="modal-head"><div><span class="eyebrow">HOW TO PLAY</span><h2>掌柜手册</h2><p>一镜到底守灶台，连做四单打一次烊。</p></div><button class="modal-close" data-action="close-overlay" aria-label="关闭">×</button></div>
     <div class="help-rules">
-      <div class="help-rule"><b><i>1</i>迎客</b><p>每天连续接待 4 位客人。客人头顶会冒话，订单票上写清菜品、口味与忌口；每座城有 4 位本地常客，还会遇到背包客、留学生、夜班护士等过路食客。食客的身份和脾性会影响售价、小费和耐心，也会来回头客、赶时间客或美食评论家。</p></div>
+      <div class="help-rule"><b><i>1</i>迎客</b><p>每天连续接待 4 位客人。客人头顶会冒话，订单票上写清菜品、口味与忌口；每座城有 6 位本地常客，还会遇到 24 位来自世界各地的过路食客。每位食客都有专属手绘肖像、身世和口头禅；身份与脾性会影响售价、小费和耐心，也会来回头客、赶时间客、今天生日的客人、探店主播或美食评论家。</p></div>
       <div class="help-rule"><b><i>2</i>掌勺</b><p>全程不离开同一口灶台：按口诀把料依次下锅、盯准金色火候区点锅起锅、照单子一份份抓料（放多要按「−」拿掉）、在砧板上连点或来回划动。做完一步自动进下一步，不用点「下一步」。</p></div>
       <div class="help-rule"><b><i>3</i>上菜打烊</b><p>菜做好后把盘子拖给客人，客人当场给评价。一步做得稳、上菜又快，容易拿「招牌级」和 30% 小费；75 分以上会累计连击。四位客人都走了才打烊结算。</p></div>
       <div class="help-rule"><b><i>4</i>开城</b><p>赚到的钱可以在「全球食舆图」开张下一座城：播放地球环游过场，抵达后展示当地地标与两道招牌小吃，灶台上也会换成那座城的新菜式。</p></div>
     </div>
-    <div class="help-traits"><b>食客脾性</b><div>${Object.values(CUSTOMER_TRAITS).map(t => `<span class="help-trait" title="${t.desc}"><i>${t.icon}</i>${t.label}<small>${t.short}</small></span>`).join('')}</div><p>脾性与特殊客人（回头客 小费+18%、赶时间 时限-18%、美食评论家 售价+35% 小费+35%）可以叠加；同一位客人下次进门，说的话也可能不一样。</p></div>
+    <div class="help-traits"><b>食客脾性</b><div>${Object.values(CUSTOMER_TRAITS).map(t => `<span class="help-trait" title="${t.desc}"><i>${t.icon}</i>${t.label}<small>${t.short}</small></span>`).join('')}</div><p>脾性与特殊客人（回头客 小费+18%、赶时间 时限-18%、今天生日 小费+60%、探店直播 售价+22%、美食评论家 售价+35% 小费+35%）可以叠加；最近来过的客人会先歇一歇，四单之内不重样。</p></div>
     <div class="help-keys"><span><kbd>鼠标 / 触屏</kbd> 点按 · 划动 · 拖盘</span><span><kbd>空格</kbd> 起锅 / 连点 / 上菜</span><span><kbd>Esc</kbd> 关闭窗口</span><span>${P.sound ? '🔊 音效已开启' : '🔇 音效已关闭'}</span></div>
     <div class="modal-actions"><button class="btn btn-primary" data-action="close-overlay">${ui.view === 'title' ? '知道了，开灶去' : '回到灶台'} ${icon('arrow')}</button></div>
     <div class="modal-foot">${resetLink}连续灶台、配料组装、火候与设备升级参考《沙威玛传奇》的街机手感，《老爹汉堡店》的订单与小费；世界配方、全球食舆图与开城环游为本作新增。</div>
@@ -4199,6 +4904,35 @@ function upgradeModalHtml() {
     <div class="upgrade-grid">${cards}</div>
     <div class="modal-foot">升级立刻生效。想先开新城还是先升灶台，全看掌柜怎么盘算。</div>
   `, 'wide', '灶台升级');
+}
+function customersModalHtml() {
+  const groups = CITIES.map(c => ({
+    id: c.id, name: c.name, sub: c.region + ' · 6 位本地街坊', current: c.id === P.currentCity,
+    list: CUSTOMERS.filter(x => x.cityId === c.id)
+  }));
+  groups.push({ id: 'roam', name: '环球过客', sub: '24 位来自世界各地的旅人 · 每一座城都可能遇见', list: CUSTOMERS.filter(x => !x.cityId) });
+  const card = c => {
+    const t = traitOf(c);
+    return `<article class="cb-card" style="--cb-accent:${c.color}">
+      <span class="cb-av">${avatarSvg(c)}</span>
+      <div class="cb-info">
+        <div class="cb-name"><b>${c.name}</b><em class="cb-trait" title="${t.desc}"><i>${t.icon}</i>${t.label}</em></div>
+        <small class="cb-tag">${c.tag}</small>
+        <p class="cb-line">“${fillLine(c.orders[0], { name: '招牌菜' })}”</p>
+      </div>
+    </article>`;
+  };
+  return modalShell(`
+    <div class="modal-head"><div><span class="eyebrow">CUSTOMER BOOK</span><h2>食客图鉴</h2><p>${CUSTOMERS.length} 位食客，一人一张专属手绘肖像：${CITIES.length} 座城 × 6 位街坊，外加 24 位环球过客；${CUSTOMER_BOOK.traits} 种脾性、${CUSTOMER_BOOK.voices} 种话风、6 类特殊客人。</p></div><button class="modal-close" data-action="close-overlay" aria-label="关闭">×</button></div>
+    <div class="cust-book">
+      <div class="cb-strip">${Object.values(CUSTOMER_TRAITS).map(t => `<span title="${t.desc}"><i>${t.icon}</i>${t.label}<small>${t.short}</small></span>`).join('')}</div>
+      ${groups.map(g => `<section class="cb-group">
+        <header><h3>${g.name}${g.current ? '<em>当前经营</em>' : ''}</h3><small>${g.sub}</small></header>
+        <div class="cb-grid">${g.list.map(card).join('')}</div>
+      </section>`).join('')}
+    </div>
+    <div class="modal-foot">肖像、身世与口头禅只是开场；每位食客的售价、小费和耐心还会随脾性与特殊身份变化。</div>
+  `, 'wide cust-modal', '食客图鉴');
 }
 function confirmUnlockHtml() {
   const c = getCity(ui.pendingUnlock); if (!c) return '';
@@ -4333,6 +5067,7 @@ function revealPhaseHtml(to) {
 function overlayHtml() {
   switch (ui.overlay) {
     case 'help': return helpModalHtml();
+    case 'customers': return customersModalHtml();
     case 'upgrade': return upgradeModalHtml();
     case 'unlock': return confirmUnlockHtml();
     case 'abandon': return confirmAbandonHtml();
@@ -4741,7 +5476,7 @@ function mountServeStage(stage, order, dish) {
     <div class="ks-serve-zone">
       <div class="serve-dish" id="serveDish" role="button" tabindex="0" aria-label="把${dish.name}端给客人"><div class="serve-plate">${dishSvg(dish.art)}</div><span class="serve-tag">刚出锅 · 趁热上桌</span></div>
       <div class="serve-path"><i></i><i></i><i></i></div>
-      <div class="serve-customer"><span class="serve-avatar" style="--av-color:${order.customer.color}">${order.customer.emoji}</span><small>${order.customer.name}</small><b>等着开饭</b></div>
+      <div class="serve-customer"><span class="serve-avatar" style="--av-color:${order.customer.color}">${avatarSvg(order.customer, { vip: order.vip.id })}</span><small>${order.customer.name}</small><b>等着开饭</b></div>
     </div>
   </div>`;
   const el = $('#serveDish', stage); if (!el) return;
@@ -4890,7 +5625,7 @@ function finishOrder() {
   const dayNo = Math.max(1, Math.round(Number(P.days) || 1));
   const day = ui.day || (ui.day = { count: 0, earned: 0, log: [], startedAt: performance.now() });
   const entry = {
-    dishId: dish.id, dishName: dish.name, dishArt: dish.art, customerName: order.customer.name, customerEmoji: order.customer.emoji,
+    dishId: dish.id, dishName: dish.name, dishArt: dish.art, customerId: order.customer.id, customer: order.customer, customerName: order.customer.name, customerEmoji: order.customer.emoji,
     rating, score: Math.round(quality * 100), tone, total, base, tip, comboBonus, combo
   };
   day.log.push(entry); day.earned += total; day.count += 1; day.latest = entry;
@@ -4974,6 +5709,7 @@ function handleAction(action, el, e) {
     case 'open-atlas': ui.view = 'atlas'; ui.overlay = null; ui.preview = null; renderAll(); window.scrollTo(0, 0); break;
     case 'open-upgrade': ui.overlay = 'upgrade'; ui.pendingUnlock = null; renderOverlay(); break;
     case 'open-help': ui.overlay = 'help'; renderOverlay(); break;
+    case 'open-customers': ui.overlay = 'customers'; renderOverlay(); break;
     case 'start-order': {
       if (ui.view !== 'city') break;
       const order = ui.preview || makeOrder(P.currentCity);
