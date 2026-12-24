@@ -10729,3 +10729,2728 @@ function v8Haptic(ms) {
   window.addEventListener('orientationchange', () => { K.lastSlow = 0; setTimeout(() => { K.lastSlow = 0; }, 350); });
   K.ready = true;
 })();
+
+
+/* ===== town_data_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 小镇经营数据（Township 式农场→作坊→订单→火车→城建）
+   ------------------------------------------------------------
+   · 每座城市有自己的 4 种本地原料 + 4 种加工品 + 4 座作坊
+   · 建材：木材 / 砖块 / 钢材 / 零件（火车、航班、矿井、码头产出）
+   · 住宅提供人口，社区建筑提供人口上限，装饰提供繁荣度
+   · 机场、码头、矿井、动物园、博物馆是特殊建筑，逐级解锁
+   ============================================================ */
+
+const T9_MATS = {
+  wood:  { id: 'wood',  name: '木材', emoji: '🪵', color: '#b9803f', desc: '盖房、搭作坊都离不开它。' },
+  brick: { id: 'brick', name: '砖块', emoji: '🧱', color: '#c65a3a', desc: '砌墙起楼的基础建材。' },
+  steel: { id: 'steel', name: '钢材', emoji: '🔩', color: '#7f8fa3', desc: '修机场、建码头要用的硬货。' },
+  nail:  { id: 'nail',  name: '零件', emoji: '⚙️', color: '#d6a23a', desc: '高级建筑与飞机升级的稀有零件。' }
+};
+
+/* ---------- 每城原料：[id, 名称, emoji, 生长秒, 收获数量, 种子价, 颜色] ---------- */
+const T9_CITY_RAW = {
+  bangkok: [
+    ['b_rice', '香米', '🌾', 22, 3, 8, '#e3b53f'],
+    ['b_lime', '青柠', '🍋', 16, 3, 6, '#79b84a'],
+    ['b_coco', '椰青', '🥥', 30, 2, 11, '#b68a5c'],
+    ['b_chili', '小米辣', '🌶️', 18, 3, 7, '#e04b36']
+  ],
+  tokyo: [
+    ['t_rice', '越光米', '🌾', 22, 3, 9, '#e3b53f'],
+    ['t_nori', '海苔', '🌿', 18, 3, 7, '#3f7d4e'],
+    ['t_bean', '红豆', '🫘', 26, 3, 8, '#a8493e'],
+    ['t_tea', '宇治茶', '🍃', 20, 3, 8, '#6aa84f']
+  ],
+  cairo: [
+    ['c_wheat', '小麦', '🌾', 22, 3, 8, '#d9b04a'],
+    ['c_chick', '鹰嘴豆', '🫛', 20, 3, 8, '#c9a24e'],
+    ['c_tomato', '番茄', '🍅', 18, 3, 7, '#d94a3a'],
+    ['c_onion', '洋葱', '🧅', 16, 3, 6, '#d3a06a']
+  ],
+  paris: [
+    ['p_wheat', '小麦', '🌾', 22, 3, 9, '#d9b04a'],
+    ['p_onion', '洋葱', '🧅', 16, 3, 6, '#d3a06a'],
+    ['p_milk', '牛奶', '🥛', 28, 2, 11, '#e9eef2'],
+    ['p_straw', '草莓', '🍓', 20, 3, 8, '#e0485a']
+  ],
+  rome: [
+    ['r_wheat', '小麦', '🌾', 22, 3, 9, '#d9b04a'],
+    ['r_tomato', '番茄', '🍅', 18, 3, 7, '#d94a3a'],
+    ['r_basil', '罗勒', '🌿', 16, 3, 6, '#4f9a55'],
+    ['r_cheese', '奶酪', '🧀', 28, 2, 11, '#eab93f']
+  ],
+  mexicocity: [
+    ['m_corn', '玉米', '🌽', 20, 3, 8, '#e8c23c'],
+    ['m_avo', '牛油果', '🥑', 28, 2, 11, '#6a9a3f'],
+    ['m_chili', '辣椒', '🌶️', 18, 3, 7, '#dd4a35'],
+    ['m_tomato', '番茄', '🍅', 18, 3, 7, '#d94a3a']
+  ],
+  sydney: [
+    ['s_wheat', '小麦', '🌾', 22, 3, 9, '#d9b04a'],
+    ['s_cream', '奶油', '🥛', 28, 2, 11, '#eef0e2'],
+    ['s_straw', '草莓', '🍓', 20, 3, 8, '#e0485a'],
+    ['s_coffee', '咖啡豆', '☕', 24, 3, 9, '#8a5a3a']
+  ],
+  newyork: [
+    ['n_wheat', '小麦', '🌾', 22, 3, 10, '#d9b04a'],
+    ['n_beef', '牛肉', '🥩', 32, 2, 14, '#c44e44'],
+    ['n_potato', '土豆', '🥔', 20, 4, 8, '#c99852'],
+    ['n_maple', '枫糖', '🍁', 26, 3, 10, '#d97a2e']
+  ]
+};
+
+/* ---------- 每城 4 座作坊：f0 开局已建，其余需建造 ---------- */
+const T9_CITY_FAC = {
+  bangkok: [
+    { id: 'f0', name: '香米坊', emoji: '🍚', out: 'b_ricebox', outName: '香米饭', outIcon: '🍚', in: [['b_rice', 2]], time: 10, lvl: 1, cost: { coins: 0, mats: {} }, color: '#e7b84a', desc: '两把香米蒸成一碗喷香米饭。' },
+    { id: 'f1', name: '椰浆坊', emoji: '🥥', out: 'b_cocomilk', outName: '椰浆', outIcon: '🥛', in: [['b_coco', 2]], time: 14, lvl: 2, cost: { coins: 110, mats: { wood: 2 } }, color: '#d9c7a3', desc: '鲜椰青现磨成浓稠椰浆。' },
+    { id: 'f2', name: '辣酱坊', emoji: '🌶️', out: 'b_chilipaste', outName: '泰式辣酱', outIcon: '🌶️', in: [['b_chili', 2], ['b_lime', 1]], time: 16, lvl: 3, cost: { coins: 210, mats: { wood: 3, brick: 2 } }, color: '#d95038', desc: '小米辣加青柠，酸辣带劲。' },
+    { id: 'f3', name: '汤底坊', emoji: '🍲', out: 'b_tomyum', outName: '冬阴汤底', outIcon: '🍲', in: [['b_ricebox', 1], ['b_chili', 2], ['b_lime', 1]], time: 24, lvl: 4, cost: { coins: 380, mats: { brick: 3, steel: 2 } }, color: '#e07a35', desc: '用香米饭吊出鲜味，熬成招牌冬阴汤底。' }
+  ],
+  tokyo: [
+    { id: 'f0', name: '饭团坊', emoji: '🍙', out: 't_onigiri', outName: '海苔饭团', outIcon: '🍙', in: [['t_rice', 2], ['t_nori', 1]], time: 12, lvl: 1, cost: { coins: 0, mats: {} }, color: '#f2efe2', desc: '越光米裹上海苔，捏得松紧刚好。' },
+    { id: 'f1', name: '抹茶坊', emoji: '🍵', out: 't_matcha', outName: '抹茶粉', outIcon: '🍵', in: [['t_tea', 2]], time: 14, lvl: 2, cost: { coins: 110, mats: { wood: 2 } }, color: '#6fae4f', desc: '石磨慢碾，把宇治茶磨成细粉。' },
+    { id: 'f2', name: '和菓子坊', emoji: '🍡', out: 't_daifuku', outName: '红豆大福', outIcon: '🍡', in: [['t_rice', 1], ['t_bean', 2]], time: 16, lvl: 3, cost: { coins: 220, mats: { wood: 3, brick: 2 } }, color: '#e7a1b0', desc: '软糯外皮包着绵密红豆沙。' },
+    { id: 'f3', name: '拉面坊', emoji: '🍜', out: 't_ramen', outName: '豚骨拉面', outIcon: '🍜', in: [['t_rice', 2], ['t_bean', 1], ['t_nori', 1]], time: 24, lvl: 4, cost: { coins: 390, mats: { brick: 3, steel: 2 } }, color: '#d9863f', desc: '浓汤、豆香、海苔，一碗端上桌。' }
+  ],
+  cairo: [
+    { id: 'f0', name: '烤饼坊', emoji: '🫓', out: 'c_pita', outName: '皮塔饼', outIcon: '🫓', in: [['c_wheat', 2]], time: 10, lvl: 1, cost: { coins: 0, mats: {} }, color: '#e6c27a', desc: '炉膛烤得鼓鼓囊囊，掰开夹什么都香。' },
+    { id: 'f1', name: '豆泥坊', emoji: '🥣', out: 'c_hummus', outName: '鹰嘴豆泥', outIcon: '🥣', in: [['c_chick', 2], ['c_onion', 1]], time: 14, lvl: 2, cost: { coins: 110, mats: { wood: 2 } }, color: '#d9b36a', desc: '鹰嘴豆磨细，拌上洋葱与香料。' },
+    { id: 'f2', name: '炖菜坊', emoji: '🍲', out: 'c_stew', outName: '番茄洋葱炖菜', outIcon: '🍲', in: [['c_tomato', 2], ['c_onion', 2]], time: 16, lvl: 3, cost: { coins: 220, mats: { wood: 3, brick: 2 } }, color: '#cf5c3b', desc: '番茄炖到起沙，洋葱甜味全化进汤里。' },
+    { id: 'f3', name: '烤肉坊', emoji: '🍢', out: 'c_kofta', outName: '香料烤肉丸', outIcon: '🍢', in: [['c_pita', 1], ['c_chick', 1], ['c_tomato', 1]], time: 24, lvl: 4, cost: { coins: 390, mats: { brick: 3, steel: 2 } }, color: '#a8583a', desc: '饼、豆、番茄裹成丸子，炭火烤香。' }
+  ],
+  paris: [
+    { id: 'f0', name: '面包坊', emoji: '🥖', out: 'p_baguette', outName: '法棍', outIcon: '🥖', in: [['p_wheat', 2]], time: 10, lvl: 1, cost: { coins: 0, mats: {} }, color: '#d9a758', desc: '外皮酥脆，里面是蜂窝般的气孔。' },
+    { id: 'f1', name: '汤坊', emoji: '🍲', out: 'p_onionsoup', outName: '洋葱汤', outIcon: '🍲', in: [['p_onion', 2], ['p_milk', 1]], time: 16, lvl: 2, cost: { coins: 120, mats: { wood: 2 } }, color: '#c98445', desc: '洋葱炒到琥珀色，加奶香慢炖。' },
+    { id: 'f2', name: '甜点坊', emoji: '🍮', out: 'p_creme', outName: '焦糖布丁', outIcon: '🍮', in: [['p_milk', 2], ['p_straw', 1]], time: 18, lvl: 3, cost: { coins: 230, mats: { wood: 3, brick: 2 } }, color: '#f0d28e', desc: '焦糖壳要用小勺敲开才算数。' },
+    { id: 'f3', name: '果挞坊', emoji: '🥧', out: 'p_tart', outName: '草莓挞', outIcon: '🥧', in: [['p_baguette', 1], ['p_straw', 2]], time: 22, lvl: 4, cost: { coins: 400, mats: { brick: 3, steel: 2 } }, color: '#e46a6e', desc: '法棍压成挞底，铺满红草莓。' }
+  ],
+  rome: [
+    { id: 'f0', name: '烤包坊', emoji: '🥖', out: 'r_bruschetta', outName: '罗勒烤面包', outIcon: '🥖', in: [['r_wheat', 2], ['r_tomato', 1]], time: 12, lvl: 1, cost: { coins: 0, mats: {} }, color: '#d99a55', desc: '烤得焦香的面包片上铺满番茄。' },
+    { id: 'f1', name: '披萨坊', emoji: '🍕', out: 'r_pizza', outName: '玛格丽特披萨', outIcon: '🍕', in: [['r_wheat', 2], ['r_tomato', 1], ['r_cheese', 1]], time: 20, lvl: 2, cost: { coins: 130, mats: { wood: 2, brick: 1 } }, color: '#d95538', desc: '番茄红、芝士白、罗勒绿，窑火一烤就香。' },
+    { id: 'f2', name: '意面坊', emoji: '🍝', out: 'r_pasta', outName: '番茄罗勒意面', outIcon: '🍝', in: [['r_wheat', 2], ['r_tomato', 1], ['r_basil', 1]], time: 16, lvl: 3, cost: { coins: 230, mats: { wood: 3, brick: 2 } }, color: '#e2b24a', desc: '弹牙面条裹上番茄罗勒酱。' },
+    { id: 'f3', name: '甜点坊', emoji: '🍰', out: 'r_tiramisu', outName: '提拉米苏', outIcon: '🍰', in: [['r_cheese', 2], ['r_wheat', 1]], time: 22, lvl: 4, cost: { coins: 400, mats: { brick: 3, steel: 2 } }, color: '#b37a4e', desc: '奶酪与饼底层层叠起，入口即化。' }
+  ],
+  mexicocity: [
+    { id: 'f0', name: '塔可坊', emoji: '🌮', out: 'm_taco', outName: '玉米塔可', outIcon: '🌮', in: [['m_corn', 2], ['m_tomato', 1]], time: 12, lvl: 1, cost: { coins: 0, mats: {} }, color: '#e6b23f', desc: '玉米饼烤热，卷上番茄与辣酱。' },
+    { id: 'f1', name: '牛油果坊', emoji: '🥣', out: 'm_guac', outName: '牛油果酱', outIcon: '🥣', in: [['m_avo', 2], ['m_tomato', 1]], time: 14, lvl: 2, cost: { coins: 120, mats: { wood: 2 } }, color: '#82b64c', desc: '牛油果压成泥，拌入番茄丁。' },
+    { id: 'f2', name: '莎莎坊', emoji: '🥫', out: 'm_salsa', outName: '莎莎酱', outIcon: '🥫', in: [['m_tomato', 2], ['m_chili', 1]], time: 12, lvl: 3, cost: { coins: 210, mats: { wood: 3, brick: 2 } }, color: '#d64830', desc: '番茄辣椒剁碎，酸辣开胃。' },
+    { id: 'f3', name: '卷饼坊', emoji: '🌯', out: 'm_burrito', outName: '芝士玉米卷', outIcon: '🌯', in: [['m_taco', 1], ['m_guac', 1], ['m_chili', 1]], time: 24, lvl: 4, cost: { coins: 400, mats: { brick: 3, steel: 2 } }, color: '#c9813c', desc: '塔可、牛油果酱和辣椒卷成扎实一卷。' }
+  ],
+  sydney: [
+    { id: 'f0', name: '烘焙坊', emoji: '🍞', out: 's_toast', outName: '莓果吐司', outIcon: '🍞', in: [['s_wheat', 2], ['s_straw', 1]], time: 12, lvl: 1, cost: { coins: 0, mats: {} }, color: '#d99f56', desc: '烤得金黄的吐司抹上莓果酱。' },
+    { id: 'f1', name: '咖啡坊', emoji: '☕', out: 's_flatwhite', outName: '澳白咖啡', outIcon: '☕', in: [['s_coffee', 2], ['s_cream', 1]], time: 12, lvl: 2, cost: { coins: 120, mats: { wood: 2 } }, color: '#8a5a3a', desc: '浓缩咖啡兑入丝滑奶油。' },
+    { id: 'f2', name: '酥皮坊', emoji: '🥧', out: 's_pie', outName: '酥皮肉派', outIcon: '🥧', in: [['s_wheat', 2], ['s_cream', 1]], time: 18, lvl: 3, cost: { coins: 230, mats: { wood: 3, brick: 2 } }, color: '#c98745', desc: '层层酥皮包住浓香内馅。' },
+    { id: 'f3', name: '甜点坊', emoji: '🍰', out: 's_pavlova', outName: '帕芙洛娃', outIcon: '🍰', in: [['s_cream', 2], ['s_straw', 2]], time: 22, lvl: 4, cost: { coins: 400, mats: { brick: 3, steel: 2 } }, color: '#f0b7c4', desc: '蛋白霜托着奶油和夏天水果。' }
+  ],
+  newyork: [
+    { id: 'f0', name: '炸薯坊', emoji: '🍟', out: 'n_fries', outName: '脆薯条', outIcon: '🍟', in: [['n_potato', 2]], time: 10, lvl: 1, cost: { coins: 0, mats: {} }, color: '#e8b53d', desc: '现切土豆条炸到金黄酥脆。' },
+    { id: 'f1', name: '松饼坊', emoji: '🥞', out: 'n_pancake', outName: '枫糖松饼', outIcon: '🥞', in: [['n_wheat', 2], ['n_maple', 1]], time: 16, lvl: 2, cost: { coins: 130, mats: { wood: 2 } }, color: '#d99b4e', desc: '松软厚松饼，淋上枫糖浆。' },
+    { id: 'f2', name: '汉堡坊', emoji: '🍔', out: 'n_burger', outName: '牛肉汉堡', outIcon: '🍔', in: [['n_wheat', 2], ['n_beef', 1]], time: 22, lvl: 3, cost: { coins: 260, mats: { wood: 3, brick: 2 } }, color: '#c9693f', desc: '现烤面包夹厚切牛肉饼。' },
+    { id: 'f3', name: '华夫坊', emoji: '🧇', out: 'n_waffle', outName: '枫糖华夫饼', outIcon: '🧇', in: [['n_pancake', 1], ['n_maple', 1], ['n_wheat', 1]], time: 24, lvl: 4, cost: { coins: 420, mats: { brick: 3, steel: 2 } }, color: '#c78a3d', desc: '格子华夫夹枫糖，甜到心里。' }
+  ]
+};
+
+/* ---------- 运行时展开：把紧凑数据变成可查表的结构 ---------- */
+const T9_GOODS = {};       // gid -> {id,name,emoji,color,kind,city,grow,yield,seedCost,value}
+const T9_CITY = {};        // cityId -> {raws:[...], factories:[...], goods:[...], outByFac:{}, tag}
+(function () {
+  Object.keys(T9_CITY_RAW).forEach(cid => {
+    const raws = T9_CITY_RAW[cid].map(r => {
+      const g = { id: r[0], name: r[1], emoji: r[2], grow: r[3], yield: r[4], seedCost: r[5], color: r[6], kind: 'raw', city: cid };
+      g.value = Math.round(g.seedCost * 1.9);
+      g.desc = `${g.grow} 秒成熟，一块地能收 ${g.yield} 份`;
+      T9_GOODS[g.id] = g; return g;
+    });
+    const factories = T9_CITY_FAC[cid].map(f => Object.assign({}, f, { city: cid }));
+    factories.forEach(f => {
+      const val = Math.round(f.in.reduce((a, it) => a + T9_GOODS[it[0]].value * it[1], 0) * 1.55 + f.time * 0.7 + 10);
+      const g = { id: f.out, name: f.outName, emoji: f.outIcon, color: f.color, kind: 'prod', city: cid, value: val, desc: f.desc };
+      T9_GOODS[g.id] = g;
+    });
+    const goods = raws.concat(factories.map(f => T9_GOODS[f.out]));
+    const outByFac = {}; factories.forEach(f => { outByFac[f.out] = f; });
+    T9_CITY[cid] = { cityId: cid, raws, factories, goods, outByFac, tag: '' };
+  });
+})();
+
+function t9Good(gid) { return T9_GOODS[gid] || { id: gid, name: gid, emoji: '❔', color: '#ccc', value: 1 }; }
+function t9GoodValue(gid, qty) { const g = T9_GOODS[gid]; return (g ? g.value : 1) * (qty || 1); }
+function t9InputsText(f) {
+  return f.in.map(it => `${t9Good(it[0]).emoji}${t9Good(it[0]).name}×${it[1]}`).join(' + ');
+}
+
+/* ---------- 住宅（花金币 + 建材，提供人口） ---------- */
+const T9_HOUSES = [
+  { id: 'h1', name: '小木屋', icon: '🏠', lvl: 1, pop: 2, time: 12, cost: { coins: 60, mats: { wood: 2 } }, body: '#f1c36b', roof: '#c8553d', floors: 1, desc: '原木搭起的小屋，住着踏实。' },
+  { id: 'h2', name: '青瓦小院', icon: '🏡', lvl: 2, pop: 3, time: 20, cost: { coins: 220, mats: { wood: 3, brick: 3 } }, body: '#f3e4c2', roof: '#5d7f8c', floors: 2, desc: '青瓦白墙，小院里能晒到太阳。' },
+  { id: 'h3', name: '临街骑楼', icon: '🏢', lvl: 4, pop: 5, time: 28, cost: { coins: 560, mats: { wood: 4, brick: 4, steel: 2 } }, body: '#f0b07a', roof: '#a8443a', floors: 2, desc: '楼下避雨楼上住人，街坊最爱来串门。' },
+  { id: 'h4', name: '花园洋楼', icon: '🏰', lvl: 6, pop: 7, time: 36, cost: { coins: 1100, mats: { brick: 4, steel: 5, nail: 2 } }, body: '#f6e7cf', roof: '#5a6fa0', floors: 3, desc: '带小花园的三层洋楼，住进来就不想搬。' }
+];
+
+/* ---------- 社区建筑（提供人口上限） ---------- */
+const T9_COMMUNITY = [
+  { id: 'c1', name: '街心小广场', icon: '⛲', lvl: 1, popCap: 2, time: 14, cost: { coins: 120, mats: { wood: 3, brick: 2 } }, art: 'plaza', desc: '喷泉一转，街坊就有歇脚聊天的地方，人口上限 +2。' },
+  { id: 'c2', name: '社区学堂', icon: '🏫', lvl: 2, popCap: 3, time: 22, cost: { coins: 260, mats: { wood: 4, brick: 4 } }, art: 'school', desc: '孩子们有书读，大人们更愿意在小镇安家，人口上限 +3。' },
+  { id: 'c3', name: '百草堂', icon: '🏥', lvl: 4, popCap: 4, time: 28, cost: { coins: 560, mats: { brick: 5, steel: 4 } }, art: 'clinic', desc: '头疼脑热有处瞧，人口上限再涨 +4。' },
+  { id: 'c4', name: '小镇公园', icon: '🌳', lvl: 6, popCap: 5, time: 36, cost: { coins: 1050, mats: { steel: 5, wood: 4, nail: 2 } }, art: 'park', desc: '有湖有树有长椅，是小镇最舒服的角落，人口上限 +5。' }
+];
+const T9_BASE_POPCAP = 4;      // 初始人口上限（建社区建筑可提升）
+const T9_BLD_SLOTS = 8;        // 住宅区 8 块地：4 种住宅 + 4 种社区建筑正好各一
+
+/* ---------- 装饰（金币 + 建材 → 繁荣度，订单收益加成） ---------- */
+const T9_DECOS = [
+  { id: 'd1', name: '红灯笼树', emoji: '🏮', lvl: 1, cost: { coins: 120, mats: { wood: 1 } }, prosperity: 4, desc: '挂满红灯笼的小树，夜里最亮眼。' },
+  { id: 'd2', name: '青花喷泉', emoji: '⛲', lvl: 2, cost: { coins: 260, mats: { brick: 2 } }, prosperity: 7, desc: '青花瓷纹的水池，水花哗哗响。' },
+  { id: 'd3', name: '镇宅石狮', emoji: '🦁', lvl: 3, cost: { coins: 380, mats: { steel: 1 } }, prosperity: 9, desc: '一左一右蹲在镇口，威风又讨喜。' },
+  { id: 'd4', name: '花灯长廊', emoji: '🎐', lvl: 4, cost: { coins: 560, mats: { wood: 3, brick: 2 } }, prosperity: 12, desc: '风一吹，彩灯和风铃一起摇。' },
+  { id: 'd5', name: '大花风车', emoji: '🌬️', lvl: 5, cost: { coins: 760, mats: { wood: 4, steel: 2 } }, prosperity: 16, desc: '五色风车呼啦啦转，远远就看得见。' },
+  { id: 'd6', name: '金鲤喷泉', emoji: '🐠', lvl: 6, cost: { coins: 980, mats: { brick: 4, nail: 1 } }, prosperity: 20, desc: '喷泉里养着金鲤，寓意年年有余。' }
+];
+
+/* ---------- 特殊建筑 ---------- */
+const T9_SPECIALS = {
+  airport: { id: 'airport', name: '环球机场', icon: '✈️', lvl: 2, time: 30, cost: { coins: 320, mats: { wood: 4, brick: 3, steel: 2 } }, desc: '修建机场后可登机起飞，在万米高空为旅客备餐上菜。' },
+  dock:    { id: 'dock', name: '海港码头', icon: '⛵', lvl: 4, time: 28, cost: { coins: 520, mats: { wood: 5, steel: 4 } }, desc: '货轮靠岸：用仓库余货换金币、钢材和零件。' },
+  mine:    { id: 'mine', name: '后山矿井', icon: '⛏️', lvl: 5, time: 26, cost: { coins: 480, mats: { wood: 4, steel: 3 } }, desc: '每天可下矿 5 次，挖出建材、金币和稀有零件。' },
+  zoo:     { id: 'zoo', name: '小小动物园', icon: '🦁', lvl: 6, time: 34, cost: { coins: 880, mats: { wood: 6, brick: 5, steel: 3 } }, desc: '航班带回的小动物住在这里，按时产出门票钱。' },
+  museum:  { id: 'museum', name: '环球博物馆', icon: '🏛️', lvl: 7, time: 40, cost: { coins: 1200, mats: { brick: 6, steel: 5, nail: 3 } }, desc: '航班带回的文物在此展出，每件永久提升订单收益。' }
+};
+const T9_SPECIAL_ORDER = ['airport', 'dock', 'mine', 'zoo', 'museum'];
+
+/* ---------- 航班可能带回的收藏品 ---------- */
+const T9_ANIMALS = [
+  { id: 'panda', name: '大熊猫', emoji: '🐼', desc: '圆滚滚的镇园之宝，最爱啃竹子。' },
+  { id: 'koala', name: '考拉', emoji: '🐨', desc: '一天要睡二十个小时，醒着就在发呆。' },
+  { id: 'giraffe', name: '长颈鹿', emoji: '🦒', desc: '伸长脖子能从围栏这头看到那头。' },
+  { id: 'elephant', name: '小象', emoji: '🐘', desc: '喜欢用鼻子卷着水管给自己冲凉。' },
+  { id: 'peacock', name: '孔雀', emoji: '🦚', desc: '心情好就开屏，尾巴上像有一百只眼睛。' },
+  { id: 'alpaca', name: '羊驼', emoji: '🦙', desc: '毛茸茸的，脾气却不小，小心被吐口水。' },
+  { id: 'penguin', name: '企鹅', emoji: '🐧', desc: '摇摇摆摆走两步，扑通一声跳进水池。' },
+  { id: 'tiger', name: '小老虎', emoji: '🐯', desc: '看着威风，其实最爱的玩具是纸箱子。' }
+];
+const T9_ARTIFACTS = [
+  { id: 'ding', name: '青铜鼎', emoji: '🏺', desc: '纹路古朴的青铜礼器，绿锈里藏着千年故事。' },
+  { id: 'porcelain', name: '青花瓷瓶', emoji: '🏺', desc: '白釉青花，一笔一画都是匠人心思。' },
+  { id: 'compass', name: '古罗盘', emoji: '🧭', desc: '走遍四海的船队都靠它辨方向。' },
+  { id: 'map', name: '羊皮古地图', emoji: '🗺️', desc: '边角磨毛了，还能认出几座古城。' },
+  { id: 'mask', name: '木雕面具', emoji: '🎭', desc: '节庆时戴的面具，表情夸张又生动。' },
+  { id: 'lamp', name: '琉璃灯', emoji: '🏮', desc: '灯罩透亮，点亮后满屋都是暖光。' },
+  { id: 'coin', name: '古老金币', emoji: '🪙', desc: '正面是国王头像，背面是一艘帆船。' },
+  { id: 'flute', name: '骨笛', emoji: '🎼', desc: '轻轻一吹，声音空灵得像风穿过山谷。' }
+];
+function t9Animal(id) { return T9_ANIMALS.find(a => a.id === id) || null; }
+function t9Artifact(id) { return T9_ARTIFACTS.find(a => a.id === id) || null; }
+
+/* ---------- 小镇等级：xp → 等级 / 进度 ---------- */
+function t9Need(lv) { return 60 + lv * 55 + lv * lv * 4; }
+function t9LvInfo(xp) {
+  let lv = 1, cur = Math.max(0, Math.round(Number(xp) || 0)), acc = 0, need = t9Need(1), guard = 0;
+  while (cur >= need && guard++ < 60) { cur -= need; lv++; acc += need; need = t9Need(lv); }
+  return { lv, cur, need, pct: Math.round(cur / need * 100), total: acc + cur };
+}
+function t9PlotCount(lv) { return lv >= 7 ? 8 : lv >= 5 ? 7 : lv >= 3 ? 6 : lv >= 2 ? 5 : 4; }
+function t9TrainCars(lv) { return lv >= 7 ? 6 : lv >= 4 ? 5 : 4; }
+function t9FactoryUnlocked(f, lv) { return lv >= (f.lvl || 1); }
+function t9SpecUnlocked(sp, lv) { return lv >= sp.lvl; }
+
+/* ---------- 航班升级（花金币，作用于客舱玩法） ---------- */
+const T9_PLANE_UP = [
+  { id: 'oven', name: '快速出餐口', icon: '🔥', max: 3, costs: [180, 420, 820], desc: '每级让乘客耐心消耗慢 8%。' },
+  { id: 'cart', name: '加宽餐车', icon: '🛒', max: 3, costs: [240, 520, 980], desc: '每级多放一份待上餐的托盘。' },
+  { id: 'charm', name: '微笑服务', icon: '😊', max: 3, costs: [160, 380, 760], desc: '每级让乘客耐心 +10%。' },
+  { id: 'tip', name: '头等舱餐单', icon: '🥂', max: 3, costs: [220, 480, 900], desc: '每级让航班餐费 +12%。' }
+];
+
+/* ---------- 鲜货备料（消耗本城物产 → 下一批堂食订单加价） ---------- */
+function t9SupplyBundles(cityId) {
+  const c = T9_CITY[cityId]; if (!c) return [];
+  const g = c.goods;
+  return [
+    { id: 's1', name: '一碟鲜味', icon: '🥗', items: [[g[4].id, 2]], orders: 6, pct: 8, desc: '用 2 份招牌加工品吊鲜，接下来 6 单堂食 +8% 售价。' },
+    { id: 's2', name: '一桌好料', icon: '🍱', items: [[g[4].id, 2], [g[5].id, 1]], orders: 12, pct: 14, desc: '两道招牌加工品一起上，接下来 12 单堂食 +14% 售价。' },
+    { id: 's3', name: '满汉全席', icon: '🥘', items: [[g[4].id, 2], [g[6].id, 1], [g[7].id, 1]], orders: 20, pct: 22, desc: '把本城四样加工品都备齐，接下来 20 单堂食 +22% 售价。' }
+  ];
+}
+
+/* ---------- 成就 ---------- */
+const T9_ACHIEVEMENTS = [
+  { id: 'a1', name: '开张大吉', icon: '🎉', desc: '完成第一个小镇订单', check: s => s.orders >= 1, reward: { coins: 80 } },
+  { id: 'a2', name: '农场好手', icon: '🌱', desc: '累计收获 30 次作物', check: s => s.harvests >= 30, reward: { coins: 200, mats: { wood: 2 } } },
+  { id: 'a3', name: '作坊掌柜', icon: '🏭', desc: '累计从作坊收取 20 次成品', check: s => s.crafts >= 20, reward: { coins: 240, mats: { brick: 2 } } },
+  { id: 'a4', name: '街坊熟人', icon: '🤝', desc: '完成 15 个街坊订单', check: s => s.orders >= 15, reward: { coins: 320 } },
+  { id: 'a5', name: '火车常客', icon: '🚂', desc: '累计发出 5 班火车', check: s => s.trains >= 5, reward: { coins: 260, mats: { steel: 2 } } },
+  { id: 'a6', name: '航空时代', icon: '✈️', desc: '建成环球机场并完成首航', check: s => s.flights >= 1, reward: { coins: 300, mats: { nail: 1 } } },
+  { id: 'a7', name: '云端大厨', icon: '👨‍🍳', desc: '在航班上累计服务 25 位旅客', check: s => s.airServed >= 25, reward: { coins: 500 } },
+  { id: 'a8', name: '建筑达人', icon: '🏗️', desc: '累计建成 5 座住宅或社区建筑', check: s => s.built >= 5, reward: { coins: 420, mats: { brick: 3 } } },
+  { id: 'a9', name: '矿井探险家', icon: '⛏️', desc: '累计下矿 10 次', check: s => s.digs >= 10, reward: { coins: 380, mats: { steel: 2 } } },
+  { id: 'a10', name: '港口贸易商', icon: '⛵', desc: '累计完成 3 次码头贸易', check: s => s.trades >= 3, reward: { coins: 420, mats: { nail: 1 } } },
+  { id: 'a11', name: '小小动物园', icon: '🐼', desc: '动物园里住进 3 种小动物', check: s => s.animals >= 3, reward: { coins: 520 } },
+  { id: 'a12', name: '博物馆奇妙夜', icon: '🏛️', desc: '博物馆收藏 3 件文物', check: s => s.artifacts >= 3, reward: { coins: 600 } },
+  { id: 'a13', name: '鲜货满堂', icon: '🍱', desc: '累计使用 5 次鲜货备料', check: s => s.supplies >= 5, reward: { coins: 300 } },
+  { id: 'a14', name: '环球大亨', icon: '🌍', desc: '累计赚取 10000 盘缠', check: s => P.totalEarned >= 10000, reward: { coins: 888, mats: { nail: 2 } } }
+];
+
+/* 街坊订单的闲聊话术（按订单类型抽） */
+const T9_ORDER_LINES = [
+  '家里来客了，这点东西先给我备上！',
+  '听说镇上作坊出新货了，我来尝尝鲜。',
+  '今晚摆一桌，就等你家这几样了。',
+  '掌柜的，按单子给我来一份，不着急。',
+  '给邻居捎带一份，钱我出双倍！',
+  '明天要出远门，囤点好吃的路上带着。',
+  '镇上的味道越来越全了，真好。',
+  '孩子点名要吃这个，跑一趟值了。'
+];
+
+/* ===== town_core_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 小镇经营核心（存档 / 仓库 / 订单 / 火车 / 计时结算）
+   ------------------------------------------------------------
+   所有经营数据都存在 P.t9 里，跟着原来的 localStorage 存档走：
+     P.t9.xp                 小镇经验（餐馆出餐、种地、作坊、订单、火车、航班都给）
+     P.t9.mats               建材：wood / brick / steel / nail
+     P.t9.towns[cityId]      每座城市独立的小镇（农田、作坊、住宅、订单、火车…）
+     P.t9.stats              成就统计
+     P.t9.plane              飞机升级与飞行记录
+   ============================================================ */
+(function () {
+  'use strict';
+  const T9 = window.T9 = {};
+  /* 建筑查找表（先建表，后面结算/落成 toast 都要用） */
+  const T9_BLD_BY_ID = window.T9_BLD_BY_ID = {};
+  T9_HOUSES.forEach(h => { T9_BLD_BY_ID[h.id] = Object.assign({ cat: 'house' }, h); });
+  T9_COMMUNITY.forEach(c => { T9_BLD_BY_ID[c.id] = Object.assign({ cat: 'community' }, c); });
+  let _custMap = null;
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = arr => arr[rnd(arr.length)];
+  function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function nowMs() { return Date.now(); }
+  function fmtSec(sec) { sec = Math.max(0, Math.ceil(sec)); return sec >= 60 ? `${Math.floor(sec / 60)}:${String(sec % 60).padStart(2, '0')}` : `${sec}s`; }
+  T9.fmtSec = fmtSec;
+
+  /* ---------- 存档根 / 单城小镇 ---------- */
+  T9.root = function () {
+    const fresh = { xp: 0, mats: { wood: 0, brick: 0, steel: 0, nail: 0 }, towns: {}, seenServed: Math.max(0, Number(typeof P !== 'undefined' ? P.served : 0) || 0), stats: { harvests: 0, crafts: 0, orders: 0, trains: 0, flights: 0, airServed: 0, built: 0, digs: 0, trades: 0, zooCoins: 0, supplies: 0, animals: 0, artifacts: 0, plants: 0 }, claimed: [], plane: { lvl: 1, up: { oven: 0, cart: 0, charm: 0, tip: 0 }, flights: 0, bestScore: 0, bestCombo: 0, lastDest: '' } };
+    if (!P.t9 || typeof P.t9 !== 'object') {
+      P.t9 = fresh;
+      // v9 小镇开张红包：新老掌柜第一次进小镇都送一笔本钱，买种子、起步经营
+      if (!fresh._noGift) {
+        P.coins = Math.max(0, Number(P.coins) || 0) + 120; P.totalEarned = Math.max(0, Number(P.totalEarned) || 0) + 120;
+        T9._welcomed = true;
+      }
+    }
+    const r = P.t9;
+    if (typeof r.xp !== 'number' || !isFinite(r.xp)) r.xp = 0;
+    if (!r.mats) r.mats = fresh.mats;
+    ['wood', 'brick', 'steel', 'nail'].forEach(k => { r.mats[k] = Math.max(0, Math.round(Number(r.mats[k]) || 0)); });
+    if (!r.towns) r.towns = {};
+    if (!r.stats) r.stats = fresh.stats;
+    Object.keys(fresh.stats).forEach(k => { if (typeof r.stats[k] !== 'number') r.stats[k] = 0; });
+    if (!Array.isArray(r.claimed)) r.claimed = [];
+    if (!r.plane) r.plane = fresh.plane;
+    if (!r.plane.up) r.plane.up = { oven: 0, cart: 0, charm: 0, tip: 0 };
+    ['oven', 'cart', 'charm', 'tip'].forEach(k => { r.plane.up[k] = Math.max(0, Math.min(3, Math.round(Number(r.plane.up[k]) || 0))); });
+    if (typeof r.seenServed !== 'number') r.seenServed = Math.max(0, Number(P.served) || 0);
+    if (!r._v) r._v = 9;
+    return r;
+  };
+
+  T9.ensureTown = function (cityId) {
+    const root = T9.root();
+    const cid = cityId || P.currentCity || START_CITY;
+    let t = root.towns[cid];
+    if (!t || typeof t !== 'object') {
+      const c = T9_CITY[cid] || T9_CITY[START_CITY];
+      const now = nowMs();
+      const facs = {};
+      c.factories.forEach(f => { facs[f.id] = { built: f.lvl <= 1, queue: [], building: null }; });
+      const specials = {};
+      T9_SPECIAL_ORDER.forEach(id => { specials[id] = { state: 'none', at: 0, done: 0 }; });
+      t = root.towns[cid] = {
+        plots: new Array(8).fill(null), facs, wh: { goods: {}, capLv: 0 }, bldgs: [],
+        specials, decos: [], orders: [], train: null, dock: null,
+        mine: { picks: 5, nextAt: 0, depth: 0 }, zoo: { animals: [], bank: 0, lastAt: now }, museum: { artifacts: [] },
+        supply: { orders: 0, pct: 0, name: '' }, seq: 0, founded: now
+      };
+    }
+    // 字段补全（兼容旧存档）
+    if (!Array.isArray(t.plots)) t.plots = [];
+    while (t.plots.length < 8) t.plots.push(null);
+    if (!t.facs) t.facs = {};
+    const c = T9_CITY[cid] || T9_CITY[START_CITY];
+    c.factories.forEach(f => {
+      if (!t.facs[f.id]) t.facs[f.id] = { built: f.lvl <= 1, queue: [], building: null };
+      const fs = t.facs[f.id]; if (!Array.isArray(fs.queue)) fs.queue = []; if (fs.building === undefined) fs.building = null;
+    });
+    if (!t.wh) t.wh = { goods: {}, capLv: 0 };
+    if (!t.wh.goods) t.wh.goods = {};
+    if (typeof t.wh.capLv !== 'number') t.wh.capLv = 0;
+    if (!Array.isArray(t.bldgs)) t.bldgs = [];
+    if (!t.specials) t.specials = {};
+    T9_SPECIAL_ORDER.forEach(id => { if (!t.specials[id]) t.specials[id] = { state: 'none', at: 0, done: 0 }; });
+    if (!Array.isArray(t.decos)) t.decos = [];
+    if (!Array.isArray(t.orders)) t.orders = [];
+    while (t.orders.length < 4) t.orders.push(T9.genOrder(t, cid));
+    if (!t.train) t.train = T9.genTrain(t, cid);
+    if (!t.dock) t.dock = T9.genDock(t, cid);
+    if (!t.mine) t.mine = { picks: 5, nextAt: 0, depth: 0 };
+    if (!t.zoo) t.zoo = { animals: [], bank: 0, lastAt: nowMs() };
+    if (!Array.isArray(t.zoo.animals)) t.zoo.animals = [];
+    if (!t.museum) t.museum = { artifacts: [] };
+    if (!Array.isArray(t.museum.artifacts)) t.museum.artifacts = [];
+    if (!t.supply) t.supply = { orders: 0, pct: 0, name: '' };
+    if (typeof t.seq !== 'number') t.seq = 0;
+    return t;
+  };
+
+  T9.curTown = function () { return T9.ensureTown(P.currentCity || START_CITY); };
+  T9.lv = function () { return t9LvInfo(T9.root().xp).lv; };
+  T9.cust = function (cid) { if (!_custMap) { _custMap = {}; (typeof CUSTOMERS !== 'undefined' ? CUSTOMERS : []).forEach(c => { _custMap[c.id] = c; }); } return _custMap[cid] || (typeof CUSTOMERS !== 'undefined' ? CUSTOMERS[0] : { id: 'guest', name: '街坊', color: '#e6a53a', face: '🙂' }); };
+
+  /* ---------- 仓库 ---------- */
+  T9.whCap = function (town) { return 24 + (town.wh.capLv || 0) * 8; };
+  T9.whUsed = function (town) { let n = 0; for (const k in town.wh.goods) n += Math.max(0, town.wh.goods[k] || 0); return n; };
+  T9.whFree = function (town) { return T9.whCap(town) - T9.whUsed(town); };
+  T9.whUpCost = function (town) { const l = town.wh.capLv || 0; return { coins: 90 + l * 70, mats: { wood: 1 + Math.floor(l / 2), brick: 1 + Math.floor(l / 3) } }; };
+  T9.addGood = function (town, gid, qty) {
+    qty = Math.max(0, Math.round(qty || 0)); if (!qty) return 0;
+    const can = Math.min(qty, T9.whFree(town)); if (can <= 0) return 0;
+    town.wh.goods[gid] = (town.wh.goods[gid] || 0) + can; return can;
+  };
+  T9.hasGoods = function (town, items) { return (items || []).every(it => (town.wh.goods[it[0]] || 0) >= it[1]); };
+  T9.takeGoods = function (town, items) {
+    if (!T9.hasGoods(town, items)) return false;
+    (items || []).forEach(it => { town.wh.goods[it[0]] = Math.max(0, (town.wh.goods[it[0]] || 0) - it[1]); if (!town.wh.goods[it[0]]) delete town.wh.goods[it[0]]; });
+    return true;
+  };
+
+  /* ---------- 建材 / 金币 / 经验 ---------- */
+  T9.matTotal = function () { const m = T9.root().mats; return (m.wood || 0) + (m.brick || 0) + (m.steel || 0) + (m.nail || 0); };
+  T9.addMats = function (mats, mul) {
+    const root = T9.root(); const out = [];
+    if (!mats) return out;
+    Object.keys(mats).forEach(k => {
+      const n = Math.max(0, Math.round((Number(mats[k]) || 0) * (mul == null ? 1 : mul)));
+      if (n > 0 && root.mats[k] != null) { root.mats[k] += n; out.push(k + '×' + n); }
+    });
+    return out;
+  };
+  T9.addCoins = function (n) { n = Math.max(0, Math.round(n || 0)); P.coins = Math.max(0, (Number(P.coins) || 0) + n); P.totalEarned = Math.max(0, (Number(P.totalEarned) || 0) + n); return n; };
+  T9.canAfford = function (cost) {
+    if (!cost) return true;
+    if ((cost.coins || 0) > P.coins) return false;
+    const m = T9.root().mats; const need = cost.mats || {};
+    return Object.keys(need).every(k => (m[k] || 0) >= need[k]);
+  };
+  T9.pay = function (cost) {
+    if (!T9.canAfford(cost)) return false;
+    if (cost.coins) P.coins -= cost.coins;
+    const m = T9.root().mats, need = cost.mats || {};
+    Object.keys(need).forEach(k => { m[k] -= need[k]; });
+    return true;
+  };
+  T9.costText = function (cost) {
+    if (!cost) return '';
+    const parts = []; if (cost.coins) parts.push('¥' + cost.coins);
+    Object.keys(cost.mats || {}).forEach(k => { if (cost.mats[k]) parts.push((T9_MATS[k] ? T9_MATS[k].emoji : '') + (T9_MATS[k] ? T9_MATS[k].name : k) + '×' + cost.mats[k]); });
+    return parts.join(' ') || '免费';
+  };
+  T9.addXp = function (n) {
+    n = Math.max(0, Math.round(n || 0)); if (!n) return 0;
+    const root = T9.root(); const before = t9LvInfo(root.xp).lv;
+    root.xp += n; const after = t9LvInfo(root.xp).lv;
+    if (after > before) {
+      try { if (typeof sfx === 'function') sfx('unlock'); if (typeof toast === 'function') toast(`小镇升到 Lv.${after} 啦！新建筑、新作坊、新土地已解锁`, 'gold'); } catch (e) {}
+      if (T9.onLevelUp) { try { T9.onLevelUp(after); } catch (e) {} }
+    }
+    return after - before;
+  };
+
+  /* ---------- 人口 / 繁荣度 ---------- */
+  T9.readyBldgs = function (town, cat) { return town.bldgs.filter(b => b.ready && (!cat || b.cat === cat)); };
+  T9.pop = function (town) { return T9.readyBldgs(town, 'house').reduce((a, b) => { const d = T9_HOUSES.find(x => x.id === b.type); return a + (d ? d.pop : 0); }, 0); };
+  T9.popCap = function (town) { return T9_BASE_POPCAP + T9.readyBldgs(town, 'community').reduce((a, b) => { const d = T9_COMMUNITY.find(x => x.id === b.type); return a + (d ? d.popCap : 0); }, 0); };
+  T9.prosperity = function (town) { return town.decos.reduce((a, id) => { const d = T9_DECOS.find(x => x.id === id); return a + (d ? d.prosperity : 0); }, 0); };
+  T9.orderBonus = function (town) {
+    const decoPct = Math.min(50, T9.prosperity(town) * 0.5);
+    const museumPct = (town.museum.artifacts.length || 0) * 2;
+    return { decoPct, museumPct, mult: 1 + (decoPct + museumPct) / 100 };
+  };
+  T9.builtCount = function (town, typeId) { return town.bldgs.filter(b => b.type === typeId).length; };
+  T9.specState = function (town, id) { return (town.specials[id] && town.specials[id].state) || 'none'; };
+  T9.specBuilt = function (town, id) { return T9.specState(town, id) === 'built'; };
+
+  /* ---------- 订单生成 ---------- */
+  T9.pool = function (town, cityId) {
+    const c = T9_CITY[cityId] || T9_CITY[START_CITY];
+    const raws = c.raws.map(g => g.id);
+    const prods = c.factories.filter(f => town.facs[f.id] && town.facs[f.id].built).map(f => f.out);
+    return { raws, prods, all: raws.concat(prods) };
+  };
+  function matPick(lv) {
+    const w = [['wood', 46], ['brick', 30], ['steel', lv >= 3 ? 15 : 0], ['nail', lv >= 5 ? 9 : 0]];
+    const total = w.reduce((a, x) => a + x[1], 0); let r = Math.random() * total;
+    for (const x of w) { r -= x[1]; if (r <= 0) return x[0]; }
+    return 'wood';
+  }
+  T9.genOrder = function (town, cityId) {
+    const lv = T9.lv(); const pool = T9.pool(town, cityId);
+    const cust = (function () {
+      const locals = (CUSTOMERS || []).filter(c => c.cityId === cityId), roam = (CUSTOMERS || []).filter(c => !c.cityId);
+      const r = Math.random();
+      if ((r < 0.72 || !roam.length) && locals.length) return pick(locals);
+      return roam.length ? pick(roam) : (locals[0] || { id: 'guest', name: '街坊', color: '#e6a53a' });
+    })();
+    const vip = lv >= 2 && Math.random() < 0.34;
+    const items = [];
+    if (vip) {
+      const n = lv >= 4 && Math.random() < 0.35 ? 3 : 2;
+      shuffle(pool.all).slice(0, Math.min(n, pool.all.length)).forEach(gid => {
+        const g = t9Good(gid); items.push([gid, g.kind === 'raw' ? 2 + rnd(2) : 1 + rnd(2)]);
+      });
+    } else {
+      if (!pool.all.length) pool.all = pool.raws;
+      const gid = pick(pool.all); const g = t9Good(gid);
+      items.push([gid, g.kind === 'raw' ? 3 + rnd(4) : 1 + rnd(3)]);
+    }
+    let val = 0; items.forEach(it => { val += t9GoodValue(it[0], it[1]); });
+    const coins = Math.round(val * (vip ? 1.52 : 1.38) + (vip ? 28 : 14));
+    const xp = Math.round((vip ? 16 : 10) + val / 13);
+    const mat = vip ? matPick(lv) : null;
+    const o = { id: 'o' + (++town.seq), cid: cust.id, kind: vip ? 'vip' : 'bulk', items, coins, xp, mat, line: pick(T9_ORDER_LINES), at: nowMs() };
+    return o;
+  };
+  T9.orderReady = function (town, o) { return T9.hasGoods(town, o.items); };
+  T9.deliverableCount = function (town) { return (town.orders || []).filter(o => o && T9.orderReady(town, o)).length; };
+
+  /* ---------- 火车 ---------- */
+  T9.genTrain = function (town, cityId) {
+    const lv = T9.lv(); const n = t9TrainCars(lv); const pool = T9.pool(town, cityId);
+    const avail = pool.all.length ? pool.all : pool.raws; const sh = shuffle(avail);
+    const cars = [];
+    for (let i = 0; i < n; i++) {
+      const gid = sh[i % sh.length]; const g = t9Good(gid);
+      const qty = g.kind === 'raw' ? 3 + rnd(3) : 2 + rnd(2);
+      cars.push({ gid, qty, filled: false });
+    }
+    const mats = {};
+    cars.forEach((c, i) => { const m = matPick(Math.max(2, lv)); mats[m] = (mats[m] || 0) + 1 + (Math.random() < 0.35 ? 1 : 0); });
+    mats.wood = (mats.wood || 0) + 1; // 每班至少有一点木材，保证建设不断档
+    const reward = { coins: 45 + n * 16 + lv * 6, xp: 20 + n * 5, mats };
+    return { cars, state: 'loading', departAt: 0, reward, seq: (town.seq = (town.seq || 0) + 1) };
+  };
+  T9.trainFilledCount = function (tr) { return tr && tr.cars ? tr.cars.filter(c => c.filled).length : 0; };
+  T9.trainAllFilled = function (tr) { return !!tr && tr.cars && tr.cars.length > 0 && tr.cars.every(c => c.filled); };
+
+  /* ---------- 码头 ---------- */
+  T9.genDock = function (town, cityId) {
+    const pool = T9.pool(town, cityId); const lv = T9.lv();
+    const cands = (pool.prods.length ? pool.prods : pool.raws);
+    const gid = pick(cands); const g = t9Good(gid);
+    const qty = g.kind === 'raw' ? 5 + rnd(4) : 3 + rnd(4);
+    const val = t9GoodValue(gid, qty);
+    const mats = { steel: 1 + rnd(2) };
+    if (lv >= 5 && Math.random() < 0.5) mats.nail = 1;
+    return { gid, qty, reward: { coins: Math.round(val * 1.65 + 50), mats, xp: 16 + Math.round(val / 20) }, seq: (town.seq = (town.seq || 0) + 1) };
+  };
+
+  /* ---------- 计时结算（每次进入小镇 / 定时轮询调用） ---------- */
+  T9.poll = function (now, quiet) {
+    now = now || nowMs();
+    const root = T9.root(); const town = T9.curTown(); let changed = false;
+    // 餐馆端出餐 → 小镇经验 + 鲜货加成扣次数
+    if (T9.syncRestaurant()) changed = true;
+    // 农田成熟
+    town.plots.forEach((pl, i) => { if (pl && !pl.ready && now >= pl.done) { pl.ready = true; changed = true; } });
+    // 作坊队列
+    Object.keys(town.facs).forEach(fid => {
+      const st = town.facs[fid];
+      if (!st.built && st.building && now >= st.building.done) {
+        st.built = true; st.building = null; changed = true;
+        if (!quiet) { try { sfx('perfect'); toast(`「${(T9_CITY[P.currentCity] || T9_CITY[START_CITY]).factories.find(f => f.id === fid).name}」建好啦，可以开工了！`, 'gold'); } catch (e) {} }
+      }
+      (st.queue || []).forEach(q => { if (!q.ready && now >= q.done) { q.ready = true; changed = true; } });
+    });
+    // 住宅 / 社区建筑
+    town.bldgs.forEach(b => {
+      if (!b.ready && now >= b.done) {
+        b.ready = true; changed = true; root.stats.built = (root.stats.built || 0) + 1;
+        if (!quiet) { try { sfx('perfect'); } catch (e) {} const d = T9_BLD_BY_ID[b.type] || {}; if (typeof toast === 'function') toast(`「${d.name || '新建筑'}」落成啦！${b.cat === 'house' ? '人口 +' + (d.pop || 0) : '人口上限 +' + (d.popCap || 0)}`, 'gold'); }
+      }
+    });
+    // 特殊建筑
+    T9_SPECIAL_ORDER.forEach(id => {
+      const sp = town.specials[id]; const def = T9_SPECIALS[id];
+      if (sp.state === 'building' && now >= sp.done) {
+        sp.state = 'built'; changed = true;
+        if (!quiet) { try { sfx('unlock'); if (typeof toast === 'function') toast(`「${def.name}」落成！${id === 'airport' ? '点机场就能登机起飞' : id === 'mine' ? '点矿井就能下矿' : id === 'dock' ? '点码头就能做远洋贸易' : id === 'zoo' ? '点动物园就能收门票' : '点博物馆看藏品'}`, 'gold'); } catch (e) {} }
+      }
+    });
+    // 火车发车 → 到站发奖励 → 新列车进站
+    const tr = town.train;
+    if (tr && tr.state === 'departing' && now >= tr.departAt) {
+      const mats = T9.addMats(tr.reward.mats); T9.addCoins(tr.reward.coins); T9.addXp(tr.reward.xp);
+      root.stats.trains = (root.stats.trains || 0) + 1; changed = true;
+      town.train = T9.genTrain(town, P.currentCity);
+      if (!quiet) { try { sfx('coin'); if (typeof toast === 'function') toast(`火车到站！带回 ￥${tr.reward.coins}、${mats.join('、') || '建材'} 和 ${tr.reward.xp} 经验`, 'gold'); } catch (e) {} }
+    }
+    // 矿井镐头恢复
+    const mine = town.mine;
+    if (mine.picks < 5) {
+      if (!mine.nextAt) { mine.nextAt = now + 180000; changed = true; }
+      else if (now >= mine.nextAt) { mine.picks = Math.min(5, mine.picks + 1); mine.nextAt = mine.picks < 5 ? now + 180000 : 0; changed = true; }
+    } else if (mine.nextAt) { mine.nextAt = 0; changed = true; }
+    // 动物园累计门票钱
+    const zoo = town.zoo;
+    if (zoo.animals && zoo.animals.length) {
+      const last = zoo.lastAt || now; const dt = Math.min(3600000, Math.max(0, now - last));
+      const cap = zoo.animals.length * 120;
+      zoo.bank = Math.min(cap, (zoo.bank || 0) + dt * zoo.animals.length * 3 / 60000);
+      zoo.lastAt = now;
+    } else { zoo.lastAt = now; }
+    return changed;
+  };
+
+  /* 餐馆端出餐同步：+8 经验/单，扣鲜货次数（只在轮询时结算一次） */
+  T9.syncRestaurant = function () {
+    const root = T9.root(); const served = Math.max(0, Number(P.served) || 0);
+    const n = served - (root.seenServed || 0);
+    if (n > 0) {
+      root.seenServed = served;
+      T9.addXp(n * 8);
+      const town = T9.curTown();
+      if (town.supply && town.supply.orders > 0) {
+        town.supply.orders = Math.max(0, town.supply.orders - n);
+        if (town.supply.orders === 0) town.supply.pct = 0;
+      }
+      return true;
+    }
+    return false;
+  };
+  T9.supplyPct = function () {
+    try {
+      if (typeof P === 'undefined' || !P.t9 || !P.t9.towns) return 0;
+      const town = P.t9.towns[P.currentCity]; if (!town || !town.supply || town.supply.orders <= 0) return 0;
+      return (Number(town.supply.pct) || 0) / 100;
+    } catch (e) { return 0; }
+  };
+
+
+  /* 统一进度条信息：data-pbar="kind:..."，小镇舞台与面板共用 */
+  T9.barInfo = function (key, town, now) {
+    now = now || nowMs();
+    const parts = String(key).split(':'); const kind = parts[0];
+    if (kind === 'plot') {
+      const pl = town.plots[Number(parts[1])]; if (!pl) return null;
+      const p = Math.min(1, Math.max(0, (now - pl.at) / Math.max(1, pl.done - pl.at)));
+      return { p, text: pl.ready ? '可收获' : fmtSec((pl.done - now) / 1000) };
+    }
+    if (kind === 'fac') {
+      const st = town.facs[parts[1]]; if (!st) return null;
+      if (st.building) { const p = Math.min(1, Math.max(0, (now - st.building.at) / Math.max(1, st.building.done - st.building.at))); return { p, text: '建造 ' + fmtSec((st.building.done - now) / 1000) }; }
+      const q = (st.queue || []).find(x => !x.ready);
+      if (q) { const p = Math.min(1, Math.max(0, (now - q.at) / Math.max(1, q.done - q.at))); return { p, text: fmtSec((q.done - now) / 1000) }; }
+      return null;
+    }
+    if (kind === 'q') {
+      const st = town.facs[parts[1]]; if (!st) return null; const q = (st.queue || [])[Number(parts[2])]; if (!q) return null;
+      const p = q.ready ? 1 : Math.min(1, Math.max(0, (now - q.at) / Math.max(1, q.done - q.at)));
+      return { p, text: q.ready ? '待收取' : fmtSec((q.done - now) / 1000) };
+    }
+    if (kind === 'bld') {
+      const b = town.bldgs[Number(parts[1])]; if (!b || b.ready) return null;
+      const p = Math.min(1, Math.max(0, (now - b.at) / Math.max(1, b.done - b.at)));
+      return { p, text: '施工 ' + fmtSec((b.done - now) / 1000) };
+    }
+    if (kind === 'sp') {
+      const sp = town.specials[parts[1]]; if (!sp || sp.state !== 'building') return null;
+      const p = Math.min(1, Math.max(0, (now - sp.at) / Math.max(1, sp.done - sp.at)));
+      return { p, text: '施工 ' + fmtSec((sp.done - now) / 1000) };
+    }
+    if (kind === 'train') {
+      const tr = town.train; if (!tr || tr.state !== 'departing') return null;
+      const p = Math.min(1, Math.max(0, 1 - (tr.departAt - now) / 3000));
+      return { p, text: '发车中…' };
+    }
+    return null;
+  };
+
+  /* 对外：判断建筑能否建（UI 用） */
+  T9.buildBlockReason = function (town, def, cat) {
+    const lv = T9.lv();
+    if (lv < (def.lvl || 1)) return `小镇升到 Lv.${def.lvl} 才能建`;
+    if (cat === 'house' || cat === 'community') {
+      if (town.bldgs.length >= T9_BLD_SLOTS) return '住宅区 8 块地已经排满';
+      if (town.bldgs.some(b => b.type === def.id)) return '已经建过一座啦';
+    }
+    if (cat === 'house' && T9.pop(town) >= T9.popCap(town)) return `人口已满（${T9.pop(town)}/${T9.popCap(town)}），先建社区建筑`;
+    if (!T9.canAfford(def.cost)) return '盘缠或建材还不够';
+    return '';
+  };
+
+  /* 生成一段「材料够不够」的可读文字 */
+  T9.haveText = function (cost) {
+    const m = T9.root().mats; const out = [];
+    Object.keys((cost && cost.mats) || {}).forEach(k => { const need = cost.mats[k], have = m[k] || 0; out.push(`${T9_MATS[k].emoji}${have}/${need}`); });
+    return out.join(' ');
+  };
+})();
+
+/* ===== town_art_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 小镇美术（内联 SVG 手绘场景 / 建筑 / 按钮）
+   —— 不依赖任何外网素材；所有建筑都是可缩放的矢量小楼
+   ============================================================ */
+function t9Shade(hex, p) {
+  try {
+    const n = parseInt(String(hex).replace('#', ''), 16);
+    let r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    const t = p < 0 ? 0 : 255, a = Math.abs(p) / 100;
+    r = Math.round((t - r) * a + r); g = Math.round((t - g) * a + g); b = Math.round((t - b) * a + b);
+    return '#' + ((1 << 24) + (r << 16) + (g << 8) + b).toString(16).slice(1);
+  } catch (e) { return hex; }
+}
+
+/* ---------- 小镇大背景：晴空、海平线、青草岛、小路与树 ---------- */
+function t9BackdropSvg(city) {
+  const trees = [[14, 168, .85], [8, 330, .7], [352, 128, .72], [398, 596, .62], [928, 618, .7], [1268, 582, .72], [944, 96, .55], [12, 500, .8], [1256, 232, .6], [380, 408, .58]]
+    .map(t => `<g transform="translate(${t[0]} ${t[1]}) scale(${t[2]})"><ellipse cx="0" cy="5" rx="20" ry="6" fill="rgba(20,70,40,.18)"/><rect x="-5" y="-20" width="10" height="26" rx="4" fill="#8a5a36"/><circle cx="0" cy="-38" r="22" fill="#3f8f4b"/><circle cx="-17" cy="-28" r="15" fill="#5fb45a"/><circle cx="17" cy="-29" r="15" fill="#358247"/><circle cx="-3" cy="-50" r="13" fill="#7ccb6c"/></g>`).join('');
+  const flowers = [[60, 600, '#ffd24a'], [172, 610, '#ff7da0'], [290, 600, '#fff1a8'], [430, 612, '#ff9f5a'], [622, 610, '#ffd24a'], [770, 610, '#ff7da0'], [906, 612, '#fff1a8'], [1218, 612, '#ffd24a'], [58, 402, '#ff9f5a'], [356, 384, '#ffd24a']]
+    .map(f => `<g transform="translate(${f[0]} ${f[1]})"><circle r="5" fill="${f[2]}"/><circle r="2.2" fill="#e0602e"/><path d="M0 5 Q2 12 0 16" stroke="#3f8f4b" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>`).join('');
+  const clouds = (x, y, s, cls) => `<g class="t9-cloud ${cls}" transform="translate(${x} ${y}) scale(${s})" fill="#fff" opacity=".92"><ellipse cx="0" cy="0" rx="42" ry="17"/><ellipse cx="-30" cy="4" rx="26" ry="13"/><ellipse cx="30" cy="5" rx="30" ry="14"/><ellipse cx="6" cy="-12" rx="24" ry="15"/></g>`;
+  return `<svg class="t9-bg" viewBox="0 0 1280 720" preserveAspectRatio="none" aria-hidden="true">
+    <defs>
+      <linearGradient id="t9Sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#57b8ea"/><stop offset=".55" stop-color="#9fe1fb"/><stop offset="1" stop-color="#e6faff"/></linearGradient>
+      <linearGradient id="t9Grass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b2e37a"/><stop offset=".45" stop-color="#86d05c"/><stop offset="1" stop-color="#63b94f"/></linearGradient>
+      <linearGradient id="t9Sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5cbde6"/><stop offset="1" stop-color="#2f95cf"/></linearGradient>
+      <radialGradient id="t9Sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fff7b8" stop-opacity=".95"/><stop offset=".45" stop-color="#ffe57a" stop-opacity=".55"/><stop offset="1" stop-color="#ffe57a" stop-opacity="0"/></radialGradient>
+      <pattern id="t9Field" width="26" height="18" patternUnits="userSpaceOnUse"><path d="M0 9 Q6 5 13 9 T26 9" fill="none" stroke="rgba(255,255,255,.13)" stroke-width="2"/></pattern>
+    </defs>
+    <rect width="1280" height="720" fill="url(#t9Sky)"/>
+    <circle cx="1156" cy="54" r="96" fill="url(#t9Sun)"/>
+    <circle cx="1156" cy="54" r="32" fill="#fff2a4"/>
+    ${clouds(250, 42, 1.05, 'c1')}${clouds(620, 30, .78, 'c2')}${clouds(880, 54, .9, 'c3')}
+    <g class="t9-birds" fill="none" stroke="#31586e" stroke-width="2.6" stroke-linecap="round"><path class="b1" d="M470 52 q8 -8 16 0 q8 -8 16 0"/><path class="b2" d="M700 70 q6 -6 12 0 q6 -6 12 0"/><path class="b3" d="M1000 36 q6 -6 12 0 q6 -6 12 0"/></g>
+    <rect x="0" y="86" width="1280" height="80" fill="url(#t9Sea)"/>
+    <g stroke="rgba(255,255,255,.45)" stroke-width="3" fill="none" stroke-linecap="round"><path class="t9-wave w1" d="M40 118 q22 -8 44 0 t44 0"/><path class="t9-wave w2" d="M520 106 q22 -8 44 0 t44 0"/><path class="t9-wave w3" d="M900 122 q22 -8 44 0 t44 0"/></g>
+    <!-- 远山 -->
+    <path d="M0 122 Q110 66 238 108 Q318 72 430 100 Q520 60 640 98 Q742 70 850 100 Q960 62 1070 96 Q1170 70 1280 88 L1280 150 L0 150 Z" fill="#7ac8a2"/>
+    <path d="M0 132 Q150 92 300 122 Q450 92 600 116 Q760 86 920 114 Q1080 90 1280 110 L1280 165 L0 165 Z" fill="#69bb8d"/>
+    <!-- 草地岛 -->
+    <path d="M0 136 C 170 114 330 134 500 122 C 670 110 830 128 1000 116 C 1120 108 1210 114 1280 104 L1280 720 L0 720 Z" fill="url(#t9Grass)"/>
+    <path d="M0 136 C 170 114 330 134 500 122 C 670 110 830 128 1000 116 C 1120 108 1210 114 1280 104" fill="none" stroke="#e4f7b4" stroke-width="6" opacity=".8"/>
+    <rect x="0" y="140" width="1280" height="580" fill="url(#t9Field)" opacity=".8"/>
+    <!-- 草地色块 -->
+    <ellipse cx="210" cy="470" rx="230" ry="160" fill="#a8df74" opacity=".35"/>
+    <ellipse cx="660" cy="430" rx="290" ry="190" fill="#b6e780" opacity=".3"/>
+    <ellipse cx="1090" cy="360" rx="200" ry="250" fill="#9ddc6b" opacity=".28"/>
+    <!-- 蜿蜒小路 -->
+    <path d="M-20 540 C 140 520 280 548 400 520 C 520 492 610 570 760 574 C 900 578 990 540 1080 504 C 1160 472 1230 470 1310 480" fill="none" stroke="#f1e2b4" stroke-width="40" stroke-linecap="round" opacity=".85"/>
+    <path d="M-20 540 C 140 520 280 548 400 520 C 520 492 610 570 760 574 C 900 578 990 540 1080 504 C 1160 472 1230 470 1310 480" fill="none" stroke="#fff6d8" stroke-width="26" stroke-linecap="round" opacity=".65" stroke-dasharray="2 30"/>
+    <!-- 牧场小水塘（左下角装饰） -->
+    <g transform="translate(180 566)">
+      <ellipse cx="0" cy="0" rx="120" ry="34" fill="#7fcf7a" opacity=".6"/>
+      <ellipse cx="0" cy="0" rx="104" ry="26" fill="#62c4e8"/>
+      <ellipse cx="0" cy="-2" rx="104" ry="26" fill="#8adcf6" opacity=".65"/>
+      <path d="M-56 -4 q14 -7 28 0 M10 6 q14 -7 28 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+      <ellipse cx="-34" cy="2" rx="12" ry="8" fill="#fff"/><circle cx="-43" cy="-3" r="6" fill="#fff"/><path d="M-48 -4 l-6 -2 l5 5z" fill="#ff9d2e"/><circle cx="-44" cy="-4" r="1.4" fill="#333"/>
+    </g>
+    ${flowers}
+    ${trees}
+    <!-- 栅栏 -->
+    <g stroke="#f4e3bd" stroke-width="7" stroke-linecap="round" opacity=".9"><path d="M24 610 H376"/><path d="M24 632 H376"/><path d="M40 598 V648 M100 598 V648 M160 598 V648 M220 598 V648 M280 598 V648 M340 598 V648"/></g>
+  </svg>`;
+}
+
+/* ---------- 作坊 SVG（颜色随作坊） ---------- */
+function t9SvgFactory(f, opt) {
+  opt = opt || {};
+  const c = f.color || '#e0a53c';
+  return `<svg class="t9-svg t9-svg-fac${opt.busy ? ' is-busy' : ''}" viewBox="0 0 126 140" aria-hidden="true">
+    <ellipse cx="63" cy="129" rx="55" ry="8" fill="rgba(20,60,35,.22)"/>
+    <rect x="86" y="22" width="18" height="42" rx="5" fill="#cf7a4e" stroke="#5b3a22" stroke-width="4"/>
+    <rect x="81" y="16" width="28" height="10" rx="4" fill="#a85532" stroke="#5b3a22" stroke-width="3.5"/>
+    ${opt.busy ? `<g class="t9-puff p1"><circle cx="95" cy="8" r="6" fill="#fff" opacity=".9"/></g><g class="t9-puff p2"><circle cx="102" cy="-2" r="8" fill="#fff" opacity=".75"/></g>` : ''}
+    <path d="M8 64 L63 26 L118 64 Z" fill="${t9Shade(c, -32)}" stroke="#5b3a22" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M22 59 L63 32 L104 59" fill="none" stroke="rgba(255,255,255,.4)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="16" y="60" width="94" height="64" rx="8" fill="#fcf2de" stroke="#5b3a22" stroke-width="4.5"/>
+    <path d="M16 66 H110 L103 86 H23 Z" fill="${c}" stroke="#5b3a22" stroke-width="4" stroke-linejoin="round"/>
+    <g stroke="rgba(255,255,255,.55)" stroke-width="4"><path d="M38 67 L32 85"/><path d="M62 67 L59 85"/><path d="M86 67 L86 85"/></g>
+    <rect x="29" y="94" width="26" height="30" rx="5" fill="#9a6338" stroke="#5b3a22" stroke-width="4"/><circle cx="49" cy="110" r="2.6" fill="#ffd76e"/>
+    <rect x="68" y="95" width="28" height="19" rx="4" fill="#b4e6f4" stroke="#5b3a22" stroke-width="4"/><path d="M82 95 V114 M68 104.5 H96" stroke="#5b3a22" stroke-width="2.4"/>
+    <circle cx="63" cy="77" r="13" fill="#fff7e4" stroke="#5b3a22" stroke-width="3.5"/>
+    <text x="63" y="84" text-anchor="middle" font-size="18">${f.emoji}</text>
+    <g fill="${t9Shade(c, 20)}" stroke="#3f7a3a" stroke-width="2.5"><circle cx="14" cy="122" r="8"/><circle cx="111" cy="123" r="9"/></g>
+  </svg>`;
+}
+
+/* ---------- 住宅 SVG（楼层 / 配色由数据决定） ---------- */
+function t9SvgHouse(def) {
+  const floors = def.floors || 1, body = def.body || '#f1c36b', roof = def.roof || '#c8553d';
+  const bh = 40 + (floors - 1) * 24, top = 128 - bh;
+  let wins = '';
+  for (let f = 0; f < floors; f++) {
+    const wy = top + 10 + f * 24;
+    if (f === 0) { wins += `<rect x="72" y="${128 - 30}" width="20" height="16" rx="3" fill="#b4e6f4" stroke="#5b3a22" stroke-width="3.2"/>`; }
+    else wins += `<rect x="32" y="${wy}" width="20" height="15" rx="3" fill="#b4e6f4" stroke="#5b3a22" stroke-width="3.2"/><rect x="74" y="${wy}" width="20" height="15" rx="3" fill="#b4e6f4" stroke="#5b3a22" stroke-width="3.2"/>`;
+  }
+  const roofH = 28 + (floors === 3 ? 2 : 0);
+  return `<svg class="t9-svg t9-svg-house" viewBox="0 0 130 140" aria-hidden="true">
+    <ellipse cx="65" cy="129" rx="52" ry="8" fill="rgba(20,60,35,.22)"/>
+    ${def.id === 'h4' ? `<g><circle cx="20" cy="112" r="14" fill="#4f9f54"/><circle cx="10" cy="102" r="9" fill="#6fc463"/><rect x="18" y="118" width="4" height="10" fill="#7a4b2a"/><circle cx="112" cy="114" r="12" fill="#4f9f54"/><circle cx="120" cy="104" r="8" fill="#6fc463"/></g>` : ''}
+    <rect x="107" y="${top - 12}" width="10" height="24" rx="3" fill="#b06a45" stroke="#5b3a22" stroke-width="3.2"/>
+    <rect x="23" y="${top}" width="84" height="${bh}" rx="7" fill="${body}" stroke="#5b3a22" stroke-width="4.2"/>
+    ${def.id === 'h1' ? `<g stroke="${t9Shade(body, -22)}" stroke-width="2.4" opacity=".7"><path d="M24 ${top + 14} H106"/><path d="M24 ${top + 28} H106"/><path d="M24 ${top + 42} H106"/></g>` : ''}
+    ${def.id === 'h3' ? `<path d="M23 ${top + 30} H107 L103 ${top + 42} H27 Z" fill="${roof}" stroke="#5b3a22" stroke-width="3.2"/>` : ''}
+    <path d="M12 ${top + 3} L65 ${top - roofH} L118 ${top + 3} Z" fill="${roof}" stroke="#5b3a22" stroke-width="4.5" stroke-linejoin="round"/>
+    <path d="M25 ${top - 2} L65 ${top - roofH + 6} L105 ${top - 2}" fill="none" stroke="rgba(255,255,255,.38)" stroke-width="3.6" stroke-linecap="round"/>
+    <rect x="52" y="98" width="24" height="30" rx="4" fill="#9a6338" stroke="#5b3a22" stroke-width="3.6"/><circle cx="70" cy="114" r="2.4" fill="#ffd76e"/>
+    ${wins}
+    <text x="36" y="${top - 8}" text-anchor="middle" font-size="18">${def.icon || '🏠'}</text>
+  </svg>`;
+}
+
+/* ---------- 社区建筑 SVG ---------- */
+function t9SvgCommunity(def) {
+  const art = def.art || 'plaza';
+  const ground = `<ellipse cx="65" cy="129" rx="54" ry="8" fill="rgba(20,60,35,.22)"/>`;
+  if (art === 'plaza') {
+    return `<svg class="t9-svg" viewBox="0 0 130 140" aria-hidden="true">${ground}
+      <ellipse cx="65" cy="116" rx="50" ry="14" fill="#d9e6ea" stroke="#5b6d7a" stroke-width="3.5"/>
+      <ellipse cx="65" cy="113" rx="36" ry="9" fill="#69c9ef" stroke="#3f7a96" stroke-width="3"/>
+      <rect x="58" y="80" width="14" height="34" rx="4" fill="#cfd8dd" stroke="#5b6d7a" stroke-width="3.5"/>
+      <ellipse cx="65" cy="78" rx="20" ry="7" fill="#e6eef2" stroke="#5b6d7a" stroke-width="3.5"/>
+      <path class="t9-jet j1" d="M65 76 Q52 46 38 66" fill="none" stroke="#8fe0fb" stroke-width="5" stroke-linecap="round"/>
+      <path class="t9-jet j2" d="M65 76 Q78 42 94 64" fill="none" stroke="#8fe0fb" stroke-width="5" stroke-linecap="round"/>
+      <path class="t9-jet j3" d="M65 76 Q65 40 65 52" fill="none" stroke="#b6efff" stroke-width="5" stroke-linecap="round"/>
+      <circle cx="65" cy="36" r="5" fill="#b6efff"/>
+      <circle cx="24" cy="98" r="11" fill="#4f9f54"/><circle cx="19" cy="88" r="8" fill="#6fc463"/><rect x="22" y="106" width="4" height="9" fill="#7a4b2a"/>
+      <circle cx="108" cy="102" r="10" fill="#4f9f54"/><rect x="106" y="108" width="4" height="8" fill="#7a4b2a"/>
+      <path d="M22 114 H108" stroke="#f4e3bd" stroke-width="4" stroke-linecap="round" opacity=".8"/>
+    </svg>`;
+  }
+  if (art === 'school') {
+    return `<svg class="t9-svg" viewBox="0 0 130 140" aria-hidden="true">${ground}
+      <rect x="20" y="56" width="90" height="68" rx="6" fill="#f6dc9a" stroke="#5b3a22" stroke-width="4.2"/>
+      <path d="M10 60 L65 24 L120 60 Z" fill="#b8483c" stroke="#5b3a22" stroke-width="4.5" stroke-linejoin="round"/>
+      <rect x="62" y="4" width="4" height="26" fill="#7a4b2a"/><path d="M66 6 L90 12 L66 20 Z" fill="#e5483a" stroke="#5b3a22" stroke-width="2.5"/>
+      <circle cx="65" cy="64" r="11" fill="#fff8e6" stroke="#5b3a22" stroke-width="3"/><path d="M65 58 V64 L70 67" stroke="#5b3a22" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+      <rect x="36" y="82" width="22" height="18" rx="3" fill="#a9e0f2" stroke="#5b3a22" stroke-width="3.2"/><rect x="74" y="82" width="22" height="18" rx="3" fill="#a9e0f2" stroke="#5b3a22" stroke-width="3.2"/>
+      <rect x="55" y="98" width="22" height="26" rx="4" fill="#9a6338" stroke="#5b3a22" stroke-width="3.6"/>
+      <text x="27" y="54" font-size="18">🏫</text>
+    </svg>`;
+  }
+  if (art === 'clinic') {
+    return `<svg class="t9-svg" viewBox="0 0 130 140" aria-hidden="true">${ground}
+      <rect x="22" y="54" width="86" height="70" rx="7" fill="#fbf3e2" stroke="#5b3a22" stroke-width="4.2"/>
+      <path d="M10 58 Q65 30 120 58 L114 66 Q65 40 16 66 Z" fill="#4f9b6a" stroke="#2f5e42" stroke-width="4" stroke-linejoin="round"/>
+      <rect x="30" y="76" width="22" height="20" rx="3" fill="#a9e0f2" stroke="#5b3a22" stroke-width="3.2"/><rect x="78" y="76" width="22" height="20" rx="3" fill="#a9e0f2" stroke="#5b3a22" stroke-width="3.2"/>
+      <circle cx="65" cy="62" r="14" fill="#fff" stroke="#2f5e42" stroke-width="3.5"/><text x="65" y="68" text-anchor="middle" font-size="16">🌿</text>
+      <rect x="53" y="98" width="24" height="26" rx="4" fill="#8a5a3a" stroke="#5b3a22" stroke-width="3.6"/>
+      <g><rect x="12" y="106" width="12" height="18" rx="3" fill="#c87545" stroke="#5b3a22" stroke-width="3"/><rect x="108" y="106" width="12" height="18" rx="3" fill="#c87545" stroke="#5b3a22" stroke-width="3"/></g>
+    </svg>`;
+  }
+  // park
+  return `<svg class="t9-svg" viewBox="0 0 130 140" aria-hidden="true">${ground}
+    <ellipse cx="82" cy="114" rx="36" ry="12" fill="#69c9ef" stroke="#3f7a96" stroke-width="3"/><ellipse cx="82" cy="112" rx="24" ry="6" fill="#9be3fb" opacity=".7"/>
+    <rect x="32" y="86" width="12" height="34" rx="4" fill="#8a5a36" stroke="#5b3a22" stroke-width="3.2"/>
+    <circle cx="38" cy="62" r="28" fill="#3f8f4b" stroke="#2f6a3a" stroke-width="3.5"/><circle cx="18" cy="74" r="17" fill="#5fb45a" stroke="#2f6a3a" stroke-width="3"/><circle cx="58" cy="72" r="18" fill="#4fa652" stroke="#2f6a3a" stroke-width="3"/><circle cx="36" cy="42" r="16" fill="#7ccb6c" stroke="#2f6a3a" stroke-width="3"/>
+    <circle cx="28" cy="62" r="5" fill="#ff6b5a"/><circle cx="48" cy="54" r="5" fill="#ffd24a"/><circle cx="42" cy="78" r="4" fill="#ff9dbb"/>
+    <g stroke="#b0763f" stroke-width="5" stroke-linecap="round"><path d="M72 102 V116"/><path d="M98 102 V116"/><path d="M68 104 H102"/></g><path d="M68 96 H102" stroke="#d99a55" stroke-width="5" stroke-linecap="round"/>
+    <text x="88" y="102" font-size="15">🦆</text>
+  </svg>`;
+}
+
+/* ---------- 四座小地标（码头 / 矿井 / 动物园 / 博物馆）与机场 ---------- */
+function t9SvgSpecialMini(id) {
+  if (id === 'dock') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><rect x="2" y="50" width="76" height="26" rx="8" fill="#5fc3ea"/><path d="M6 58 q8 -5 16 0 t16 0 t16 0 t16 0" stroke="#fff" stroke-width="2.6" fill="none" opacity=".7" stroke-linecap="round"/><rect x="8" y="46" width="26" height="6" rx="2" fill="#b07a45" stroke="#5b3a22" stroke-width="2.4"/><path d="M38 48 L66 48 L60 66 L44 66 Z" fill="#e56a3d" stroke="#5b3a22" stroke-width="3"/><rect x="50" y="12" width="4" height="36" fill="#5b3a22"/><path d="M54 14 L74 42 L54 42 Z" fill="#fff6e2" stroke="#5b3a22" stroke-width="3" stroke-linejoin="round"/><path d="M50 20 L30 42 L50 42 Z" fill="#ffd15c" stroke="#5b3a22" stroke-width="3" stroke-linejoin="round"/></svg>`;
+  if (id === 'mine') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="34" ry="7" fill="rgba(20,40,30,.2)"/><path d="M6 68 L26 24 L42 44 L54 18 L76 68 Z" fill="#8f9aa5" stroke="#4a5560" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 24 L34 40 L24 38 Z" fill="#eef4f8"/><path d="M54 18 L60 32 L51 31 Z" fill="#eef4f8"/><path d="M30 68 C30 52 50 52 50 68 Z" fill="#2f2a2a" stroke="#4a5560" stroke-width="3"/><path d="M8 72 H72" stroke="#6b4b2b" stroke-width="3"/><rect x="32" y="58" width="22" height="12" rx="3" fill="#c98a3e" stroke="#5b3a22" stroke-width="2.6"/><circle cx="36" cy="70" r="4" fill="#4a5560"/><circle cx="50" cy="70" r="4" fill="#4a5560"/><circle cx="40" cy="61" r="4" fill="#ffd24a" stroke="#9a6a10" stroke-width="2"/><circle cx="47" cy="62" r="3.4" fill="#ffd24a" stroke="#9a6a10" stroke-width="2"/></svg>`;
+  if (id === 'zoo') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="34" ry="7" fill="rgba(20,40,30,.2)"/><path d="M14 68 V34 Q14 18 40 18 Q66 18 66 34 V68" fill="none" stroke="#c98945" stroke-width="7" stroke-linecap="round"/><rect x="26" y="38" width="28" height="30" rx="5" fill="#7a4b2a" stroke="#5b3a22" stroke-width="3"/><path d="M40 38 V68" stroke="#5b3a22" stroke-width="2.5"/><text x="16" y="30" font-size="18">🐼</text><text x="52" y="52" font-size="16">🦒</text><circle cx="12" cy="64" r="7" fill="#4f9f54"/><circle cx="68" cy="64" r="7" fill="#4f9f54"/></svg>`;
+  return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="34" ry="6" fill="rgba(20,40,30,.2)"/><rect x="12" y="30" width="56" height="40" rx="4" fill="#f3e7d0" stroke="#5b3a22" stroke-width="3"/><path d="M6 32 L40 10 L74 32 Z" fill="#d7c5a0" stroke="#5b3a22" stroke-width="3.4" stroke-linejoin="round"/><g fill="#fbf6ea" stroke="#5b3a22" stroke-width="2.6"><rect x="17" y="36" width="8" height="32"/><rect x="30" y="36" width="8" height="32"/><rect x="43" y="36" width="8" height="32"/><rect x="56" y="36" width="8" height="32"/></g><rect x="12" y="66" width="56" height="7" rx="2" fill="#d7c5a0" stroke="#5b3a22" stroke-width="2.6"/><circle cx="40" cy="24" r="6" fill="#ffd15c" stroke="#5b3a22" stroke-width="2.2"/><text x="28" y="8" font-size="12">🏛️</text></svg>`;
+}
+
+function t9SvgAirport(st) {
+  const plane = `<g class="t9-plane ${st === 'built' ? 'fly' : ''}"><path d="M0 0 L34 0 Q46 0 46 7 Q46 14 34 14 L0 14 Z" fill="#fff" stroke="#31586e" stroke-width="2.8"/><path d="M16 7 L2 -14 L10 -14 L30 7 Z" fill="#5fc3ea" stroke="#31586e" stroke-width="2.6"/><path d="M16 7 L2 26 L10 26 L30 7 Z" fill="#4aaed8" stroke="#31586e" stroke-width="2.6"/><path d="M2 0 L-8 -12 L-2 -12 L8 4 Z" fill="#e56a3d" stroke="#31586e" stroke-width="2.4"/><circle cx="26" cy="5" r="2" fill="#31586e"/><circle cx="34" cy="5" r="2" fill="#31586e"/></g>`;
+  if (st !== 'built') {
+    return `<svg class="t9-svg t9-svg-airport ghost" viewBox="0 0 320 120" aria-hidden="true">
+      <rect x="3" y="70" width="314" height="44" rx="16" fill="#8fce76" opacity=".75"/>
+      <path d="M26 102 H294" stroke="#8d9aa4" stroke-width="15" stroke-linecap="round" opacity=".6"/><path d="M44 102 H276" stroke="#fff" stroke-width="3" stroke-dasharray="16 16" opacity=".7"/>
+      <g transform="translate(170 56)">${plane}</g>
+      <rect x="18" y="44" width="94" height="50" rx="8" fill="#d9e7ef" stroke="#5b6b78" stroke-width="3.5" opacity=".8"/><path d="M18 54 H112" stroke="#5b6b78" stroke-width="3" opacity=".6"/><rect x="30" y="62" width="20" height="18" rx="3" fill="#a9d9ee" opacity=".7"/><rect x="60" y="62" width="20" height="18" rx="3" fill="#a9d9ee" opacity=".7"/><rect x="124" y="30" width="18" height="38" rx="5" fill="#cfd9e0" stroke="#5b6b78" stroke-width="3" opacity=".8"/>
+    </svg>`;
+  }
+  return `<svg class="t9-svg t9-svg-airport" viewBox="0 0 320 120" aria-hidden="true">
+    <rect x="3" y="68" width="314" height="46" rx="16" fill="#84cf68"/>
+    <path d="M24 102 H298" stroke="#65727d" stroke-width="16" stroke-linecap="round"/><path d="M42 102 H280" stroke="#ffe37a" stroke-width="3.4" stroke-dasharray="16 16" stroke-linecap="round"/>
+    <rect x="14" y="38" width="104" height="58" rx="9" fill="#f6eedb" stroke="#4c3724" stroke-width="4"/>
+    <path d="M8 40 L66 18 L124 40 Z" fill="#3d7ea6" stroke="#4c3724" stroke-width="4" stroke-linejoin="round"/>
+    <rect x="24" y="48" width="24" height="18" rx="3" fill="#a9e3f7" stroke="#4c3724" stroke-width="3"/><rect x="56" y="48" width="24" height="18" rx="3" fill="#a9e3f7" stroke="#4c3724" stroke-width="3"/>
+    <rect x="40" y="72" width="22" height="24" rx="4" fill="#9a6338" stroke="#4c3724" stroke-width="3"/>
+    <rect x="122" y="22" width="24" height="66" rx="6" fill="#e9eef2" stroke="#4c3724" stroke-width="3.8"/><rect x="116" y="14" width="36" height="20" rx="6" fill="#5fb7dd" stroke="#4c3724" stroke-width="3.6"/><rect x="128" y="8" width="4" height="8" fill="#7a4b2a"/><circle cx="134" cy="6" r="4" fill="#ff6b5a"/>
+    <rect x="86" y="100" width="38" height="9" rx="3" fill="#4c3724" opacity=".5"/>
+    <g transform="translate(188 48)">${plane}</g>
+    <g class="t9-ap-clouds" fill="#fff" opacity=".85"><circle cx="270" cy="24" r="9"/><circle cx="282" cy="26" r="7"/><circle cx="296" cy="25" r="10"/></g>
+  </svg>`;
+}
+
+/* ---------- 餐馆门面（点它 / 底部开火按钮都能进厨房） ---------- */
+function t9SvgRest() {
+  return `<svg class="t9-svg t9-svg-rest" viewBox="0 0 296 132" aria-hidden="true">
+    <ellipse cx="148" cy="122" rx="130" ry="9" fill="rgba(20,60,35,.22)"/>
+    <rect x="34" y="42" width="228" height="78" rx="10" fill="#fbf0d8" stroke="#4c2f1b" stroke-width="5"/>
+    <path d="M20 46 Q44 20 64 34 Q104 8 148 26 Q192 8 232 34 Q252 20 276 46 L266 56 L30 56 Z" fill="#c8462f" stroke="#4c2f1b" stroke-width="5" stroke-linejoin="round"/>
+    <path d="M58 34 Q104 18 148 30 Q192 18 238 34" fill="none" stroke="rgba(255,220,150,.5)" stroke-width="4" stroke-linecap="round"/>
+    <rect x="48" y="62" width="68" height="38" rx="5" fill="#9a6338" stroke="#4c2f1b" stroke-width="4"/><path d="M82 62 V100" stroke="#4c2f1b" stroke-width="3"/><circle cx="74" cy="82" r="2.6" fill="#ffd76e"/><circle cx="90" cy="82" r="2.6" fill="#ffd76e"/>
+    <rect x="128" y="62" width="118" height="36" rx="6" fill="#ffe6a6" stroke="#4c2f1b" stroke-width="4"/>
+    <text x="187" y="88" text-anchor="middle" font-size="21" font-weight="700" fill="#8a2c1c" style="font-family:'ZCOOL KuaiLe','PingFang SC',sans-serif">开遍全球餐馆</text>
+    <g class="t9-lantern l1" transform="translate(36 58)"><rect x="-2" y="-10" width="4" height="10" fill="#5b3a22"/><ellipse cx="0" cy="6" rx="12" ry="14" fill="#e5483a" stroke="#7a1f16" stroke-width="3"/><path d="M-6 6 H6 M0 -8 V20" stroke="#ffd15c" stroke-width="2" opacity=".8"/><rect x="-5" y="19" width="10" height="4" rx="2" fill="#ffd15c"/></g>
+    <g class="t9-lantern l2" transform="translate(260 58)"><rect x="-2" y="-10" width="4" height="10" fill="#5b3a22"/><ellipse cx="0" cy="6" rx="12" ry="14" fill="#e5483a" stroke="#7a1f16" stroke-width="3"/><path d="M-6 6 H6 M0 -8 V20" stroke="#ffd15c" stroke-width="2" opacity=".8"/><rect x="-5" y="19" width="10" height="4" rx="2" fill="#ffd15c"/></g>
+    <g class="t9-rest-steam" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".85"><path class="s1" d="M208 58 Q200 48 210 38 Q218 30 210 20"/><path class="s2" d="M230 58 Q222 46 232 36 Q240 28 232 18"/></g>
+    <g transform="translate(148 112)"><rect x="-34" y="-13" width="68" height="26" rx="13" fill="#ffe06a" stroke="#7a4a12" stroke-width="4"/><text x="0" y="6" text-anchor="middle" font-size="16" font-weight="700" fill="#7a2a10">🔥 开火营业</text></g>
+  </svg>`;
+}
+
+/* ---------- 订单板：小木牌 + 直升机 ---------- */
+function t9SvgOrdersBoard() {
+  return `<svg class="t9-svg t9-svg-board" viewBox="0 0 366 66" aria-hidden="true">
+    <rect x="12" y="14" width="342" height="44" rx="14" fill="#b97c44" stroke="#5b3a22" stroke-width="4"/>
+    <rect x="20" y="20" width="326" height="32" rx="9" fill="#f7e9c8" stroke="#5b3a22" stroke-width="3"/>
+    <g fill="#5b3a22"><circle cx="30" cy="22" r="3"/><circle cx="336" cy="22" r="3"/><circle cx="30" cy="50" r="3"/><circle cx="336" cy="50" r="3"/></g>
+    <g class="t9-heli" transform="translate(322 14)"><ellipse cx="0" cy="0" rx="15" ry="9" fill="#e56a3d" stroke="#5b3a22" stroke-width="3"/><path d="M-16 -2 L-28 -8 L-28 2 Z" fill="#ffd15c" stroke="#5b3a22" stroke-width="2.6"/><path class="rotor" d="M-20 -12 H20" stroke="#5b3a22" stroke-width="4" stroke-linecap="round"/><rect x="-3" y="-6" width="12" height="8" rx="3" fill="#b4e6f4" stroke="#5b3a22" stroke-width="2"/></g>
+  </svg>`;
+}
+
+/* ===== town_ui_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 小镇舞台渲染 / HUD / 底部 dock / 轮询与钩子
+   ============================================================ */
+(function () {
+  'use strict';
+  const T9 = window.T9;
+  const $t = (sel, root) => (root || document).querySelector(sel);
+  const $$t = (sel, root) => Array.from((root || document).querySelectorAll(sel));
+
+  T9.ui = function () {
+    if (!ui.t9 || typeof ui.t9 !== 'object') ui.t9 = { panel: null, seedPlot: null, buildTab: 'house', facId: null, mineLog: [], lastCity: null, dim: false };
+    return ui.t9;
+  };
+
+  /* ---------- 通用小部件 ---------- */
+  T9.barHtml = function (key) { return `<span class="t9-pbar" data-pbar="${key}"><i></i><em></em></span>`; };
+  T9.avatar = function (c, cls) { return `<span class="t9-av ${cls || ''}">${avatarSvg(c)}</span>`; };
+  T9.costHtml = function (cost, showHave) {
+    if (!cost) return '';
+    const root = T9.root(); let h = '';
+    if (cost.coins) h += `<span class="t9-cost-c ${P.coins >= cost.coins ? '' : 'lack'}"><i>¥</i>${cost.coins}</span>`;
+    Object.keys(cost.mats || {}).forEach(k => {
+      if (!cost.mats[k]) return; const need = cost.mats[k], have = root.mats[k] || 0;
+      h += `<span class="t9-cost-m ${have >= need ? '' : 'lack'}" style="--mc:${T9_MATS[k].color}">${T9_MATS[k].emoji}${showHave ? `<small>${have}/</small>` : ''}${need}</span>`;
+    });
+    return `<span class="t9-cost">${h}</span>`;
+  };
+  T9.matChips = function () {
+    const m = T9.root().mats;
+    return Object.keys(T9_MATS).map(k => `<span class="t9-mchip" title="${T9_MATS[k].name}（${T9_MATS[k].desc}）"><i>${T9_MATS[k].emoji}</i><b>${m[k] || 0}</b></span>`).join('');
+  };
+  T9.dishSmall = function (dishId) { const d = getDish(dishId); return d ? `<span class="t9-dishmini" title="${d.name}">${dishSvg(d.art)}</span>` : ''; };
+
+  /* ============================================================
+     舞台 HTML
+     ============================================================ */
+  function plotHtml(town, i, lv) {
+    const unlockedN = t9PlotCount(lv);
+    if (i >= unlockedN) {
+      const needLv = i === 4 ? 2 : i === 5 ? 3 : i === 6 ? 5 : 7;
+      return `<button class="t9-plot locked" type="button" data-t9="plot" data-i="${i}" aria-label="未解锁的田地"><span class="t9-plot-ico">🔒</span><small>Lv.${needLv} 解锁</small></button>`;
+    }
+    const pl = town.plots[i];
+    if (!pl) return `<button class="t9-plot empty" type="button" data-t9="plot" data-i="${i}" aria-label="第${i + 1}块地，点击播种"><span class="t9-plot-plus">＋</span><small>点地块播种</small></button>`;
+    const raw = t9Good(pl.crop);
+    const p = Math.min(1, Math.max(0, (Date.now() - pl.at) / Math.max(1, pl.done - pl.at)));
+    const stage = pl.ready ? 'ready' : p < .38 ? 'sprout' : p < .78 ? 'grow' : 'big';
+    return `<button class="t9-plot has ${stage}" type="button" data-t9="plot" data-i="${i}" aria-label="${raw.name}${pl.ready ? '，已成熟，点击收获' : '，生长中'}">
+      <span class="t9-plot-soil"><i class="t9-crop">${stage === 'sprout' ? '🌱' : raw.emoji}</i>${pl.ready ? '<span class="t9-plot-get">收获</span>' : ''}</span>
+      <span class="t9-plot-name">${raw.name}</span>
+      ${T9.barHtml('plot:' + i)}
+    </button>`;
+  }
+
+  function factorySlotHtml(town, f, lv) {
+    const st = town.facs[f.id] || { built: false, queue: [] };
+    if (!st.built) {
+      const unlocked = t9FactoryUnlocked(f, lv);
+      if (st.building) {
+        return `<button class="t9-fslot ghost building" type="button" data-t9="panel" data-panel="factory" data-fid="${f.id}" aria-label="${f.name}建造中">
+          <span class="t9-fscaf">🚧 施工中</span>${t9SvgFactory(f, {})}${T9.barHtml('fac:' + f.id)}</button>`;
+      }
+      return `<button class="t9-fslot ghost ${unlocked ? 'can' : 'lock'}" type="button" data-t9="panel" data-panel="factory" data-fid="${f.id}" aria-label="${f.name}，${unlocked ? '可建造' : '未解锁'}">
+        ${t9SvgFactory(f, {})}
+        <span class="t9-fname">${f.name}</span>
+        <span class="t9-flock">${unlocked ? ('🔨 可建 ' + T9.costText(f.cost)) : ('🔒 Lv.' + f.lvl + ' 解锁')}</span>
+      </button>`;
+    }
+    const readyN = (st.queue || []).filter(q => q.ready).length;
+    const active = (st.queue || []).find(q => !q.ready);
+    const kind = readyN ? 'ready' : active ? 'busy' : 'idle';
+    return `<button class="t9-fslot built ${kind}" type="button" data-t9="panel" data-panel="factory" data-fid="${f.id}" aria-label="${f.name}，${readyN ? '有成品待收取' : active ? '正在生产' : '空闲'}">
+      ${t9SvgFactory(f, { busy: !!active })}
+      <span class="t9-fname">${f.name}</span>
+      ${readyN ? `<span class="t9-fbub ready">✅<b>${readyN}</b></span>` : `<span class="t9-fbub ${active ? 'busy' : 'idle'}">${t9Good(f.out).emoji}</span>`}
+      ${active ? T9.barHtml('fac:' + f.id) : ''}
+    </button>`;
+  }
+
+  function bldgSlotHtml(town, slot) {
+    const b = town.bldgs[slot];
+    if (!b) return `<button class="t9-slot empty" type="button" data-t9="build-goto" data-tab="house" aria-label="空地，点击建造"><span class="t9-slot-plus">＋</span><small>空地 · 点我建造</small></button>`;
+    const def = T9_BLD_BY_ID[b.type] || { name: '建筑', icon: '🏠' };
+    const art = b.cat === 'house' ? t9SvgHouse(def) : t9SvgCommunity(def);
+    if (!b.ready) {
+      return `<button class="t9-slot built building" type="button" data-t9="bld-info" data-slot="${slot}" aria-label="${def.name}施工中">
+        <span class="t9-slot-art">${art}</span><span class="t9-scaf">🚧</span><span class="t9-slot-name">${def.name}</span>${T9.barHtml('bld:' + slot)}</button>`;
+    }
+    return `<button class="t9-slot built ready ${b.cat}" type="button" data-t9="bld-info" data-slot="${slot}" aria-label="${def.name}">
+      <span class="t9-slot-art">${art}</span><span class="t9-slot-name">${def.name}</span></button>`;
+  }
+
+  function specHtml(town, id, lv) {
+    const def = T9_SPECIALS[id], sp = town.specials[id] || { state: 'none' };
+    const unlocked = lv >= def.lvl;
+    let attr = '';
+    if (sp.state === 'built') attr = `data-t9="panel" data-panel="${id}"`;
+    else attr = `data-t9="spec-tap" data-id="${id}"`;
+    const sub = sp.state === 'building' ? T9.barHtml('sp:' + id) : (sp.state === 'built' ? `<span class="t9-spec-go">进入 ›</span>` : `<span class="t9-spec-tag">${unlocked ? '可建造' : 'Lv.' + def.lvl}</span>`);
+    return `<button class="t9-spec ${sp.state === 'built' ? 'built' : sp.state === 'building' ? 'building' : unlocked ? 'can' : 'lock'}" type="button" ${attr} aria-label="${def.name}">
+      ${t9SvgSpecialMini(id)}<span class="t9-spec-name">${def.name}</span>${sub}</button>`;
+  }
+
+  function trainHtml(town) {
+    const tr = town.train || { cars: [], state: 'loading' };
+    const filled = T9.trainFilledCount(tr), all = T9.trainAllFilled(tr);
+    const cars = (tr.cars || []).map(c => { const g = t9Good(c.gid); return `<span class="t9-car ${c.filled ? 'ok' : ''}"><i>${g.emoji}</i><b>${c.qty}</b>${c.filled ? '<em>✓</em>' : ''}</span>`; }).join('');
+    return `<button class="t9-station ${tr.state === 'departing' ? 'is-going' : all ? 'is-ready' : ''}" type="button" data-t9="panel" data-panel="train" aria-label="小镇火车站，已装 ${filled}/${tr.cars.length} 节车厢">
+      <span class="t9-sta-head"><b>🚉 小镇火车站</b><small>${tr.state === 'departing' ? '火车已发车，马上带回建材…' : all ? '全部装车啦，点我发车！' : `已装 ${filled}/${tr.cars.length} 节车厢 · 装货换建材`}</small></span>
+      <span class="t9-track"></span>
+      <span class="t9-train ${tr.state === 'departing' ? 'go' : ''}"><span class="t9-loco">🚂</span>${cars}</span>
+      ${all && tr.state !== 'departing' ? '<span class="t9-sta-bub">可发车</span>' : ''}
+    </button>`;
+  }
+
+  function decoRowHtml(town) {
+    const owned = town.decos || [];
+    const slots = T9_DECOS.map(d => owned.includes(d.id)
+      ? `<span class="t9-deco on" title="${d.name}：繁荣度 +${d.prosperity}"><i>${d.emoji}</i></span>`
+      : `<span class="t9-deco off">＋</span>`).join('');
+    return `<div class="t9-decorow" data-t9="build-goto" data-tab="decor" role="button" aria-label="小镇装饰，繁荣度 ${T9.prosperity(town)}">
+      <span class="t9-deco-head"><b>✨ 装饰</b><small>繁荣度 ${T9.prosperity(town)} · 订单加价 +${T9.orderBonus(town).decoPct}%</small></span>${slots}</div>`;
+  }
+
+  function zooAmbHtml(town) {
+    const z = town.zoo; const built = T9.specBuilt(town, 'zoo');
+    if (!built) return `<div class="t9-zooamb idle"><span>🌳</span><span>🌳</span><small>湖边绿地</small></div>`;
+    const list = (z.animals || []).slice(0, 5);
+    return `<div class="t9-zooamb">${list.map((id, i) => { const a = t9Animal(id); return a ? `<span class="t9-zb z${i}" title="${a.name}">${a.emoji}</span>` : ''; }).join('')}${list.length ? '' : '<small>动物园开张啦，等航班带回小动物</small>'}</div>`;
+  }
+
+  function stageHtml(city, town, lv, now, dish, price) {
+    const plots = town.plots.map((_, i) => plotHtml(town, i, lv)).join('');
+    const c = T9_CITY[city.id] || T9_CITY[START_CITY];
+    const facs = c.factories.map(f => factorySlotHtml(town, f, lv)).join('');
+    const slots = new Array(T9_BLD_SLOTS).fill(0).map((_, i) => bldgSlotHtml(town, i)).join('');
+    const readyN = T9.deliverableCount(town);
+    const free = T9.whFree(town), used = T9.whUsed(town), cap = T9.whCap(town);
+    return `
+      <button class="t9-board ${readyN ? 'has' : ''}" type="button" data-t9="panel" data-panel="orders" aria-label="街坊订单">
+        ${t9SvgOrdersBoard()}
+        <span class="t9-board-txt"><b>街坊订单</b><small>${readyN ? `${readyN} 单材料齐了，可交付` : '看订单 · 备货交付赚盘缠'}</small></span>
+        ${readyN ? `<em class="t9-board-badge">${readyN}</em>` : ''}
+      </button>
+
+      <div class="t9-farmzone">
+        <div class="t9-zhead"><b>🌱 ${city.name}良田</b><small>仓库空位 ${free}/${cap}</small></div>
+        <div class="t9-farm">${plots}</div>
+        <div class="t9-farmtip"><span>💡 点空地块选种子，成熟后点地块收获；仓库满了先去交订单。</span></div>
+      </div>
+
+      <div class="t9-factories" aria-label="作坊">${facs}</div>
+      <div class="t9-blds" aria-label="住宅与社区建筑">${slots}</div>
+      ${decoRowHtml(town)}
+
+      <button class="t9-airport ${town.specials.airport.state}" type="button" data-t9="${town.specials.airport.state === 'built' ? 'panel' : 'spec-tap'}" ${town.specials.airport.state === 'built' ? 'data-panel="airport"' : 'data-id="airport"'} aria-label="环球机场">
+        <span class="t9-ap-head"><b>✈️ 环球机场</b><small>${town.specials.airport.state === 'built' ? '点我登机 · 云端厨房' : town.specials.airport.state === 'building' ? '施工中，马上通航' : lv >= T9_SPECIALS.airport.lvl ? '可修建 · 开通空中航线' : 'Lv.' + T9_SPECIALS.airport.lvl + ' 解锁'}</small></span>
+        ${t9SvgAirport(town.specials.airport.state)}
+        ${town.specials.airport.state === 'building' ? T9.barHtml('sp:airport') : ''}
+        ${town.specials.airport.state === 'none' && lv >= T9_SPECIALS.airport.lvl ? `<span class="t9-ap-cost">${T9.costText(T9_SPECIALS.airport.cost)}</span>` : ''}
+      </button>
+
+      ${trainHtml(town)}
+
+      <div class="t9-specials" aria-label="特色建筑">${['dock', 'mine', 'zoo', 'museum'].map(id => specHtml(town, id, lv)).join('')}</div>
+
+      <button class="t9-rest" type="button" data-t9="go-cook" aria-label="进入后厨开火营业">
+        ${t9SvgRest()}
+        <span class="t9-rest-tip"><b>开火营业</b><small>${dish.name} · ￥${price} 起${town.supply.orders > 0 ? ` · 鲜货+${town.supply.pct}%` : ''}</small></span>
+      </button>
+      ${zooAmbHtml(town)}
+    `;
+  }
+
+  T9.worldInner = function (city, town, lv, info, now, dish, price) {
+    return `${t9BackdropSvg(city)}<div class="t9-stage" id="t9Stage">${stageHtml(city, town, lv, now, dish, price)}</div>`;
+  };
+
+  function hudHtml(city, town, info) {
+    const buff = town.supply.orders > 0
+      ? `<span class="t9-buff" data-t9="panel" data-panel="supply" role="button">🍱 鲜货 +${town.supply.pct}%<em>剩 ${town.supply.orders} 单</em></span>`
+      : `<span class="t9-buff tip">🌱 种地 → 作坊 → 街坊订单 → 火车建材</span>`;
+    return `<header class="t9-hud">
+      <div class="t9-hud-l">
+        <span class="t9-lvbadge"><small>Lv</small><b>${info.lv}</b></span>
+        <div class="t9-hud-name"><b>${city.name}小镇</b><div class="t9-xpbar"><i style="width:${info.pct}%"></i></div><small>${info.cur}/${info.need} 经验</small></div>
+      </div>
+      <div class="t9-hud-c">${buff}</div>
+      <div class="t9-hud-r">
+        <span class="t9-mats">${T9.matChips()}</span>
+        <span class="t9-pill coin"><i>¥</i><b data-t9coins>${P.coins}</b></span>
+        <button class="t9-round" type="button" data-t9="panel" data-panel="hub" aria-label="掌柜百宝箱">☰</button>
+      </div>
+    </header>`;
+  }
+
+  function dockHtml(town) {
+    const ready = T9.deliverableCount(town), tr = town.train || {};
+    const trainHot = tr.state !== 'departing' && T9.trainAllFilled(tr);
+    const buildings = T9.buildableCount(town);
+    const sup = town.supply.orders > 0;
+    return `<nav class="t9-dock" aria-label="小镇经营">
+      <button class="t9-dk" type="button" data-t9="panel" data-panel="orders"><i>📋</i><span>订单</span>${ready ? `<b class="t9-dk-badge">${ready}</b>` : ''}</button>
+      <button class="t9-dk" type="button" data-t9="panel" data-panel="warehouse"><i>📦</i><span>仓库</span><small>${T9.whUsed(town)}/${T9.whCap(town)}</small></button>
+      <button class="t9-dk" type="button" data-t9="panel" data-panel="train"><i>🚂</i><span>火车</span>${trainHot ? '<b class="t9-dk-badge">!</b>' : `<small>${T9.trainFilledCount(tr)}/${(tr.cars || []).length}</small>`}</button>
+      <button class="t9-dk t9-dk-cook" type="button" data-action="start-order"><i>🔥</i><b>开火营业</b><small>进后厨掌勺</small></button>
+      <button class="t9-dk" type="button" data-t9="panel" data-panel="build"><i>🏗️</i><span>建造</span>${buildings ? `<b class="t9-dk-badge">${buildings}</b>` : ''}</button>
+      <button class="t9-dk ${sup ? 'is-on' : ''}" type="button" data-t9="panel" data-panel="supply"><i>🍱</i><span>备料</span><small>${sup ? `+${town.supply.pct}%` : '鲜货'}</small></button>
+      <button class="t9-dk" type="button" data-action="open-atlas"><i>🌍</i><span>环球</span><small>${P.unlocked.length}/${CITIES.length}</small></button>
+    </nav>`;
+  }
+
+  function railHtml(lv) {
+    return `<div class="t9-rail">
+      <button type="button" data-action="open-customers" aria-label="食客图鉴"><i>👥</i><span>食客</span></button>
+      <button type="button" data-action="open-upgrade" aria-label="灶台升级"><i>🛠️</i><span>升级</span></button>
+      <button type="button" data-t9="panel" data-panel="achievements" aria-label="成就"><i>🏆</i><span>成就</span></button>
+    </div>`;
+  }
+
+  /* ============================================================
+     视图入口：覆盖 ui_v2 的 viewCityHtml
+     ============================================================ */
+  window.viewCityHtml = function () {
+    T9.root(); T9.poll(Date.now(), true);
+    const city = getCity(P.currentCity), town = T9.curTown(), now = Date.now();
+    const info = t9LvInfo(T9.root().xp), lv = info.lv;
+    const order = ensurePreview(), dish = getDish(order.dishId), price = basePrice(dish, order.vip, order.customer);
+    return `<main class="t9-town" id="town" data-city="${city.id}" style="--accent:${city.accent}">
+      <div class="t9-stagewrap"><div class="t9-world" id="t9World">${T9.worldInner(city, town, lv, info, now, dish, price)}</div></div>
+      <div id="t9Frame">${hudHtml(city, town, info)}${railHtml(lv)}${dockHtml(town)}</div>
+      <div class="t9-dim" data-t9="close-panel"></div>
+      <aside class="t9-sheet" id="t9Sheet" aria-label="经营面板"></aside>
+    </main>`;
+  };
+
+  /* ============================================================
+     适配 / 局部刷新 / 节拍
+     ============================================================ */
+  T9.fit = function () {
+    const w = document.getElementById('t9World'); if (!w) return;
+    const vw = window.innerWidth || 1280, vh = window.innerHeight || 720;
+    const s = Math.min(vw / 1280, vh / 720);
+    w.style.transform = `translate(-50%, -50%) scale(${s.toFixed(4)})`;
+    w.style.setProperty('--t9s', s.toFixed(4));
+  };
+
+  function refreshFrame(city, town, info, lv) {
+    const f = document.getElementById('t9Frame'); if (!f) return;
+    f.innerHTML = `${hudHtml(city, town, info)}${railHtml(lv)}${dockHtml(town)}`;
+  }
+
+  T9.refreshAll = function () {
+    if (ui.view !== 'city') return;
+    const world = document.getElementById('t9World'); if (!world) return;
+    T9.poll(Date.now(), true);
+    const city = getCity(P.currentCity), town = T9.curTown(), now = Date.now();
+    const info = t9LvInfo(T9.root().xp), lv = info.lv;
+    const order = ensurePreview(), dish = getDish(order.dishId), price = basePrice(dish, order.vip, order.customer);
+    const stage = document.getElementById('t9Stage');
+    if (stage) stage.innerHTML = stageHtml(city, town, lv, now, dish, price);
+    refreshFrame(city, town, info, lv);
+    T9.renderPanel();
+    T9.tickDom();
+  };
+
+  T9.refreshStageOnly = function () {
+    const stage = document.getElementById('t9Stage'); if (!stage) return;
+    const city = getCity(P.currentCity), town = T9.curTown(), now = Date.now();
+    const info = t9LvInfo(T9.root().xp), lv = info.lv;
+    const order = ensurePreview(), dish = getDish(order.dishId), price = basePrice(dish, order.vip, order.customer);
+    stage.innerHTML = stageHtml(city, town, lv, now, dish, price);
+    refreshFrame(city, town, info, lv);
+  };
+
+  T9.tickDom = function () {
+    const town = T9.curTown(); const now = Date.now();
+    $$t('[data-pbar]').forEach(el => {
+      const key = el.dataset.pbar; const info = T9.barInfo(key, town, now);
+      if (!info) { el.style.display = 'none'; return; }
+      el.style.display = ''; const i = el.querySelector('i'), em = el.querySelector('em');
+      if (i) i.style.width = Math.round(info.p * 100) + '%';
+      if (em) em.textContent = info.text;
+      el.classList.toggle('full', info.p >= 1);
+    });
+    $$t('[data-t9coins]').forEach(el => { const t = String(P.coins); if (el.textContent !== t) el.textContent = t; });
+  };
+
+  T9.startTick = function () {
+    if (T9._tick) return;
+    T9._tick = setInterval(function () {
+      if (ui.view !== 'city' || !document.getElementById('town')) { T9.stopTick(); return; }
+      T9._n = (T9._n || 0) + 1;
+      const changed = T9.poll(Date.now(), false);
+      if (changed) { T9.refreshAll(); save(); }
+      else { T9.tickDom(); if (T9._n % 12 === 0) save(); }
+    }, 450);
+  };
+  T9.stopTick = function () { if (T9._tick) { clearInterval(T9._tick); T9._tick = 0; } };
+
+  T9.afterRender = function () {
+    if (ui.view !== 'city') { T9.stopTick(); return; }
+    const s = T9.ui();
+    if (s.lastCity !== P.currentCity) {
+      s.lastCity = P.currentCity; s.panel = null; s.seedPlot = null; s.buildTab = 'house'; s.facId = null; s.mineLog = [];
+    }
+    T9.poll(Date.now(), true);
+    if (T9._welcomed) { T9._welcomed = false; try { toast('小镇开张红包：+¥120 盘缠，先买种子种地吧！', 'gold'); } catch (e) {} }
+    T9.fit();
+    T9.startTick();
+    if (s.panel) T9.renderPanel(); else { const sheet = document.getElementById('t9Sheet'); const town = document.getElementById('town'); if (sheet) { sheet.classList.remove('open'); sheet.innerHTML = ''; } if (town) town.classList.remove('sheet-open'); }
+    T9.tickDom();
+  };
+
+  T9.renderPanel = function () {
+    const sheet = document.getElementById('t9Sheet'), townEl = document.getElementById('town'); if (!sheet || !townEl) return;
+    const s = T9.ui();
+    if (!s.panel) { sheet.classList.remove('open'); sheet.innerHTML = ''; townEl.classList.remove('sheet-open'); return; }
+    sheet.innerHTML = T9.panelHtml(s.panel);
+    sheet.classList.add('open'); townEl.classList.add('sheet-open');
+  };
+
+  T9.openPanel = function (name, opts) {
+    const s = T9.ui(); opts = opts || {};
+    s.panel = name;
+    if (name === 'seeds') s.seedPlot = opts.seedPlot != null ? opts.seedPlot : s.seedPlot;
+    if (name === 'build' && opts.tab) s.buildTab = opts.tab;
+    if (name === 'factory' && opts.fid) s.facId = opts.fid;
+    if (!opts.keepLog) s.mineLog = s.mineLog || [];
+    T9.renderPanel(); T9.tickDom();
+  };
+  T9.closePanel = function () { T9.ui().panel = null; T9.renderPanel(); };
+
+  window.addEventListener('resize', function () { if (ui.view === 'city') { T9.fit(); T9.tickDom(); } });
+  window.addEventListener('orientationchange', function () { setTimeout(function () { if (ui.view === 'city') T9.fit(); }, 260); });
+
+  /* 包一层 renderApp：city 视图渲染完挂上适配与节拍（air 视图由 air_v9.js 再包一层） */
+  const __t9BaseRenderApp = window.renderApp;
+  window.renderApp = function (opts) {
+    __t9BaseRenderApp.apply(this, arguments);
+    try { T9.afterRender(); } catch (e) { console.warn('[T9 afterRender]', e); }
+  };
+
+  /* 鲜货加成接入堂食定价：basePrice 全局加价 */
+  (function () {
+    const orig = window.basePrice;
+    window.basePrice = function (dish, vip, customer) {
+      const base = orig(dish, vip, customer);
+      const pct = T9.supplyPct();
+      return pct > 0 ? Math.round(base * (1 + pct)) : base;
+    };
+  })();
+})();
+
+/* ===== town_panels_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 小镇经营面板（订单 / 仓库 / 火车 / 作坊 / 建造 / 备料 / 矿井 / 码头 / 动物园 / 博物馆 / 成就 / 机场）
+   ============================================================ */
+(function () {
+  function fmtMats(list) { return (list || []).map(str => { const p = String(str).split('×'); const m = typeof T9_MATS !== 'undefined' && T9_MATS[p[0]]; return (m ? m.name : p[0]) + '×' + (p[1] || '1'); }).join('、'); }
+  'use strict';
+  const T9 = window.T9;
+  const rnd = n => Math.floor(Math.random() * n);
+  const pick = a => a[rnd(a.length)];
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+  function shHead(icon, kicker, title, sub, extra) {
+    return `<div class="t9-sh-head">
+      <button class="t9-sh-x" type="button" data-t9="close-panel" aria-label="关闭">×</button>
+      <span class="t9-sh-ico">${icon}</span>
+      <div class="t9-sh-copy"><small>${kicker}</small><h2>${title}${extra || ''}</h2><p>${sub || ''}</p></div>
+    </div>`;
+  }
+  function btn(label, attr, cls, disabled) { return `<button class="t9-btn ${cls || ''}" type="button" ${attr || ''} ${disabled ? 'disabled' : ''}>${label}</button>`; }
+  function haveNeed(gid, need) { const town = T9.curTown(); const have = town.wh.goods[gid] || 0; const g = t9Good(gid); return `<span class="t9-hn ${have >= need ? 'ok' : 'lack'}"><i>${g.emoji}</i><b>${g.name}</b><em>${have}/${need}</em></span>`; }
+  function rushCost(remMs) { return Math.max(6, Math.round(Math.ceil(Math.max(0, remMs) / 1000) * 1.2)); }
+  function aLv() { return T9.lv(); }
+
+  /* ============================================================
+     面板：街坊订单
+     ============================================================ */
+  function ordersPanel(town, city) {
+    const bonus = T9.orderBonus(town);
+    const readyN = T9.deliverableCount(town);
+    const rows = town.orders.map((o, idx) => {
+      if (!o) return '';
+      const c9 = T9.cust(o.cid), ok = T9.orderReady(town, o);
+      const coins = Math.round(o.coins * bonus.mult);
+      const items = o.items.map(it => { const gid = it[0], qty = it[1]; const g = t9Good(gid), have = town.wh.goods[gid] || 0; return `<span class="t9-oitem ${have >= qty ? 'ok' : 'lack'}"><i>${g.emoji}</i><b>${g.name}</b><em>${have}/${qty}</em></span>`; }).join('');
+      return `<div class="t9-order ${ok ? 'is-ready' : ''} ${o.kind}">
+        <div class="t9-o-top">${T9.avatar(c9)}<div class="t9-o-who"><b>${esc(c9.name)}${o.kind === 'vip' ? '<em class="t9-vip">贵客单</em>' : '<em class="t9-bulk">街坊单</em>'}</b><small>“${esc(o.line)}”</small></div></div>
+        <div class="t9-o-items">${items}</div>
+        <div class="t9-o-foot">
+          <span class="t9-rew"><b>+¥${coins}</b><small>+${o.xp} 经验</small>${o.mat ? `<em class="t9-matmat">${T9_MATS[o.mat].emoji}${T9_MATS[o.mat].name}×1</em>` : ''}</span>
+          ${btn(ok ? '交付 ✓' : '材料不足', `data-t9="order-deliver" data-slot="${idx}"`, ok ? 't9-btn-gold' : '', !ok)}
+        </div>
+      </div>`;
+    }).join('');
+    return `${shHead('📋', `${city.name} · 街坊订单`, '街坊订单', '街坊要的都是本城物产：仓库里备齐了就点「交付」，换盘缠、经验和珍贵建材。', readyN ? `<em class="t9-hpill">${readyN} 单可交</em>` : '')}
+      <div class="t9-sh-tools">
+        ${btn(`⚡ 一键交付${readyN ? '（' + readyN + '）' : ''}`, 'data-t9="order-deliverall"', 't9-btn-gold', !readyN)}
+        ${btn('🔄 换一批 ¥20', 'data-t9="order-refresh"', 't9-btn-ghost', P.coins < 20)}
+        <span class="t9-bonus-tip">繁荣度 <b>+${bonus.decoPct}%</b> · 博物馆 <b>+${bonus.museumPct}%</b></span>
+      </div>
+      <div class="t9-orders">${rows}</div>
+      <p class="t9-note">💡「街坊单」只要一种货，量大实惠；「贵客单」要两三样，但给经验、盘缠和建材更丰厚。订单材料不足时，去农田种、作坊做。</p>`;
+  }
+
+  /* ============================================================
+     面板：仓库
+     ============================================================ */
+  function warehousePanel(town, city) {
+    const c = T9_CITY[city.id];
+    const used = T9.whUsed(town), cap = T9.whCap(town), lv = town.wh.capLv || 0;
+    const cost = T9.whUpCost(town); const canUp = lv < 8 && T9.canAfford(cost);
+    const rows = c.goods.map(g => {
+      const n = town.wh.goods[g.id] || 0; const sell = Math.max(1, Math.floor(g.value * 0.6));
+      return `<div class="t9-whrow ${n ? '' : 'zero'}">
+        <span class="t9-gico" style="--gc:${g.color}">${g.emoji}</span>
+        <div class="t9-whinfo"><b>${g.name}</b><small>${g.kind === 'raw' ? '农田原料 · ' + g.grow + '秒成熟' : '作坊加工品 · 单价 ¥' + g.value}</small></div>
+        <span class="t9-whnum">×${n}</span>
+        ${btn(`卖1 +¥${sell}`, `data-t9="wh-sell" data-gid="${g.id}" data-n="1"`, 't9-btn-mini t9-btn-ghost', !n)}
+        ${n > 1 ? btn('全卖', `data-t9="wh-sell" data-gid="${g.id}" data-n="all"`, 't9-btn-mini t9-btn-ghost', false) : ''}
+      </div>`;
+    }).join('');
+    return `${shHead('📦', `${city.name} · 仓库`, '仓库', `仓库容量 ${used}/${cap}，存放本城 4 种原料和 4 种作坊成品；用来交订单、装火车、备料或卖给收购商。`)}
+      <div class="t9-wh-top">
+        <div class="t9-whbar"><i style="width:${Math.round(used / cap * 100)}%"></i></div>
+        <span class="t9-whcap">${used} / ${cap}</span>
+        ${lv < 8 ? `<span class="t9-whup">扩仓 Lv.${lv + 1}：容量 +8 · ${T9.costHtml(cost, true)} ${btn('扩仓', 'data-t9="wh-upgrade"', 't9-btn-mini ' + (canUp ? 't9-btn-green' : ''), !canUp)}</span>` : '<span class="t9-whup">仓库已扩到最大 88 格</span>'}
+      </div>
+      <div class="t9-whlist">${rows}</div>
+      <p class="t9-note">💡 卖货只给六成价，救急用；交订单、装火车更划算。容量不够时先扩仓，别让收获的作物掉地上。</p>`;
+  }
+
+  /* ============================================================
+     面板：火车站
+     ============================================================ */
+  function trainPanel(town, city) {
+    const tr = town.train; const lv = aLv();
+    if (tr.state === 'departing') {
+      return `${shHead('🚂', '小镇火车站', '火车发车啦', '汽笛一响，建材马上就到站！')}
+        <div class="t9-train-big going"><span>🚂</span><span>🚃</span><span>🚃</span><span>🚃</span><span>🚃</span></div>
+        ${T9.barHtml('train')}
+        <p class="t9-note">到站后会带回 ￥${tr.reward.coins}、${tr.reward.xp} 经验和建材，自动放进你的行囊。</p>`;
+    }
+    const filled = T9.trainFilledCount(tr), all = T9.trainAllFilled(tr);
+    const cars = tr.cars.map((car, i) => {
+      const g = t9Good(car.gid), have = town.wh.goods[car.gid] || 0;
+      if (car.filled) return `<div class="t9-carx done"><span class="t9-carx-ico">${g.emoji}</span><div><b>${g.name} ×${car.qty}</b><small>已装车，稳稳当当</small></div><em class="t9-ok">✓ 已装车</em></div>`;
+      return `<div class="t9-carx"><span class="t9-carx-ico">${g.emoji}</span><div><b>${g.name} ×${car.qty}</b><small>仓库现有 ${have} 份</small></div>
+        ${btn(have >= car.qty ? '装车' : '材料不足', `data-t9="train-load" data-idx="${i}"`, have >= car.qty ? 't9-btn-gold' : '', have < car.qty)}
+        ${btn('换货 ¥15', `data-t9="train-reroll" data-idx="${i}"`, 't9-btn-mini t9-btn-ghost', P.coins < 15)}
+      </div>`;
+    }).join('');
+    const mats = Object.keys(tr.reward.mats).map(k => `<span class="t9-matmat">${T9_MATS[k].emoji}${T9_MATS[k].name}×${tr.reward.mats[k]}</span>`).join('');
+    return `${shHead('🚂', `${city.name} · 火车站`, '装满火车，换回建材', `火车共有 ${tr.cars.length} 节车厢（随小镇等级最多 6 节）。按每节车厢的要求装货，全部装齐就能发车。`, `<em class="t9-hpill">${filled}/${tr.cars.length}</em>`)}
+      <div class="t9-train-big ${all ? 'ready' : ''}"><span>🚂</span>${tr.cars.map(c => `<span class="t9-tbc ${c.filled ? 'ok' : ''}">${t9Good(c.gid).emoji}</span>`).join('')}</div>
+      <div class="t9-cars">${cars}</div>
+      <div class="t9-train-rew"><span>发车奖励</span><b>+¥${tr.reward.coins}</b><small>+${tr.reward.xp} 经验</small>${mats}</div>
+      <div class="t9-sh-tools">
+        ${btn('🚃 一键装车', 'data-t9="train-loadall"', 't9-btn-blue', all)}
+        ${btn(all ? '🚂 发车！' : '装齐全部车厢才能发车', 'data-t9="train-go"', all ? 't9-btn-gold t9-btn-big' : 't9-btn-disabled', !all)}
+      </div>
+      <p class="t9-note">💡 火车是木材、砖块、钢材、零件的主要来源；装齐所有车厢再发车，少一节都不走。</p>`;
+  }
+
+  /* ============================================================
+     面板：作坊
+     ============================================================ */
+  function factoryPanel(town, city) {
+    const c = T9_CITY[city.id]; const fid = T9.ui().facId || 'f0'; const f = c.factories.find(x => x.id === fid) || c.factories[0];
+    const st = town.facs[f.id]; const now = Date.now(); const lv = aLv();
+    if (!st.built) {
+      if (st.building) {
+        return `${shHead(f.emoji, `${city.name} · 在建作坊`, f.name, f.desc)}
+          <div class="t9-todo">🚧 正在施工，马上就能开工。</div>${T9.barHtml('fac:' + f.id)}
+          <div class="t9-sh-tools">${btn('⚡ 加急完工', `data-t9="rush" data-kind="fac" data-id="${f.id}"`, 't9-btn-blue', false)}</div>`;
+      }
+      const unlocked = t9FactoryUnlocked(f, lv), can = unlocked && T9.canAfford(f.cost);
+      return `${shHead(f.emoji, `${city.name} · 新作坊`, f.name, f.desc)}
+        <div class="t9-recipe"><span class="t9-recipe-out"><i>${f.outIcon}</i><b>${f.outName}</b></span><span class="t9-recipe-arrow">←</span>${f.in.map(it => `<span class="t9-recipe-in"><i>${t9Good(it[0]).emoji}</i>${t9Good(it[0]).name}×${it[1]}</span>`).join('')}<small>每份耗时 ${f.time} 秒</small></div>
+        <div class="t9-buildbox"><div><b>建造费用</b>${T9.costHtml(f.cost, true)}</div><div><b>解锁条件</b><span>${unlocked ? '已解锁 ✓' : '小镇 Lv.' + f.lvl}</span></div></div>
+        ${btn(unlocked ? '🔨 开工建造' : '小镇 Lv.' + f.lvl + ' 解锁', `data-t9="fac-build" data-fid="${f.id}"`, can ? 't9-btn-gold t9-btn-big' : 't9-btn-disabled', !can)}
+        <p class="t9-note">💡 建成后可以把它加工成更值钱的成品：交贵客单、装火车、做鲜货备料都要用。</p>`;
+    }
+    const readyN = st.queue.filter(q => q.ready).length, active = st.queue.find(q => !q.ready);
+    const canMake = T9.hasGoods(town, f.in) && st.queue.length < 3;
+    const slots = [0, 1, 2].map(i => {
+      const q = st.queue[i];
+      if (!q) return `<div class="t9-qslot empty"><span>＋</span><small>空灶位</small></div>`;
+      const g = t9Good(q.out); const rem = q.done - now; const rc = rushCost(rem);
+      return `<div class="t9-qslot ${q.ready ? 'ready' : 'busy'}">
+        <span class="t9-qico">${g.emoji}</span>
+        <div class="t9-qinfo"><b>${g.name} ×${f.outQty || 1}</b>${T9.barHtml('q:' + f.id + ':' + i)}</div>
+        ${q.ready ? '<em class="t9-ok">待收取</em>' : btn(`⚡ ¥${rc}`, `data-t9="fac-rush" data-fid="${f.id}" data-qi="${i}"`, 't9-btn-mini t9-btn-ghost', P.coins < rc)}
+      </div>`;
+    }).join('');
+    const inHtml = f.in.map(it => haveNeed(it[0], it[1])).join('');
+    return `${shHead(f.emoji, `${city.name} · 作坊`, f.name, f.desc, `<em class="t9-hpill">${st.queue.length}/3 灶位</em>`)}
+      <div class="t9-recipe"><span class="t9-recipe-out"><i>${f.outIcon}</i><b>${f.outName} ×${f.outQty || 1}</b></span><span class="t9-recipe-arrow">←</span>${inHtml}<small>${f.time} 秒 / 份</small></div>
+      <div class="t9-queues">${slots}</div>
+      <div class="t9-sh-tools">
+        ${btn('▶ 开始制作一份', `data-t9="fac-cook" data-fid="${f.id}"`, canMake ? 't9-btn-gold' : 't9-btn-disabled', !canMake)}
+        ${btn(`✅ 收取成品${readyN ? '（' + readyN + '）' : ''}`, `data-t9="fac-collect" data-fid="${f.id}"`, readyN ? 't9-btn-green' : 't9-btn-disabled', !readyN)}
+      </div>
+      <p class="t9-note">💡 ${canMake ? '原料够了，点「开始制作」就能下灶。' : st.queue.length >= 3 ? '灶位满了，先收取成品或等一会儿。' : '原料不足：还需要 ' + f.in.filter(it => (town.wh.goods[it[0]] || 0) < it[1]).map(it => `${t9Good(it[0]).name}×${it[1]}`).join('、') + '。'} 仓库空位 ${T9.whFree(town)}。</p>`;
+  }
+
+  /* ============================================================
+     面板：建造（住宅 / 社区 / 特殊 / 装饰）
+     ============================================================ */
+  function buildPanel(town, city) {
+    const s = T9.ui(), lv = aLv(), tab = s.buildTab || 'house';
+    const pop = T9.pop(town), cap = T9.popCap(town), pros = T9.prosperity(town);
+    const tabs = [['house', '🏠 住宅'], ['community', '🏘️ 社区'], ['special', '✈️ 特色建筑'], ['decor', '✨ 装饰']].map(t => `<button type="button" class="t9-tab ${tab === t[0] ? 'on' : ''}" data-t9="build-tab" data-tab="${t[0]}">${t[1]}</button>`).join('');
+    let list = '';
+    if (tab === 'house' || tab === 'community') {
+      const defs = tab === 'house' ? T9_HOUSES : T9_COMMUNITY;
+      list = defs.map(d => {
+        const built = town.bldgs.some(b => b.type === d.id);
+        const reason = built ? '已建成' : T9.buildBlockReason(town, d, tab);
+        const can = !reason;
+        const art = tab === 'house' ? t9SvgHouse(d) : t9SvgCommunity(d);
+        return `<div class="t9-bcard ${built ? 'done' : ''}">
+          <div class="t9-bcard-art">${art}</div>
+          <div class="t9-bcard-main">
+            <div class="t9-bcard-top"><b>${d.name}</b><em>${tab === 'house' ? '人口 +' + d.pop : '人口上限 +' + d.popCap}</em></div>
+            <small>${d.desc}</small>
+            <div class="t9-bcard-meta"><span class="t9-lvre">Lv.${d.lvl}</span><span class="t9-time">⏱ ${d.time}s</span>${T9.costHtml(d.cost, true)}</div>
+            ${built ? '<span class="t9-built-tag">✓ 已建成</span>' : btn(can ? '🔨 建造' : '暂不可建', `data-t9="${tab === 'house' ? 'build-house' : 'build-comm'}" data-type="${d.id}"`, can ? 't9-btn-gold' : 't9-btn-disabled', !can)}
+            ${!built && reason && reason !== '盘缠或建材还不够' ? `<small class="t9-why">${reason}</small>` : ''}
+          </div>
+        </div>`;
+      }).join('');
+    } else if (tab === 'special') {
+      list = T9_SPECIAL_ORDER.map(id => {
+        const def = T9_SPECIALS[id], sp = town.specials[id]; const built = sp.state === 'built';
+        const unlocked = lv >= def.lvl, can = sp.state === 'none' && unlocked && T9.canAfford(def.cost);
+        let action = '';
+        if (sp.state === 'built') action = `${btn('进入 ›', `data-t9="panel" data-panel="${id}"`, 't9-btn-green')}<span class="t9-built-tag">✓ 已落成</span>`;
+        else if (sp.state === 'building') action = `${T9.barHtml('sp:' + id)} ${btn('⚡ 加急', `data-t9="rush" data-kind="sp" data-id="${id}"`, 't9-btn-mini t9-btn-blue', false)}`;
+        else action = btn(unlocked ? '🔨 修建' : '小镇 Lv.' + def.lvl + ' 解锁', `data-t9="build-special" data-id="${id}"`, can ? 't9-btn-gold' : 't9-btn-disabled', !can);
+        return `<div class="t9-bcard ${built ? 'done' : ''}">
+          <div class="t9-bcard-art t9-bcard-mini">${t9SvgSpecialMini(id === 'zoo' ? 'zoo' : id === 'museum' ? 'museum' : id)}</div>
+          <div class="t9-bcard-main">
+            <div class="t9-bcard-top"><b>${def.icon} ${def.name}</b><em>${built ? '营业中' : 'Lv.' + def.lvl}</em></div>
+            <small>${def.desc}</small>
+            ${!built ? `<div class="t9-bcard-meta"><span class="t9-time">⏱ ${def.time}s</span>${T9.costHtml(def.cost, true)}</div>` : ''}
+            <div class="t9-bcard-act">${action}</div>
+          </div>
+        </div>`;
+      }).join('');
+    } else {
+      list = T9_DECOS.map(d => {
+        const owned = town.decos.includes(d.id); const can = !owned && lv >= d.lvl && T9.canAfford(d.cost);
+        return `<div class="t9-bcard ${owned ? 'done' : ''}">
+          <div class="t9-bcard-art t9-deco-art"><span>${d.emoji}</span></div>
+          <div class="t9-bcard-main">
+            <div class="t9-bcard-top"><b>${d.name}</b><em>繁荣度 +${d.prosperity}</em></div>
+            <small>${d.desc}</small>
+            <div class="t9-bcard-meta"><span class="t9-lvre">Lv.${d.lvl}</span>${T9.costHtml(d.cost, true)}</div>
+            ${owned ? '<span class="t9-built-tag">✓ 已摆放</span>' : btn(lv >= d.lvl ? '✨ 摆放' : '小镇 Lv.' + d.lvl + ' 解锁', `data-t9="deco-buy" data-id="${d.id}"`, can ? 't9-btn-gold' : 't9-btn-disabled', !can)}
+          </div>
+        </div>`;
+      }).join('');
+    }
+    const label = { house: '住宅', community: '社区建筑', special: '特色建筑', decor: '装饰' }[tab];
+    return `${shHead('🏗️', `${city.name} · 小镇建设`, '建造', '住宅住人、社区建筑抬高人口上限、特色建筑解锁新玩法、装饰抬高订单加价——都在这里。', `<em class="t9-hpill">${town.bldgs.length}/${T9_BLD_SLOTS} 街区</em>`)}
+      <div class="t9-summary"><span>👥 人口 <b>${pop}/${cap}</b></span><span>✨ 繁荣度 <b>${pros}</b></span><span>💼 订单加价 <b>+${(T9.orderBonus(town).decoPct + T9.orderBonus(town).museumPct).toFixed(0)}%</b></span></div>
+      <div class="t9-tabs">${tabs}</div>
+      <div class="t9-bcards">${list}</div>
+      ${tab === 'decor' ? '<p class="t9-note">💡 每点繁荣度让街坊订单和贵客单的盘缠 +0.5%（上限 +50%）；博物馆藏品另算，每件 +2%。</p>' : tab === 'special' ? '<p class="t9-note">💡 环球机场：Lv.2 可建，建成后点机场即可登机，进入「云端厨房」；码头/矿井/动物园/博物馆会随小镇升级陆续开放。</p>' : '<p class="t9-note">💡 人口住满就建社区建筑抬高上限：小广场→学堂→百草堂→小镇公园，正好对应 4 种住宅逐级解锁。</p>'}`;
+  }
+
+  /* ============================================================
+     面板：鲜货备料
+     ============================================================ */
+  function supplyPanel(town, city) {
+    const bundles = t9SupplyBundles(city.id);
+    const sup = town.supply;
+    const cards = bundles.map(b => {
+      const can = T9.hasGoods(town, b.items);
+      const items = b.items.map(it => haveNeed(it[0], it[1])).join('');
+      return `<div class="t9-bcard ${can ? '' : 'dim'}">
+        <div class="t9-bcard-art t9-deco-art"><span>${b.icon}</span></div>
+        <div class="t9-bcard-main">
+          <div class="t9-bcard-top"><b>${b.name}</b><em>堂食 +${b.pct}% · ${b.orders} 单</em></div>
+          <small>${b.desc}</small>
+          <div class="t9-bcard-meta">${items}</div>
+          ${btn('🍱 备料', `data-t9="supply-buy" data-id="${b.id}"`, can ? 't9-btn-gold' : 't9-btn-disabled', !can)}
+        </div>
+      </div>`;
+    }).join('');
+    return `${shHead('🍱', `${city.name} · 鲜货备料`, '鲜货备料', '用本城作坊的加工品给后厨备料：接下来若干单堂食，每一单售价都会按比例上浮，且出餐时照常结算。')}
+      ${sup.orders > 0 ? `<div class="t9-sup-on"><span>🍱 当前鲜货：<b>${sup.name}</b></span><em>+${sup.pct}% 售价 · 还剩 ${sup.orders} 单堂食</em><div class="t9-supbar"><i style="width:${Math.min(100, sup.orders * 5)}%"></i></div></div>` : '<div class="t9-sup-off">还没备料：先选一份鲜货，再去「开火营业」，堂食立刻加价。</div>'}
+      <div class="t9-bcards">${cards}</div>
+      <div class="t9-sh-tools">${btn('🔥 去开火营业', 'data-t9="go-cook"', 't9-btn-gold t9-btn-big')}</div>
+      <p class="t9-note">💡 闭环：农田种原料 → 作坊做成加工品 → 拿来备料 → 堂食每单多卖钱 → 赚盘缠建机场、开新城。每完成一单堂食自动消耗 1 次鲜货次数。</p>`;
+  }
+
+  /* ============================================================
+     面板：矿井 / 码头 / 动物园 / 博物馆
+     ============================================================ */
+  function minePanel(town, city) {
+    const m = town.mine; const lv = aLv();
+    if (!T9.specBuilt(town, 'mine')) {
+      const def = T9_SPECIALS.mine, can = lv >= def.lvl && town.specials.mine.state === 'none' && T9.canAfford(def.cost);
+      return `${shHead('⛏️', `${city.name} · 后山`, '后山矿井', def.desc)}
+        <div class="t9-bcard"><div class="t9-bcard-art t9-bcard-mini">${t9SvgSpecialMini('mine')}</div><div class="t9-bcard-main"><div class="t9-bcard-top"><b>${def.name}</b><em>Lv.${def.lvl}</em></div><small>${def.desc}</small><div class="t9-bcard-meta">${T9.costHtml(def.cost, true)}</div>${btn(lv >= def.lvl ? '🔨 修建矿井' : '小镇 Lv.' + def.lvl + ' 解锁', 'data-t9="build-special" data-id="mine"', can ? 't9-btn-gold' : 't9-btn-disabled', !can)}</div></div>`;
+    }
+    const picks = '⛏️'.repeat(m.picks) + '·'.repeat(Math.max(0, 5 - m.picks));
+    const logs = (T9.ui().mineLog || []).map(x => `<li>${x}</li>`).join('');
+    return `${shHead('⛏️', `${city.name} · 后山`, '后山矿井', `每 3 分钟恢复 1 把矿镐，最多存 5 把。下矿能挖到盘缠、木材、砖块、钢材，运气好还有零件。`, `<em class="t9-hpill">${m.picks}/5 镐</em>`)}
+      <div class="t9-mine-top"><div class="t9-picks">${picks}</div><div><b>已下矿 ${m.depth} 次</b><small>${m.picks < 5 ? '下一把矿镐约 3 分钟内恢复' : '矿镐已满，随时可以下矿'}</small></div></div>
+      <div class="t9-mine-art"><span class="t9-cart">🪨</span><span>⛏️</span><span>🪙</span></div>
+      <div class="t9-sh-tools">${btn(m.picks > 0 ? '⛏️ 下矿一次' : '矿镐用完了，等一会儿再来', 'data-t9="mine-dig"', m.picks > 0 ? 't9-btn-gold t9-btn-big' : 't9-btn-disabled', m.picks <= 0)}</div>
+      ${logs ? `<ul class="t9-minelog">${logs}</ul>` : '<p class="t9-note">💡 点「下矿一次」试试手气；挖到的建材直接进你的行囊，用来盖住宅和特色建筑。</p>'}`;
+  }
+
+  function dockPanel(town, city) {
+    const d = town.dock; const lv = aLv();
+    if (!T9.specBuilt(town, 'dock')) {
+      const def = T9_SPECIALS.dock, can = lv >= def.lvl && town.specials.dock.state === 'none' && T9.canAfford(def.cost);
+      return `${shHead('⛵', `${city.name} · 海港`, '海港码头', def.desc)}
+        <div class="t9-bcard"><div class="t9-bcard-art t9-bcard-mini">${t9SvgSpecialMini('dock')}</div><div class="t9-bcard-main"><div class="t9-bcard-top"><b>${def.name}</b><em>Lv.${def.lvl}</em></div><small>${def.desc}</small><div class="t9-bcard-meta">${T9.costHtml(def.cost, true)}</div>${btn(lv >= def.lvl ? '🔨 修建码头' : '小镇 Lv.' + def.lvl + ' 解锁', 'data-t9="build-special" data-id="dock"', can ? 't9-btn-gold' : 't9-btn-disabled', !can)}</div></div>`;
+    }
+    const g = t9Good(d.gid), have = town.wh.goods[d.gid] || 0, ok = have >= d.qty;
+    const mats = Object.keys(d.reward.mats).map(k => `<span class="t9-matmat">${T9_MATS[k].emoji}${T9_MATS[k].name}×${d.reward.mats[k]}</span>`).join('');
+    return `${shHead('⛵', `${city.name} · 海港`, '海港码头 · 远洋货轮', '货轮每次只要一种货，但出价比街坊大方，还会搭上钢材或零件。装货就开船，下一艘马上靠岸。')}
+      <div class="t9-ship"><div class="t9-ship-art">🚢</div><div class="t9-ship-info"><b>今日收货：${g.emoji} ${g.name} ×${d.qty}</b><small>仓库现有 ${have} 份</small></div></div>
+      <div class="t9-train-rew"><span>贸易回报</span><b>+¥${d.reward.coins}</b><small>+${d.reward.xp} 经验</small>${mats}</div>
+      <div class="t9-sh-tools">
+        ${btn(ok ? '⚓ 装货贸易' : '货不够，先备货', 'data-t9="dock-trade"', ok ? 't9-btn-gold t9-btn-big' : 't9-btn-disabled', !ok)}
+        ${btn('🔄 换一艘 ¥20', 'data-t9="dock-skip"', 't9-btn-ghost', P.coins < 20)}
+      </div>
+      <p class="t9-note">💡 远洋贸易不限次数，是消化仓库余货、攒钢材零件的好去处。</p>`;
+  }
+
+  function zooPanel(town, city) {
+    const z = town.zoo; const lv = aLv();
+    if (!T9.specBuilt(town, 'zoo')) {
+      const def = T9_SPECIALS.zoo, can = lv >= def.lvl && town.specials.zoo.state === 'none' && T9.canAfford(def.cost);
+      return `${shHead('🦁', `${city.name} · 动物园`, '小小动物园', def.desc)}
+        <div class="t9-bcard"><div class="t9-bcard-art t9-bcard-mini">${t9SvgSpecialMini('zoo')}</div><div class="t9-bcard-main"><div class="t9-bcard-top"><b>${def.name}</b><em>Lv.${def.lvl}</em></div><small>${def.desc}</small><div class="t9-bcard-meta">${T9.costHtml(def.cost, true)}</div>${btn(lv >= def.lvl ? '🔨 修建动物园' : '小镇 Lv.' + def.lvl + ' 解锁', 'data-t9="build-special" data-id="zoo"', can ? 't9-btn-gold' : 't9-btn-disabled', !can)}</div></div>`;
+    }
+    const bank = Math.floor(z.bank || 0);
+    const slots = T9_ANIMALS.map(a => {
+      const own = z.animals.includes(a.id);
+      return own ? `<div class="t9-animal on"><span>${a.emoji}</span><b>${a.name}</b><small>${a.desc}</small></div>` : `<div class="t9-animal off"><span>❔</span><b>？？？</b><small>乘坐航班有机会带回</small></div>`;
+    }).join('');
+    return `${shHead('🦁', `${city.name} · 动物园`, '小小动物园', '每只小动物每分钟产出 3 枚铜钱门票，最多攒 2 小时（每只 120 枚）。记得常来收门票！', `<em class="t9-hpill">${z.animals.length}/${T9_ANIMALS.length} 种</em>`)}
+      <div class="t9-zootop"><div><small>待收门票</small><b>¥${bank}</b></div><span class="t9-zoorate">${z.animals.length ? `每只每分 +3 · 当前共 +¥${z.animals.length * 3}/分` : '还没有小动物入住'}</span>${btn('收门票', 'data-t9="zoo-collect"', bank > 0 ? 't9-btn-gold' : 't9-btn-disabled', bank <= 0)}</div>
+      <div class="t9-animals">${slots}</div>
+      <p class="t9-note">💡 完成航班结算时有机会带回小动物；重复的动物会折算成盘缠。</p>`;
+  }
+
+  function museumPanel(town, city) {
+    const m = town.museum; const lv = aLv();
+    if (!T9.specBuilt(town, 'museum')) {
+      const def = T9_SPECIALS.museum, can = lv >= def.lvl && town.specials.museum.state === 'none' && T9.canAfford(def.cost);
+      return `${shHead('🏛️', `${city.name} · 博物馆`, '环球博物馆', def.desc)}
+        <div class="t9-bcard"><div class="t9-bcard-art t9-bcard-mini">${t9SvgSpecialMini('museum')}</div><div class="t9-bcard-main"><div class="t9-bcard-top"><b>${def.name}</b><em>Lv.${def.lvl}</em></div><small>${def.desc}</small><div class="t9-bcard-meta">${T9.costHtml(def.cost, true)}</div>${btn(lv >= def.lvl ? '🔨 修建博物馆' : '小镇 Lv.' + def.lvl + ' 解锁', 'data-t9="build-special" data-id="museum"', can ? 't9-btn-gold' : 't9-btn-disabled', !can)}</div></div>`;
+    }
+    const n = m.artifacts.length;
+    const slots = T9_ARTIFACTS.map(a => {
+      const own = m.artifacts.includes(a.id);
+      return own ? `<div class="t9-animal on art"><span>${a.emoji}</span><b>${a.name}</b><small>${a.desc}</small></div>` : `<div class="t9-animal off"><span>❔</span><b>？？？</b><small>航班纪念品，有机会带回</small></div>`;
+    }).join('');
+    return `${shHead('🏛️', `${city.name} · 博物馆`, '环球博物馆', `每收藏 1 件文物，本城所有街坊订单的盘缠永久 +2%；当前已收藏 ${n} 件（+${n * 2}%）。`, `<em class="t9-hpill">+${n * 2}% 订单</em>`)}
+      <div class="t9-animals four">${slots}</div>
+      <p class="t9-note">💡 航班结算时可能带回文物；重复的文物会折算成盘缠。换一座城市，博物馆也是新的一套收藏。</p>`;
+  }
+
+  /* ============================================================
+     面板：成就 / 百宝箱 / 选种子 / 机场
+     ============================================================ */
+  function achPanel() {
+    const root = T9.root(); const s = root.stats;
+    const rows = T9_ACHIEVEMENTS.map(a => {
+      const claimed = root.claimed.includes(a.id); const ok = !!a.check(s);
+      const rw = [`+¥${a.reward.coins}`, ...Object.keys(a.reward.mats || {}).map(k => `${T9_MATS[k].emoji}${T9_MATS[k].name}×${a.reward.mats[k]}`)].join(' ');
+      return `<div class="t9-ach ${claimed ? 'claimed' : ok ? 'ok' : ''}">
+        <span class="t9-ach-ico">${a.icon}</span>
+        <div class="t9-ach-main"><b>${a.name}</b><small>${a.desc}</small><em>奖励：${rw}</em></div>
+        ${claimed ? '<span class="t9-ach-done">已领取</span>' : btn(ok ? '领取' : '未达成', `data-t9="ach-claim" data-id="${a.id}"`, ok ? 't9-btn-gold t9-btn-mini' : 't9-btn-disabled t9-btn-mini', !ok)}
+      </div>`;
+    }).join('');
+    return `${shHead('🏆', '掌柜成就', '成就', `已达成 ${root.claimed.length}/${T9_ACHIEVEMENTS.length} 项。达成后点「领取」拿盘缠和建材。`)}
+      <div class="t9-achs">${rows}</div>`;
+  }
+
+  function hubPanel(town, city) {
+    const root = T9.root(); const s = root.stats;
+    const items = [
+      ['open-customers', '👥', '食客图鉴', `${CUSTOMER_BOOK.total} 位食客`],
+      ['open-upgrade', '🛠️', '灶台升级', '12 项升级 + 金匾'],
+      ['achievements', '🏆', '成就', `${root.claimed.length}/${T9_ACHIEVEMENTS.length} 已领取`],
+      ['open-atlas', '🌍', '环球路线', `${P.unlocked.length}/${CITIES.length} 城已开`],
+      ['open-help', '❓', '玩法手册', '新手与进阶说明'],
+      ['settings', '⚙️', '设置', '音乐 / 音效 / 全屏'],
+      ['sound', P.sound ? '🔊' : '🔇', '声音开关', P.sound ? '当前已开启' : '当前已关闭'],
+      ['reset-open', '🗑️', '重开存档', '清空后从曼谷再出发']
+    ].map(it => `<button type="button" class="t9-hubitem" data-t9="hub" data-act="${it[0]}"><i>${it[1]}</i><b>${it[2]}</b><small>${it[3]}</small></button>`).join('');
+    return `${shHead('☰', `${city.name} · 掌柜百宝箱`, '经营手册', '小镇、后厨、空中三条线都在这儿：资源互通，赚到的盘缠和建材全部进同一个行囊。')}
+      <div class="t9-hubgrid">${items}</div>
+      <div class="t9-hubstats">
+        <span>小镇 Lv.<b>${t9LvInfo(root.xp).lv}</b></span><span>累计出餐 <b>${s.orders}</b> 单</span><span>收获 <b>${s.harvests}</b> 次</span><span>作坊出货 <b>${s.crafts}</b> 次</span><span>航班 <b>${s.flights}</b> 班</span><span>空中服务 <b>${s.airServed}</b> 人</span>
+      </div>
+      <p class="t9-note">💡 想让小镇升级更快：农田别空着、作坊别停火、订单能交就交、火车装满再走；升到 Lv.2 就能修机场飞到天上做空中厨房。</p>`;
+  }
+
+  function seedsPanel(town, city) {
+    const s = T9.ui(); const c = T9_CITY[city.id]; const i = s.seedPlot;
+    if (i == null || i < 0 || i >= 8) return `${shHead('🌱', '良田', '选一块地', '回到小镇，点空地块来选择种子。')}`;
+    const free = T9.whFree(town);
+    const rows = c.raws.map(g => {
+      const can = P.coins >= g.seedCost && free >= g.yield;
+      const why = P.coins < g.seedCost ? '盘缠不够' : free < g.yield ? '仓库空位不足' : '';
+      return `<button type="button" class="t9-seed ${can ? '' : 'no'}" data-t9="plant" data-gid="${g.id}" ${can ? '' : 'disabled'}>
+        <span class="t9-gico big" style="--gc:${g.color}">${g.emoji}</span>
+        <span class="t9-seed-main"><b>${g.name}</b><small>${g.grow} 秒成熟 · 收 ${g.yield} 份 · 种子 ¥${g.seedCost}</small>${why ? `<em>${why}</em>` : ''}</span>
+        <span class="t9-seed-go">播种 ›</span>
+      </button>`;
+    }).join('');
+    return `${shHead('🌱', `${city.name} · 良田`, `第 ${i + 1} 块地 · 选种子`, `仓库空位还剩 ${free} 格；收获的作物直接进仓库，可以交订单、装火车或做备料。`, `<em class="t9-hpill">¥${P.coins}</em>`)}
+      <div class="t9-seeds">${rows}</div>
+      <p class="t9-note">💡 播种后自动跳到下一块空地块，连着点几下就能把田种满；成熟后地块会冒出「收获」字样，再点一下就能收。</p>`;
+  }
+
+  function airportPanel(town, city) {
+    const sp = town.specials.airport, def = T9_SPECIALS.airport, lv = aLv(), root = T9.root();
+    if (sp.state === 'none') {
+      const can = lv >= def.lvl && T9.canAfford(def.cost);
+      return `${shHead('✈️', `${city.name} · 环球机场`, '修建环球机场', def.desc)}
+        <div class="t9-bcard"><div class="t9-bcard-art">${t9SvgAirport('none')}</div><div class="t9-bcard-main"><div class="t9-bcard-top"><b>${def.name}</b><em>Lv.${def.lvl}</em></div><small>${def.desc}</small><div class="t9-bcard-meta"><span class="t9-time">⏱ ${def.time}s</span>${T9.costHtml(def.cost, true)}</div>${btn(lv >= def.lvl ? '🔨 修建机场' : '小镇 Lv.' + def.lvl + ' 解锁', 'data-t9="build-special" data-id="airport"', can ? 't9-btn-gold t9-btn-big' : 't9-btn-disabled', !can)}</div></div>
+        <p class="t9-note">💡 建机场要木材、砖块、钢材：种地做货 → 交街坊订单 → 装满火车发车，建材就来啦。</p>`;
+    }
+    if (sp.state === 'building') return `${shHead('✈️', `${city.name} · 环球机场`, '机场施工中', '工人们正在铺跑道、立塔台，马上就能通航。')}<div class="t9-todo">🚧 施工中…</div>${T9.barHtml('sp:airport')}<div class="t9-sh-tools">${btn('⚡ 加急完工', 'data-t9="rush" data-kind="sp" data-id="airport"', 't9-btn-blue')}</div>`;
+    const dests = P.unlocked.map(id => {
+      const cc = getCity(id); const on = id === P.currentCity;
+      const dif = cityIndex(id) + 1;
+      return `<button type="button" class="t9-dest ${on ? 'on' : ''}" data-t9="takeoff" data-dest="${id}">
+        <span class="t9-dest-flag">${cc.no}</span>
+        <span class="t9-dest-main"><b>${cc.name}<small>${cc.alias}</small></b><span class="t9-dest-dishes">${cc.dishes.map(d => T9.dishSmall(d)).join('')}</span>${on ? '<em>本城航班</em>' : ''}</span>
+        <span class="t9-dest-go">登机 ✈️<small>${'★'.repeat(Math.min(5, dif))}</small></span>
+      </button>`;
+    }).join('');
+    const ups = T9_PLANE_UP.map(u => {
+      const ul = root.plane.up[u.id] || 0; const maxed = ul >= u.max; const cost = u.costs[Math.min(ul, u.costs.length - 1)]; const can = !maxed && P.coins >= cost;
+      return `<div class="t9-pup ${maxed ? 'max' : ''}"><span class="t9-pup-ico">${u.icon}</span><div class="t9-pup-main"><b>${u.name} <em>${'●'.repeat(ul)}${'○'.repeat(u.max - ul)}</em></b><small>${u.desc}</small></div>${maxed ? '<span class="t9-built-tag">已满级</span>' : btn(`¥${cost}`, `data-t9="plane-up" data-id="${u.id}"`, can ? 't9-btn-green t9-btn-mini' : 't9-btn-disabled t9-btn-mini', !can)}</div>`;
+    }).join('');
+    const pl = root.plane;
+    return `${shHead('✈️', `${city.name} · 环球机场`, '云端厨房 · 选一条航线', '登机后化身空厨：看旅客订单，在餐车拼主食 + 配菜 + 饮料，把对味的套餐端给对的乘客。航班结束按表现结算盘缠、经验、建材，还有机会带回小动物或文物。', `<em class="t9-hpill">已完成 ${pl.flights || 0} 班</em>`)}
+      <div class="t9-dests">${dests}</div>
+      <h3 class="t9-subh">🛠️ 飞机升级 <small>盘缠 ￥${P.coins}</small></h3>
+      <div class="t9-pups">${ups}</div>
+      <div class="t9-hubstats"><span>最佳评分 <b>${pl.bestScore || 0}</b></span><span>最高连击 <b>${pl.bestCombo || 0}</b></span><span>累计空中服务 <b>${root.stats.airServed || 0}</b> 人</span></div>
+      <p class="t9-note">💡 飞得越稳、连击越高、乘客越满意，盘缠越多；每个已解锁的城市都有本城专属菜单，随时可以换航线。</p>`;
+  }
+
+  /* ============================================================
+     面板路由
+     ============================================================ */
+  T9.panelHtml = function (name) {
+    const city = getCity(P.currentCity), town = T9.curTown();
+    switch (name) {
+      case 'orders': return ordersPanel(town, city);
+      case 'warehouse': return warehousePanel(town, city);
+      case 'train': return trainPanel(town, city);
+      case 'factory': return factoryPanel(town, city);
+      case 'build': return buildPanel(town, city);
+      case 'supply': return supplyPanel(town, city);
+      case 'mine': return minePanel(town, city);
+      case 'dock': return dockPanel(town, city);
+      case 'zoo': return zooPanel(town, city);
+      case 'museum': return museumPanel(town, city);
+      case 'achievements': return achPanel();
+      case 'hub': return hubPanel(town, city);
+      case 'seeds': return seedsPanel(town, city);
+      case 'airport': return airportPanel(town, city);
+      default: return '';
+    }
+  };
+
+  /* ============================================================
+     可建造数量（底部「建造」按钮的小红点）
+     ============================================================ */
+  T9.buildableCount = function (town) {
+    const lv = aLv(); let n = 0;
+    T9_HOUSES.forEach(d => { if (!town.bldgs.some(b => b.type === d.id) && !T9.buildBlockReason(town, d, 'house')) n++; });
+    T9_COMMUNITY.forEach(d => { if (!town.bldgs.some(b => b.type === d.id) && !T9.buildBlockReason(town, d, 'community')) n++; });
+    T9_SPECIAL_ORDER.forEach(id => { const sp = town.specials[id]; if (sp.state === 'none' && lv >= T9_SPECIALS[id].lvl && T9.canAfford(T9_SPECIALS[id].cost)) n++; });
+    (T9_CITY[P.currentCity] || T9_CITY[START_CITY]).factories.forEach(f => { const st = town.facs[f.id]; if (st && !st.built && !st.building && t9FactoryUnlocked(f, lv) && T9.canAfford(f.cost)) n++; });
+    return n;
+  };
+
+  /* ============================================================
+     动作
+     ============================================================ */
+  T9.handle = function (kind, el, e) {
+    const s = T9.ui(), root = T9.root(), town = T9.curTown(), city = getCity(P.currentCity), c = T9_CITY[city.id] || T9_CITY[START_CITY];
+    const now = Date.now();
+    const commit = (sfxKind) => { if (sfxKind) { try { sfx(sfxKind); } catch (er) {} } try { save(); } catch (er) {} T9.refreshAll(); };
+    const fail = (msg) => { try { sfx('bad'); toast(msg, 'gold'); } catch (er) {} };
+    const lv = aLv();
+    switch (kind) {
+      case 'noop': break;
+      case 'panel': { try { sfx('click'); } catch (er) {} T9.openPanel(el.dataset.panel); break; }
+      case 'close-panel': { try { sfx('click'); } catch (er) {} T9.closePanel(); break; }
+      case 'build-goto': { try { sfx('click'); } catch (er) {} T9.openPanel('build', { tab: el.dataset.tab || 'house' }); break; }
+      case 'build-tab': { s.buildTab = el.dataset.tab || 'house'; try { sfx('click'); } catch (er) {} T9.renderPanel(); T9.tickDom(); break; }
+
+      /* ---------- 农田 ---------- */
+      case 'plot': {
+        const i = Number(el.dataset.i), pl = town.plots[i];
+        if (i >= t9PlotCount(lv)) { const needLv = i === 4 ? 2 : i === 5 ? 3 : i === 6 ? 5 : 7; fail(`这块地小镇升到 Lv.${needLv} 才解锁`); break; }
+        if (!pl) { try { sfx('click'); } catch (er) {} T9.openPanel('seeds', { seedPlot: i }); break; }
+        if (!pl.ready) { const rem = Math.max(0, pl.done - now); try { sfx('click'); toast(`${t9Good(pl.crop).name}还要约 ${T9.fmtSec(rem / 1000)} 成熟`, ''); } catch (er) {} break; }
+        harvestPlot(town, i);
+        save(); T9.refreshAll(); try { sfx('pop'); } catch (er) {}
+        break;
+      }
+      case 'plant': {
+        const i = s.seedPlot; if (i == null) break;
+        const gid = el.dataset.gid, raw = c.raws.find(x => x.id === gid); if (!raw) break;
+        if (town.plots[i]) { fail('这块地已经种上了'); break; }
+        if (P.coins < raw.seedCost) { fail('盘缠不够买种子'); break; }
+        if (T9.whFree(town) < raw.yield) { fail('仓库空位不足，先交订单或扩仓'); break; }
+        P.coins -= raw.seedCost; town.plots[i] = { crop: raw.id, at: now, done: now + raw.grow * 1000, ready: false };
+        root.stats.planted = (root.stats.planted || 0) + 1; T9.addXp(1);
+        // 自动跳到下一块空地块
+        let next = -1; const n = t9PlotCount(lv);
+        for (let k = 1; k <= n; k++) { const j = (i + k) % n; if (j < n && !town.plots[j]) { next = j; break; } }
+        if (next >= 0) { s.seedPlot = next; s.panel = 'seeds'; } else { s.panel = null; s.seedPlot = null; }
+        commit('pop');
+        if (s.panel !== 'seeds') try { toast(`${raw.name}种下啦，${raw.grow} 秒后成熟`, ''); } catch (er) {}
+        break;
+      }
+
+      /* ---------- 作坊 ---------- */
+      case 'fac-build': {
+        const f = c.factories.find(x => x.id === el.dataset.fid); if (!f) break; const st = town.facs[f.id];
+        if (st.built || st.building) break;
+        if (!t9FactoryUnlocked(f, lv)) { fail(`「${f.name}」要小镇 Lv.${f.lvl} 才解锁`); break; }
+        if (!T9.canAfford(f.cost)) { fail(`盘缠或建材不够：还差 ${T9.costText(f.cost)}`); break; }
+        T9.pay(f.cost); st.building = { at: now, done: now + Math.max(4, Math.round(f.time * 1.2)) * 1000 };
+        try { toast(`「${f.name}」开工啦，一会儿就能投产`, 'gold'); } catch (er) {}
+        commit('stamp'); break;
+      }
+      case 'fac-cook': {
+        const f = c.factories.find(x => x.id === el.dataset.fid); if (!f) break; const st = town.facs[f.id];
+        if (!st.built) { fail('作坊还没建好'); break; }
+        if (st.queue.length >= 3) { fail('灶位满了，先收取成品或等一会儿'); break; }
+        if (!T9.takeGoods(town, f.in)) { fail('原料不够，先去种地或收原料'); break; }
+        st.queue.push({ id: 'q' + now + rnd(999), out: f.out, at: now, done: now + Math.max(3, f.time) * 1000, ready: false });
+        commit('pop'); break;
+      }
+      case 'fac-collect': { collectFactory(town, el.dataset.fid); commit('coin'); break; }
+      case 'fac-rush': {
+        const f = c.factories.find(x => x.id === el.dataset.fid); const st = town.facs[f.id]; const q = st && st.queue[Number(el.dataset.qi)];
+        if (!q || q.ready) break; const rc = rushCost(q.done - now);
+        if (P.coins < rc) { fail(`盘缠不够，加急需 ¥${rc}`); break; }
+        P.coins -= rc; q.done = now; q.ready = true; commit('perfect'); break;
+      }
+      case 'rush': {
+        const k = el.dataset.kind, id = el.dataset.id; let rem = 0, target = null;
+        if (k === 'sp') { const sp = town.specials[id]; if (!sp || sp.state !== 'building') break; rem = sp.done - now; target = sp; }
+        else if (k === 'bld') { const b = town.bldgs[Number(id)]; if (!b || b.ready) break; rem = b.done - now; target = b; }
+        else if (k === 'fac') { const st = town.facs[id]; if (!st || !st.building) break; rem = st.building.done - now; target = st.building; }
+        const rc = rushCost(rem); if (P.coins < rc) { fail(`加急需 ¥${rc}`); break; }
+        P.coins -= rc; target.done = now; commit('perfect'); break;
+      }
+
+      /* ---------- 订单 ---------- */
+      case 'order-deliver': { deliverOrder(town, Number(el.dataset.slot)); commit('coin'); break; }
+      case 'order-deliverall': {
+        let n = 0; town.orders.forEach((o, idx) => { if (o && T9.orderReady(town, o)) { if (deliverOrder(town, idx, true)) n++; } });
+        if (n) try { toast(`一口气交付了 ${n} 单街坊订单！`, 'gold'); } catch (er) {}
+        commit('coin'); break;
+      }
+      case 'order-refresh': {
+        if (P.coins < 20) { fail('盘缠不够换订单'); break; }
+        P.coins -= 20; town.orders = town.orders.map(() => T9.genOrder(town, city.id)); commit('pop'); try { toast('换了一批新订单', ''); } catch (er) {} break;
+      }
+
+      /* ---------- 火车 ---------- */
+      case 'train-load': {
+        const tr = town.train, i = Number(el.dataset.idx), car = tr && tr.cars[i]; if (!car || car.filled || tr.state === 'departing') break;
+        if (!T9.takeGoods(town, [[car.gid, car.qty]])) { fail(`仓库里的${t9Good(car.gid).name}不够`); break; }
+        car.filled = true; T9.addXp(2); commit('pop'); break;
+      }
+      case 'train-loadall': {
+        const tr = town.train; if (!tr || tr.state === 'departing') break; let n = 0;
+        tr.cars.forEach(car => { if (!car.filled && T9.hasGoods(town, [[car.gid, car.qty]])) { T9.takeGoods(town, [[car.gid, car.qty]]); car.filled = true; T9.addXp(2); n++; } });
+        if (!n) fail('仓库里还没有能装车的货'); else try { toast(`装上了 ${n} 节车厢`, ''); } catch (er) {}
+        commit('pop'); break;
+      }
+      case 'train-reroll': {
+        const tr = town.train, i = Number(el.dataset.idx), car = tr && tr.cars[i]; if (!car || car.filled || tr.state === 'departing') break;
+        if (P.coins < 15) { fail('换货需要 ¥15'); break; }
+        P.coins -= 15; const pool = T9.pool(town, city.id).all; const cands = pool.filter(x => x !== car.gid); const gid = pick(cands.length ? cands : pool); const g = t9Good(gid);
+        car.gid = gid; car.qty = g.kind === 'raw' ? 3 + rnd(3) : 2 + rnd(2); commit('pop'); break;
+      }
+      case 'train-go': {
+        const tr = town.train; if (!tr || tr.state === 'departing' || !T9.trainAllFilled(tr)) { fail('先把所有车厢装满再发车'); break; }
+        tr.state = 'departing'; tr.departAt = now + 2800; try { toast('汽笛一响，火车发车啦！', 'gold'); } catch (er) {}
+        commit('whoosh'); break;
+      }
+
+      /* ---------- 仓库 ---------- */
+      case 'wh-upgrade': {
+        if ((town.wh.capLv || 0) >= 8) break; const cost = T9.whUpCost(town);
+        if (!T9.canAfford(cost)) { fail('盘缠或建材不够，先去交订单、发火车'); break; }
+        T9.pay(cost); town.wh.capLv = (town.wh.capLv || 0) + 1; try { toast(`仓库扩到 ${T9.whCap(town)} 格啦`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
+      }
+      case 'wh-sell': {
+        const gid = el.dataset.gid, g = t9Good(gid), have = town.wh.goods[gid] || 0; if (!have) break;
+        const n = el.dataset.n === 'all' ? have : Math.min(have, Number(el.dataset.n) || 1);
+        const gain = Math.max(1, Math.floor(g.value * 0.6)) * n;
+        town.wh.goods[gid] = have - n; if (!town.wh.goods[gid]) delete town.wh.goods[gid];
+        T9.addCoins(gain); try { toast(`卖掉 ${g.name}×${n}，进账 ¥${gain}`, ''); } catch (er) {}
+        commit('coin'); break;
+      }
+
+      /* ---------- 建造 ---------- */
+      case 'build-house': case 'build-comm': {
+        const cat = kind === 'build-comm' ? 'community' : 'house'; const def = (cat === 'house' ? T9_HOUSES : T9_COMMUNITY).find(x => x.id === el.dataset.type); if (!def) break;
+        const reason = T9.buildBlockReason(town, def, cat); if (reason) { fail(reason); break; }
+        T9.pay(def.cost); town.bldgs.push({ slot: town.bldgs.length, cat, type: def.id, at: now, done: now + def.time * 1000, ready: false });
+        try { toast(`「${def.name}」开工啦，${def.time} 秒后落成`, 'gold'); } catch (er) {}
+        commit('stamp'); break;
+      }
+      case 'build-special': {
+        const id = el.dataset.id, def = T9_SPECIALS[id], sp = town.specials[id]; if (!def || !sp || sp.state !== 'none') break;
+        if (lv < def.lvl) { fail(`「${def.name}」要小镇 Lv.${def.lvl} 才解锁`); break; }
+        if (!T9.canAfford(def.cost)) { fail(`盘缠或建材不够：需要 ${T9.costText(def.cost)}`); break; }
+        T9.pay(def.cost); sp.state = 'building'; sp.at = now; sp.done = now + def.time * 1000;
+        try { toast(`「${def.name}」开工啦！`, 'gold'); } catch (er) {}
+        commit('stamp'); break;
+      }
+      case 'deco-buy': {
+        const def = T9_DECOS.find(x => x.id === el.dataset.id); if (!def) break;
+        if (town.decos.includes(def.id)) break;
+        if (lv < def.lvl) { fail(`要小镇 Lv.${def.lvl} 才能摆放`); break; }
+        if (!T9.canAfford(def.cost)) { fail(`盘缠或建材不够：需要 ${T9.costText(def.cost)}`); break; }
+        T9.pay(def.cost); town.decos.push(def.id); T9.addXp(4);
+        try { toast(`「${def.name}」摆好啦，繁荣度 +${def.prosperity}`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
+      }
+      case 'bld-info': {
+        const b = town.bldgs[Number(el.dataset.slot)]; if (!b) break; s.buildTab = b.cat; try { sfx('click'); } catch (er) {} T9.openPanel('build', { tab: b.cat }); break;
+      }
+      case 'spec-tap': {
+        const id = el.dataset.id; try { sfx('click'); } catch (er) {}
+        if (id === 'airport') T9.openPanel('airport');
+        else { T9.openPanel('build', { tab: 'special' }); }
+        break;
+      }
+
+      /* ---------- 备料 / 矿井 / 码头 / 动物园 ---------- */
+      case 'supply-buy': {
+        const b = t9SupplyBundles(city.id).find(x => x.id === el.dataset.id); if (!b) break;
+        if (!T9.hasGoods(town, b.items)) { fail('加工品不够，先去作坊做出来'); break; }
+        T9.takeGoods(town, b.items);
+        const cur = town.supply && town.supply.orders > 0 ? town.supply : { orders: 0, pct: 0, name: b.name };
+        cur.orders += b.orders; cur.pct = Math.max(cur.pct || 0, b.pct); cur.name = b.name; town.supply = cur;
+        root.stats.supplies = (root.stats.supplies || 0) + 1; T9.addXp(5);
+        try { toast(`备好「${b.name}」：接下来 ${b.orders} 单堂食 +${b.pct}% 售价`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
+      }
+      case 'go-cook': { try { sfx('click'); } catch (er) {} s.panel = null; s.seedPlot = null; T9.renderPanel(); try { handleAction('start-order', el, e); } catch (er) { console.warn(er); } break; }
+      case 'mine-dig': {
+        const m = town.mine;
+        if (!T9.specBuilt(town, 'mine')) { fail('先修好后山矿井'); break; }
+        if (m.picks <= 0) { fail('矿镐用完了，等几分钟再来'); break; }
+        m.picks -= 1; m.depth = (m.depth || 0) + 1; if (!m.nextAt) m.nextAt = now + 180000;
+        root.stats.digs = (root.stats.digs || 0) + 1;
+        const coins = 18 + lv * 5 + rnd(22); const mats = {}; mats[rnd(2) ? 'wood' : 'brick'] = 1 + rnd(2);
+        if (Math.random() < 0.45) mats.brick = (mats.brick || 0) + 1;
+        if (lv >= 3 && Math.random() < 0.42) mats.steel = 1 + (Math.random() < .25 ? 1 : 0);
+        if (lv >= 5 && Math.random() < 0.16) mats.nail = 1;
+        const xp = 6 + rnd(5); T9.addCoins(coins); const got = T9.addMats(mats); T9.addXp(xp);
+        const line = `第 ${m.depth} 层：+¥${coins}、${fmtMats(got) || '几块碎石'}，+${xp} 经验`;
+        s.mineLog = [line, ...(s.mineLog || [])].slice(0, 5);
+        try { toast('下矿收获：' + line, 'gold'); } catch (er) {}
+        commit('coin'); break;
+      }
+      case 'dock-trade': {
+        const d = town.dock; if (!T9.specBuilt(town, 'dock') || !d) break;
+        if (!T9.takeGoods(town, [[d.gid, d.qty]])) { fail('仓库里的货不够装船'); break; }
+        T9.addCoins(d.reward.coins); const got = T9.addMats(d.reward.mats); T9.addXp(d.reward.xp);
+        root.stats.trades = (root.stats.trades || 0) + 1; const gname = t9Good(d.gid).name;
+        town.dock = T9.genDock(town, city.id); s.panel = 'dock';
+        try { toast(`货轮满载离港！${gname} 换回 ¥${d.reward.coins}、${fmtMats(got)}`, 'gold'); } catch (er) {}
+        commit('coin'); break;
+      }
+      case 'dock-skip': {
+        if (P.coins < 20) { fail('换船需要 ¥20'); break; } P.coins -= 20; town.dock = T9.genDock(town, city.id); commit('pop'); break;
+      }
+      case 'zoo-collect': {
+        const z = town.zoo; const n = Math.floor(z.bank || 0); if (n <= 0) break;
+        z.bank -= n; T9.addCoins(n); root.stats.zooCoins = (root.stats.zooCoins || 0) + n; T9.addXp(Math.max(2, Math.round(n / 12)));
+        try { toast(`动物园门票进账 ¥${n}`, 'gold'); } catch (er) {}
+        commit('coin'); break;
+      }
+
+      /* ---------- 成就 / 百宝箱 / 飞机 ---------- */
+      case 'ach-claim': {
+        const a = T9_ACHIEVEMENTS.find(x => x.id === el.dataset.id); if (!a || root.claimed.includes(a.id) || !a.check(root.stats)) break;
+        root.claimed.push(a.id); T9.addCoins(a.reward.coins); const got = T9.addMats(a.reward.mats); T9.addXp(12);
+        try { toast(`领取「${a.name}」奖励：¥${a.reward.coins}${got.length ? '、' + fmtMats(got) : ''}`, 'gold'); } catch (er) {}
+        commit('unlock'); break;
+      }
+      case 'hub': {
+        const act = el.dataset.act; try { sfx('click'); } catch (er) {}
+        if (act === 'achievements') { T9.openPanel('achievements'); break; }
+        if (act === 'settings') { s.panel = null; T9.renderPanel(); ui.overlay = 'settings'; renderOverlay(); break; }
+        if (act === 'sound') { handleAction('toggle-sound', el, e); break; }
+        if (act === 'reset-open') { s.panel = null; T9.renderPanel(); ui.overlay = 'reset'; renderOverlay(); break; }
+        s.panel = null; s.seedPlot = null; T9.renderPanel();
+        try { handleAction(act, el, e); } catch (er) { console.warn(er); }
+        break;
+      }
+      case 'takeoff': {
+        const dest = el.dataset.dest; if (!T9.specBuilt(town, 'airport')) { fail('先修好环球机场'); break; }
+        if (window.Air9 && typeof Air9.start === 'function') { s.panel = null; T9.renderPanel(); try { sfx('whoosh'); } catch (er) {} Air9.start(dest || P.currentCity); }
+        else fail('机场塔台还没准备好，请稍后再试');
+        break;
+      }
+      case 'plane-up': {
+        const u = T9_PLANE_UP.find(x => x.id === el.dataset.id); if (!u) break; const ul = root.plane.up[u.id] || 0;
+        if (ul >= u.max) break; const cost = u.costs[Math.min(ul, u.costs.length - 1)];
+        if (P.coins < cost) { fail(`盘缠不够，升级需要 ¥${cost}`); break; }
+        P.coins -= cost; root.plane.up[u.id] = ul + 1;
+        try { toast(`「${u.name}」升到 Lv.${ul + 1}，下一班航班立刻生效`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
+      }
+      default: break;
+    }
+  };
+
+  /* ---------- 农田收获 / 作坊收取 / 订单交付 的三个内部函数 ---------- */
+  function harvestPlot(town, i) {
+    const pl = town.plots[i]; if (!pl || !pl.ready) return false;
+    const raw = T9_GOODS[pl.crop]; if (!raw) { town.plots[i] = null; return false; }
+    const added = T9.addGood(town, pl.crop, raw.yield);
+    if (added < raw.yield) { try { sfx('bad'); toast(`仓库只剩 ${T9.whFree(town)} 格，放不下 ${raw.yield} 份${raw.name}，先去交订单或扩仓`, 'gold'); } catch (er) {} return false; }
+    town.plots[i] = null; const root = T9.root(); root.stats.harvests = (root.stats.harvests || 0) + 1; T9.addXp(3);
+    try { toast(`收获 ${raw.emoji}${raw.name} ×${added}`, ''); } catch (er) {}
+    return true;
+  }
+  function collectFactory(town, fid) {
+    const c = T9_CITY[P.currentCity] || T9_CITY[START_CITY]; const f = c.factories.find(x => x.id === fid); const st = town.facs[fid];
+    if (!f || !st) return 0;
+    let n = 0;
+    for (let i = 0; i < st.queue.length;) {
+      const q = st.queue[i];
+      if (!q.ready) { i++; continue; }
+      const add = T9.addGood(town, q.out, f.outQty || 1);
+      if (add < (f.outQty || 1)) { try { sfx('bad'); toast('仓库满了，先交订单或扩仓再来收', 'gold'); } catch (er) {} break; }
+      st.queue.splice(i, 1); n++;
+    }
+    if (n) {
+      const root = T9.root(); root.stats.crafts = (root.stats.crafts || 0) + n; T9.addXp(6 * n);
+      try { toast(`收取 ${t9Good(f.out).emoji}${t9Good(f.out).name} ×${n}，+${6 * n} 经验`, 'gold'); } catch (er) {}
+    }
+    return n;
+  }
+  function deliverOrder(town, idx, quiet) {
+    const o = town.orders[idx]; if (!o || !T9.orderReady(town, o)) return false;
+    T9.takeGoods(town, o.items);
+    const bonus = T9.orderBonus(town); const coins = Math.round(o.coins * bonus.mult);
+    T9.addCoins(coins); T9.addXp(o.xp); const got = o.mat ? T9.addMats({ [o.mat]: 1 }) : [];
+    const root = T9.root(); root.stats.orders = (root.stats.orders || 0) + 1;
+    if (!quiet) { try { toast(`交付成功：+¥${coins}、+${o.xp} 经验${got.length ? '、' + fmtMats(got) : ''}`, 'gold'); sfx('coin'); } catch (er) {} }
+    town.orders[idx] = T9.genOrder(town, P.currentCity);
+    return true;
+  }
+
+  /* 捕获阶段处理所有 [data-t9]，避免 app.js 的点击处理器重复响应 */
+  document.addEventListener('click', function (e) {
+    const el = e.target && e.target.closest ? e.target.closest('[data-t9]') : null; if (!el) return;
+    if (ui.view !== 'city') return;
+    e.preventDefault(); e.stopPropagation();
+    try { T9.handle(el.dataset.t9, el, e); } catch (er) { console.warn('[T9 handle]', er); try { toast('操作没成功，请再试一次'); } catch (e2) {} }
+  }, true);
+})();
+
+/* ===== air_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 云端厨房（飞机大厨式客舱上餐玩法）
+   从机场选航线登机 → 客舱 6 座 → 看订单在出餐口装盘 → 给对的旅客上餐
+   ============================================================ */
+(function () {
+  'use strict';
+  const T9 = window.T9;
+  const rnd = n => Math.floor(Math.random() * n);
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"]/g, ch => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[ch]));
+
+    const A9_SAY = ['刚登机就闻到香味啦','云端上的饭一定很香','肚子已经咕咕叫了','来份招牌，谢谢！','万米高空也要吃好','闻着味儿就饿了呢','麻烦快一点，好期待','这是我最爱的一道！'];
+const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田园沙拉' }, { emoji: '🍰', name: '小蛋糕' }];
+  const DRINKS = [{ emoji: '🍵', name: '热茶' }, { emoji: '🧃', name: '鲜果汁' }, { emoji: '☕', name: '咖啡' }];
+  const TOTAL_PAX = 12;
+  const FLIGHT_SEC = 84;
+
+  const Air9 = window.Air9 = { state: null, _timer: 0, _last: 0 };
+
+  function byId(id) { return document.getElementById(id); }
+  function fmtClock(sec) {
+    const t = Math.max(0, Math.ceil(sec)); const m = Math.floor(t / 60), ss = t % 60;
+    return `${m}:${ss < 10 ? '0' : ''}${ss}`;
+  }
+  function safeSfx(k) { try { sfx(k); } catch (e) {} }
+  function safeToast(msg, kind) { try { toast(msg, kind || ''); } catch (e) {} }
+
+  /* ============================================================
+     启动一班航班
+     ============================================================ */
+  Air9.start = function (destId) {
+    try { const tr = document.getElementById('toastRoot'); if (tr) tr.innerHTML = ''; } catch (e) {}
+    const town = T9.curTown();
+    if (!T9.specBuilt(town, 'airport')) { safeToast('先修好环球机场再登机', 'gold'); return; }
+    const dest = getCity(destId) || getCity(P.currentCity);
+    let root; try { root = T9.root(); } catch (e) { root = null; }
+    const fallback = { lvl: 1, up: { oven: 0, cart: 0, charm: 0, tip: 0 }, flights: 0, bestScore: 0, bestCombo: 0, lastDest: dest.id };
+    const pl = (root && root.plane) || fallback;
+    const up = pl.up || {};
+    const lv = T9.lv();
+    Air9.stopTicker();
+    ui.overlay = null;
+    try { const ts = T9.ui(); ts.panel = null; } catch (e) {}
+    const s = {
+      phase: 'play', paused: false, destId: dest.id, city: dest, from: getCity(P.currentCity),
+      dishes: dest.dishes.slice(), pool: CUSTOMERS.slice(), total: TOTAL_PAX, spawned: 0,
+      served: 0, missed: 0, earn: 0, combo: 0, comboMax: 0, timeTotal: FLIGHT_SEC, timeLeft: FLIGHT_SEC,
+      counter: [], seats: [null, null, null, null, null, null], spawnCd: 0.5, ids: 0, lastCid: null,
+      patBase: 20 * (1 + 0.10 * (up.charm || 0)) / Math.max(0.5, 1 - 0.08 * (up.oven || 0)),
+      cap: 3 + (up.cart || 0), tipMul: 1 + 0.12 * (up.tip || 0), lv, cv: 0, result: null
+    };
+    Air9.state = s; Air9._last = Date.now();
+    // 头三位旅客已在座上
+    for (let i = 0; i < 3; i++) seatPassenger(s, i, true);
+    ui.view = 'air';
+    renderAll();
+    startTicker();
+    safeSfx('whoosh');
+  };
+
+  function startTicker() {
+    Air9.stopTicker();
+    Air9._last = Date.now();
+    Air9._timer = setInterval(tick, 100);
+  }
+  Air9.stopTicker = function () { if (Air9._timer) { clearInterval(Air9._timer); Air9._timer = 0; } };
+
+  function tick() {
+    const s = Air9.state;
+    if (!s || s.phase !== 'play') { Air9.stopTicker(); return; }
+    if (!byId('a9Root')) { Air9.stopTicker(); return; }
+    if (s.paused) { Air9._last = Date.now(); return; }
+    const now = Date.now(); let dt = (now - (Air9._last || now)) / 1000; Air9._last = now;
+    if (dt <= 0) return; if (dt > 0.4) dt = 0.4;
+    s.timeLeft -= dt;
+    // 新旅客入座
+    s.spawnCd -= dt;
+    if (s.spawnCd <= 0 && s.spawned < s.total && s.timeLeft > 10) {
+      const free = s.seats.findIndex(p => !p);
+      if (free >= 0) { seatPassenger(s, free); s.spawnCd = 0.9 + Math.random() * 0.5; }
+    }
+    // 耐心消耗
+    for (let i = 0; i < 6; i++) {
+      const p = s.seats[i]; if (!p || p.state !== 'wait') continue;
+      p.patLeft -= dt;
+      if (p.patLeft <= 0) { p.patLeft = 0; passengerAngry(s, i); }
+    }
+    if (s.timeLeft <= 0) { s.timeLeft = 0; endRun('landed'); return; }
+    if (s.spawned >= s.total && s.seats.every(p => !p || p.state === 'done')) { endRun('alldone'); return; }
+    tickDom();
+  }
+
+  function seatPassenger(s, idx, first) {
+    let c, guard = 0;
+    do { c = s.pool[rnd(s.pool.length)]; guard++; } while (s.pool.length > 1 && c.id === s.lastCid && guard < 20);
+    s.lastCid = c.id;
+    const patMax = s.patBase * (first ? 1.08 : (0.88 + Math.random() * 0.24));
+    const p = {
+      id: ++s.ids, cid: c.id, main: rnd(s.dishes.length), side: rnd(SIDES.length), drink: rnd(DRINKS.length),
+      got: { main: false, side: false, drink: false }, patMax, patLeft: patMax, state: 'wait', say: A9_SAY[rnd(A9_SAY.length)]
+    };
+    s.seats[idx] = p; s.spawned++;
+    renderSeats();
+  }
+
+  /* ============================================================
+     出餐 / 上餐
+     ============================================================ */
+  function pickItem(type, idx) {
+    const s = Air9.state; if (!s || s.phase !== 'play' || s.paused) return;
+    if (s.counter.length >= s.cap) { safeSfx('bad'); safeToast('餐车备餐台放满了，先把餐送出去', ''); flashEl('a9Counter', 'shake'); return; }
+    s.counter.push({ type, idx: Number(idx) || 0 }); s.cv++;
+    safeSfx('pop'); renderCounter(); tickDom();
+  }
+  function discardItem(ci) {
+    const s = Air9.state; if (!s || s.phase !== 'play' || s.paused) return;
+    const i = Number(ci); if (i < 0 || i >= s.counter.length) return;
+    s.counter.splice(i, 1); s.cv++; safeSfx('click'); renderCounter(); tickDom();
+  }
+  function flashEl(id, cls) {
+    const el = byId(id); if (!el) return; el.classList.remove(cls); void el.offsetWidth; el.classList.add(cls);
+  }
+
+  function serveSeat(idx) {
+    const s = Air9.state; if (!s || s.phase !== 'play' || s.paused) return;
+    const p = s.seats[idx]; if (!p || p.state !== 'wait') return;
+    const matched = [];
+    for (let i = 0; i < s.counter.length;) {
+      const it = s.counter[i]; let hit = false;
+      if (it.type === 'dish' && !p.got.main && it.idx === p.main) { p.got.main = true; hit = true; }
+      else if (it.type === 'side' && !p.got.side && it.idx === p.side) { p.got.side = true; hit = true; }
+      else if (it.type === 'drink' && !p.got.drink && it.idx === p.drink) { p.got.drink = true; hit = true; }
+      if (hit) matched.push(s.counter.splice(i, 1)[0]); else i++;
+    }
+    const c = T9.cust(p.cid);
+    if (!matched.length) {
+      safeSfx('bad'); flashSeat(idx);
+      const dishName = getDish(s.dishes[p.main]).name;
+      const lack = [];
+      if (!p.got.main) lack.push('主食' + dishName);
+      if (!p.got.side) lack.push('配菜' + SIDES[p.side].name);
+      if (!p.got.drink) lack.push('饮品' + DRINKS[p.drink].name);
+      safeToast(`✋ ${c.name} 没点餐车上的东西，还差：${lack.join('、')}`, '');
+      return;
+    }
+    s.combo++; s.comboMax = Math.max(s.comboMax, s.combo);
+    const pay = Math.round(matched.reduce((sum, it) => sum + 4 + s.lv * 0.6 + Math.min(6, s.combo * 0.35), 0) * s.tipMul);
+    s.earn += pay;
+    p.patLeft = Math.min(p.patMax, p.patLeft + 1.8);
+    const done = p.got.main && p.got.side && p.got.drink;
+    if (done) {
+      const bonus = Math.round((10 + Math.min(24, s.combo * 1.2)) * s.tipMul);
+      s.earn += bonus; s.served++; p.state = 'done';
+      safeSfx('perfect'); safeToast(`😋 ${c.name} 三样齐啦！+¥${pay + bonus}（连击 ×${s.combo}）`, 'gold');
+      const snap = s; setTimeout(function () {
+        if (Air9.state !== snap) return;
+        const k = snap.seats.indexOf(p); if (k >= 0) { snap.seats[k] = null; if (snap.phase === 'play' && byId('a9Cabin')) renderSeats(); }
+      }, 640);
+    } else {
+      safeSfx('coin'); safeToast(`✓ 给 ${c.name} 上了 ${matched.length} 样，+¥${pay}`, '');
+    }
+    s.cv++;
+    renderCounter(); renderSeats();
+    tickDom();
+  }
+
+  function passengerAngry(s, idx) {
+    const p = s.seats[idx]; if (!p || p.state !== 'wait') return;
+    p.state = 'angry'; s.combo = 0; s.missed++;
+    safeSfx('bad'); safeToast(`😤 ${T9.cust(p.cid).name} 等太久，起身走了……连击清零`, '');
+    renderSeats(); tickDom();
+    const snap = s; setTimeout(function () {
+      if (Air9.state !== snap) return;
+      const k = snap.seats.indexOf(p); if (k >= 0) { snap.seats[k] = null; if (snap.phase === 'play' && byId('a9Cabin')) renderSeats(); }
+    }, 700);
+  }
+
+  function flashSeat(idx) {
+    const el = document.querySelector(`.a9-seat[data-seat="${idx}"]`); if (!el) return;
+    el.classList.remove('shake'); void el.offsetWidth; el.classList.add('shake');
+  }
+
+  /* ============================================================
+     模板
+     ============================================================ */
+  function dishCard(did) { const d = getDish(did); return `<span class="a9-dishwrap">${dishSvg(d.id)}</span>`; }
+
+  function counterHtml() {
+    const s = Air9.state; if (!s) return '';
+    let out = '';
+    for (let i = 0; i < s.cap; i++) {
+      const it = s.counter[i];
+      if (!it) { out += `<span class="a9-cslot empty">＋</span>`; continue; }
+      let art = '';
+      if (it.type === 'dish') { const d = getDish(s.dishes[it.idx]); art = `<span class="a9-cico dish">${dishCard(d.id)}</span><em>${d.name}</em>`; }
+      else if (it.type === 'side') art = `<span class="a9-cico">${SIDES[it.idx].emoji}</span><em>${SIDES[it.idx].name}</em>`;
+      else art = `<span class="a9-cico">${DRINKS[it.idx].emoji}</span><em>${DRINKS[it.idx].name}</em>`;
+      out += `<span class="a9-cslot full ${it.type}">${art}<button type="button" class="a9-cdel" data-air="discard" data-ci="${i}" aria-label="倒掉">×</button></span>`;
+    }
+    return out;
+  }
+  function renderCounter() {
+    const s = Air9.state; const box = byId('a9Counter'), cap = byId('a9CapTxt');
+    if (!s || !box) return;
+    box.innerHTML = counterHtml();
+    if (cap) cap.textContent = `${s.counter.length} / ${s.cap}`;
+    box.classList.toggle('full', s.counter.length >= s.cap);
+  }
+
+  function seatsHtml() {
+    const s = Air9.state; if (!s) return '';
+    let out = '';
+    for (let i = 0; i < 6; i++) {
+      const p = s.seats[i];
+      if (!p) { out += `<div class="a9-seat empty"><span>💺</span><small>空座 · 等旅客入座</small></div>`; continue; }
+      const c = T9.cust(p.cid); const d = getDish(s.dishes[p.main]);
+      const patPct = Math.round(Math.min(1, Math.max(0, p.patLeft / p.patMax)) * 100);
+      const patCls = patPct <= 25 ? 'low' : patPct <= 55 ? 'warn' : 'ok';
+      const can = p.state === 'wait';
+      out += `<div class="a9-seat ${p.state} ${can ? 'can' : ''}" ${can ? `data-air="serve" data-seat="${i}"` : ''} data-seat="${i}">
+        <div class="a9-seat-top">
+          <span class="t9-av a9-av">${avatarSvg(c)}</span>
+          <div class="a9-who"><b>${esc(c.name)}</b><small>${esc(c.tag || c.trait || '旅客')}</small></div>
+          <em class="a9-mood">${p.state === 'done' ? '😋' : p.state === 'angry' ? '😤' : '🙂'}</em>
+        </div>
+        <div class="a9-say">“${esc(p.say)}”</div>
+        <div class="a9-want">
+          <span class="a9-need dish ${p.got.main ? 'got' : ''}" data-nm="main" data-ni="${i}">${dishCard(d.id)}<em>${esc(d.name)}</em><i class="a9-tick">✓</i></span>
+          <span class="a9-need side ${p.got.side ? 'got' : ''}" data-nm="side" data-ni="${i}"><span class="a9-nemo">${SIDES[p.side].emoji}</span><em>${SIDES[p.side].name}</em><i class="a9-tick">✓</i></span>
+          <span class="a9-need drink ${p.got.drink ? 'got' : ''}" data-nm="drink" data-ni="${i}"><span class="a9-nemo">${DRINKS[p.drink].emoji}</span><em>${DRINKS[p.drink].name}</em><i class="a9-tick">✓</i></span>
+        </div>
+        ${can ? `<div class="a9-pat ${patCls}" data-pat="${i}"><i style="width:${patPct}%"></i></div>` : `<div class="a9-stamp">${p.state === 'done' ? '✓ 三样齐，用餐愉快！' : '等太久，起身走了…'}</div>`}
+      </div>`;
+    }
+    return out;
+  }
+  function renderSeats() {
+    const s = Air9.state; const box = byId('a9Cabin'); if (!s || !box) return;
+    box.innerHTML = seatsHtml();
+  }
+
+  function tickDom() {
+    const s = Air9.state; if (!s || !byId('a9Root')) return;
+    const tb = byId('a9TimeBar'); if (tb) { tb.style.width = Math.max(0, Math.min(100, s.timeLeft / s.timeTotal * 100)) + '%'; tb.parentNode.classList.toggle('hurry', s.timeLeft <= 12); }
+    const tt = byId('a9TimeTxt'); if (tt) tt.textContent = fmtClock(s.timeLeft);
+    const c1 = byId('a9Coins'); if (c1) c1.textContent = s.earn;
+    const c2 = byId('a9Combo'); if (c2) { c2.textContent = '×' + Math.max(0, s.combo); c2.parentNode.classList.toggle('hot', s.combo >= 3); }
+    const c3 = byId('a9Served'); if (c3) c3.textContent = `${s.served}/${s.total}`;
+    for (let i = 0; i < 6; i++) {
+      const p = s.seats[i]; if (!p || p.state !== 'wait') continue;
+      const pat = document.querySelector(`.a9-pat[data-pat="${i}"]`);
+      if (pat) { const pct = Math.min(1, Math.max(0, p.patLeft / p.patMax)); pat.firstElementChild.style.width = (pct * 100) + '%'; pat.classList.toggle('low', pct <= 0.25); pat.classList.toggle('warn', pct > 0.25 && pct <= 0.55); pat.classList.toggle('ok', pct > 0.55); }
+      ['main', 'side', 'drink'].forEach(k => { const n = document.querySelector(`.a9-need[data-nm="${k}"][data-ni="${i}"]`); if (n) n.classList.toggle('got', !!p.got[k]); });
+    }
+  }
+
+  function galleyArt() {
+    return `<svg viewBox="0 0 520 190" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+      <defs>
+        <linearGradient id="a9gwin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#4bb6f0"/><stop offset="1" stop-color="#cdf2ff"/></linearGradient>
+      </defs>
+      <g transform="translate(128,94)">
+        <ellipse rx="106" ry="78" fill="#dbe7ef" stroke="#9fb6c8" stroke-width="9"/>
+        <ellipse rx="90" ry="62" fill="url(#a9gwin)" stroke="#ffffff" stroke-width="4"/>
+        <g class="a9g-cl1"><ellipse cx="-22" cy="-8" rx="30" ry="11" fill="#fff" opacity=".92"/><ellipse cx="0" cy="-16" rx="20" ry="12" fill="#fff" opacity=".92"/></g>
+        <g class="a9g-cl2"><ellipse cx="30" cy="20" rx="24" ry="9" fill="#fff" opacity=".82"/><ellipse cx="46" cy="14" rx="15" ry="9" fill="#fff" opacity=".82"/></g>
+        <circle cx="48" cy="-34" r="12" fill="#ffe36a"/>
+        <path d="M-90 32 Q-30 22 20 36 Q62 48 90 28" fill="none" stroke="rgba(255,255,255,.75)" stroke-width="4" stroke-linecap="round"/>
+        <ellipse rx="90" ry="62" fill="none" stroke="#7c96aa" stroke-width="5"/>
+        <circle cx="-112" cy="0" r="5" fill="#9fb6c8"/><circle cx="112" cy="0" r="5" fill="#9fb6c8"/>
+      </g>
+      <g transform="translate(356,96)">
+        <ellipse cx="0" cy="64" rx="70" ry="9" fill="rgba(30,70,100,.16)"/>
+        <rect x="-60" y="-54" width="120" height="100" rx="13" fill="#f7fbff" stroke="#5a7f9a" stroke-width="4"/>
+        <line x1="-60" y1="-19" x2="60" y2="-19" stroke="#9bb8cd" stroke-width="3"/>
+        <line x1="-60" y1="15" x2="60" y2="15" stroke="#9bb8cd" stroke-width="3"/>
+        <g transform="translate(-29,-40)"><ellipse rx="18" ry="5" fill="#cfe2ee"/><path d="M-14 0 q0 -13 14 -13 q14 0 14 13z" fill="#ffd23f" stroke="#8a5a12" stroke-width="2.5"/><circle cx="0" cy="-16" r="3" fill="#8a5a12"/></g>
+        <g transform="translate(19,-40)"><ellipse rx="18" ry="5" fill="#cfe2ee"/><path d="M-14 0 q0 -13 14 -13 q14 0 14 13z" fill="#ff8a5a" stroke="#8a3a12" stroke-width="2.5"/><circle cx="0" cy="-16" r="3" fill="#8a3a12"/></g>
+        <g transform="translate(-30,-4)"><rect x="-7" y="-10" width="14" height="16" rx="3" fill="#8fe0ff" stroke="#2a6a92" stroke-width="2.5"/><rect x="-3" y="-16" width="6" height="6" fill="#ffd23f" stroke="#2a6a92" stroke-width="2"/></g>
+        <g transform="translate(-2,-4)"><rect x="-7" y="-10" width="14" height="16" rx="3" fill="#ffb56a" stroke="#8a4a12" stroke-width="2.5"/><rect x="-3" y="-16" width="6" height="6" fill="#8fe0ff" stroke="#8a4a12" stroke-width="2"/></g>
+        <g transform="translate(28,-4)"><path d="M-9 -10 h18 v6 q0 10 -9 10 q-9 0 -9 -10z" fill="#fff" stroke="#5a7f9a" stroke-width="2.5"/><path d="M9 -6 q8 0 8 5 q0 5 -8 5" fill="none" stroke="#5a7f9a" stroke-width="2.5"/></g>
+        <g transform="translate(-28,28)"><ellipse rx="19" ry="6" fill="#ffffff" stroke="#5a7f9a" stroke-width="2.5"/></g>
+        <g transform="translate(20,28)"><ellipse rx="19" ry="6" fill="#ffffff" stroke="#5a7f9a" stroke-width="2.5"/><circle cx="0" cy="-3" r="7" fill="#6fd36a"/></g>
+        <circle cx="-36" cy="54" r="9" fill="#3a4a56" stroke="#9bb8cd" stroke-width="3"/><circle cx="36" cy="54" r="9" fill="#3a4a56" stroke="#9bb8cd" stroke-width="3"/>
+        <rect x="-22" y="-68" width="44" height="15" rx="7" fill="#ffd23f" stroke="#8a5a12" stroke-width="2.5"/>
+      </g>
+      <g fill="#ffe36a"><path d="M236 40 l4 9 l9 4 l-9 4 l-4 9 l-4 -9 l-9 -4 l9 -4z"/><path d="M262 118 l3 6 l6 3 l-6 3 l-3 6 l-3 -6 l-6 -3 l6 -3z" opacity=".8"/></g>
+    </svg>`;
+  }
+
+  function playHtml() {
+    const s = Air9.state;
+    const up = (T9.root().plane && T9.root().plane.up) || {};
+    const pax = [];
+    const dishesHtml = s.dishes.map((did, i) => { const d = getDish(did); return `<button type="button" class="a9-pick dish" data-air="pick" data-type="dish" data-idx="${i}"><span class="a9-pick-art">${dishSvg(d.id)}</span><b>${esc(d.name)}</b></button>`; }).join('');
+    const sidesHtml = SIDES.map((sd, i) => `<button type="button" class="a9-pick mini" data-air="pick" data-type="side" data-idx="${i}"><i>${sd.emoji}</i><b>${sd.name}</b></button>`).join('');
+    const drinksHtml = DRINKS.map((dk, i) => `<button type="button" class="a9-pick mini" data-air="pick" data-type="drink" data-idx="${i}"><i>${dk.emoji}</i><b>${dk.name}</b></button>`).join('');
+    return `<main class="a9-root" id="a9Root">
+      <div class="a9-sky" aria-hidden="true">
+        <span class="a9-cl c1"></span><span class="a9-cl c2"></span><span class="a9-cl c3"></span><span class="a9-cl c4"></span>
+        <span class="a9-wing"></span>
+      </div>
+      <header class="a9-top">
+        <button type="button" class="a9-exit" data-air="quit">← 返航</button>
+        <div class="a9-route"><b>✈️ ${s.from.no} ${esc(s.from.name)}</b><span>飞往</span><b>${s.city.no} ${esc(s.city.name)}</b><small>云端厨房 · 客舱上餐</small></div>
+        <div class="a9-clock"><div class="a9-tbar"><i id="a9TimeBar" style="width:100%"></i></div><span id="a9TimeTxt">${fmtClock(s.timeLeft)}</span></div>
+        <div class="a9-hudstats">
+          <span class="a9-hcoin">💰 <b id="a9Coins">0</b></span>
+          <span class="a9-hcombo" id="a9HCombo">🔥 连击 <b id="a9Combo">×0</b></span>
+          <span class="a9-hserved">😋 <b id="a9Served">0/${s.total}</b></span>
+        </div>
+      </header>
+      <section class="a9-body">
+        <div class="a9-galley">
+          <div class="a9-station a9-main">
+            <div class="a9-st-head"><b>🍳 主食出餐口</b><small>${esc(s.city.name)}招牌 · 点一下放上餐车</small></div>
+            <div class="a9-dishes">${dishesHtml}</div>
+          </div>
+          <div class="a9-row2">
+            <div class="a9-station a9-side"><div class="a9-st-head"><b>🥗 配菜</b></div><div class="a9-minis">${sidesHtml}</div></div>
+            <div class="a9-station a9-drink"><div class="a9-st-head"><b>🥤 饮品</b></div><div class="a9-minis">${drinksHtml}</div></div>
+          </div>
+          <div class="a9-galley-mid" aria-hidden="true">${galleyArt()}<div class="a9-mid-cap">☁️ 云上厨房 · 万米高空现做现上</div></div>
+          <div class="a9-counter">
+            <div class="a9-counter-head"><b>🛒 餐车备餐台</b><small id="a9CapTxt">${s.counter.length} / ${s.cap}</small></div>
+            <div class="a9-counter-items" id="a9Counter">${counterHtml()}</div>
+          </div>
+        </div>
+        <div class="a9-cabin-wrap">
+          <div class="a9-cabin-head"><span>🪟 客舱 · 点旅客上餐（三样齐自动结单）</span><small>${s.total - s.spawned > 0 ? '还有 ' + (s.total - s.spawned) + ' 位旅客等待入座' : '全部旅客已入座'}</small></div>
+          <div class="a9-cabin" id="a9Cabin">${seatsHtml()}</div>
+        </div>
+      </section>
+      <div class="a9-pause"><div class="a9-pause-card">
+        <h3>✈️ 航班暂停</h3>
+        <p>云端厨房先歇一歇。继续上餐，还是直接返航小镇？</p>
+        <div><button type="button" class="t9-btn t9-btn-gold t9-btn-big" data-air="resume">继续上餐</button><button type="button" class="t9-btn t9-btn-ghost" data-air="leave">返航小镇</button></div>
+      </div></div>
+    </main>`;
+  }
+
+  function stars(n) { return `<span class="a9-stars">${'★'.repeat(n)}<i>${'★'.repeat(3 - n)}</i></span>`; }
+
+  function resultHtml() {
+    const s = Air9.state, r = s.result;
+    const matChips = (r.mats || []).map(k => { const parts = String(k).split('×'); const mk = parts[0]; const m = T9_MATS[mk]; return m ? `<span class="t9-matmat">${m.emoji}${m.name}×${r.matsN[mk] || parts[1] || 1}</span>` : ''; }).join('');
+    const got = [];
+    if (r.animal) got.push(`<div class="a9-got ${r.animal.dup ? 'dup' : ''}"><span>${r.animal.emoji}</span><div><b>${r.animal.dup ? '遇见了老朋友 · ' + r.animal.name : '新伙伴入住动物园 · ' + r.animal.name}</b><small>${r.animal.dup ? '重复的动物折算成 ' + r.animal.bonus + ' 盘缠放进你的行囊。' : '它在你的小镇动物园安家了，每分钟帮你赚 3 枚门票！'}</small></div></div>`);
+    if (r.artifact) got.push(`<div class="a9-got ${r.artifact.dup ? 'dup' : ''} art"><span>${r.artifact.emoji}</span><div><b>${r.artifact.dup ? '又一件藏品 · ' + r.artifact.name : '博物馆新藏品 · ' + r.artifact.name}</b><small>${r.artifact.dup ? '重复的文物折算成 ' + r.artifact.bonus + ' 盘缠。' : '已收入本城博物馆，所有街坊订单永久 +2% 盘缠！'}</small></div></div>`);
+    const gradeTxt = r.stars === 3 ? '空厨之星！' : r.stars === 2 ? '稳稳当当！' : '还得再练练～';
+    return `<main class="a9-root a9-result" id="a9Root">
+      <div class="a9-sky" aria-hidden="true"><span class="a9-cl c1"></span><span class="a9-cl c2"></span><span class="a9-wing"></span></div>
+      <div class="a9-rcard">
+        <div class="a9-rhead"><span class="a9-rplane">✈️</span><div><small>航班落地 · ${esc(r.early ? '全部旅客用餐完毕，提前抵达' : '平安抵达')}</small><h2>${r.dest.no} ${esc(r.dest.name)} <em>${esc(r.dest.alias || '')}</em></h2></div></div>
+        <div class="a9-rrate">${stars(r.stars)}<b>${gradeTxt}</b><small>${r.reason === 'alldone' ? '12 位旅客全部吃上热乎饭！' : `服务 ${r.served} 位 · 流失 ${r.missed} 位`}</small></div>
+        <div class="a9-rgrid">
+          <div><small>航班餐费</small><b>+¥${r.coins}</b></div>
+          <div><small>小镇经验</small><b>+${r.xp}</b></div>
+          <div><small>最高连击</small><b>×${r.comboMax}</b></div>
+          <div><small>服务旅客</small><b>${r.served}/${r.total}</b></div>
+        </div>
+        <div class="a9-rrew"><h4>🎁 航班结算</h4><div class="a9-rrewline"><span class="a9-rcoin">+¥${r.coins}</span><span class="a9-rxp">+${r.xp} 经验</span>${matChips}</div>${got.join('')}</div>
+        <div class="a9-rbtns">
+          <button type="button" class="t9-btn t9-btn-gold t9-btn-big" data-air="again">🛫 再飞一班</button>
+          <button type="button" class="t9-btn t9-btn-blue" data-air="airport">🛠️ 机场 / 升级</button>
+          <button type="button" class="t9-btn t9-btn-ghost" data-air="back">🏘️ 回小镇</button>
+        </div>
+        <p class="a9-rnote">💡 航班餐费、经验、建材、小动物、文物全部直接进入你的账本；飞机升级在机场面板里，下一班就生效。</p>
+      </div>
+    </main>`;
+  }
+
+  /* ============================================================
+     结算
+     ============================================================ */
+  function endRun(reason) {
+    const s = Air9.state; if (!s || s.phase !== 'play') return;
+    s.phase = 'result'; Air9.stopTicker();
+    const served = s.served, missed = s.missed;
+    const early = reason === 'alldone';
+    const baseCoins = Math.round(s.earn) + served * 3 + (early ? 40 : 0) + (missed === 0 && served >= 8 ? 25 : 0);
+    const xp = 12 + served * 4 + (missed === 0 && served > 0 ? 8 : 0);
+    const mats = {}; mats.wood = 1 + Math.floor(served / 5); if (served >= 8) mats.brick = 1; if (served >= 11) mats.steel = 1; if (served >= TOTAL_PAX && missed === 0) mats.nail = 1;
+    const starsN = (served >= 10 && missed <= 1) ? 3 : served >= 7 ? 2 : 1;
+    let animal = null, artifact = null, dupCoins = 0;
+    const root = T9.root(), stats = root.stats, town = T9.curTown();
+    if (T9.specBuilt(town, 'zoo') && Math.random() < 0.45) {
+      const z = town.zoo; const un = T9_ANIMALS.filter(a => !z.animals.includes(a.id));
+      const a = un.length ? un[rnd(un.length)] : T9_ANIMALS[rnd(T9_ANIMALS.length)];
+      if (!z.animals.includes(a.id)) { z.animals.push(a.id); stats.animals = (stats.animals || 0) + 1; animal = { id: a.id, name: a.name, emoji: a.emoji, dup: false }; }
+      else { const bonus = 35 + s.lv * 5; dupCoins += bonus; animal = { id: a.id, name: a.name, emoji: a.emoji, dup: true, bonus }; }
+    }
+    if (T9.specBuilt(town, 'museum') && Math.random() < 0.36) {
+      const m = town.museum; const un = T9_ARTIFACTS.filter(a => !m.artifacts.includes(a.id));
+      const a = un.length ? un[rnd(un.length)] : T9_ARTIFACTS[rnd(T9_ARTIFACTS.length)];
+      if (!m.artifacts.includes(a.id)) { m.artifacts.push(a.id); stats.artifacts = (stats.artifacts || 0) + 1; artifact = { id: a.id, name: a.name, emoji: a.emoji, dup: false }; }
+      else { const bonus = 45 + s.lv * 6; dupCoins += bonus; artifact = { id: a.id, name: a.name, emoji: a.emoji, dup: true, bonus }; }
+    }
+    const coins = baseCoins + dupCoins;
+    T9.addCoins(coins); T9.addXp(xp);
+    const gotKeys = T9.addMats(mats); const matsN = {}; gotKeys.forEach(str => { const parts = String(str).split('×'); matsN[parts[0]] = Number(parts[1]) || (mats[parts[0]] || 1); });
+    const pl = root.plane; pl.flights = (pl.flights || 0) + 1; pl.lastDest = s.destId;
+    const score = served * 100 + s.comboMax * 14 - missed * 40 + (early ? 60 : 0);
+    pl.bestScore = Math.max(pl.bestScore || 0, score); pl.bestCombo = Math.max(pl.bestCombo || 0, s.comboMax);
+    stats.flights = (stats.flights || 0) + 1; stats.airServed = (stats.airServed || 0) + served;
+    s.result = { reason, early, served, missed, total: s.total, comboMax: s.comboMax, coins, xp, mats: gotKeys, matsN, stars: starsN, score, animal, artifact, dest: s.city, grade: starsN };
+    try { save(); } catch (e) {}
+    safeSfx('unlock');
+    renderAll();
+  }
+
+  /* ============================================================
+     退出 / 暂停 / 重启
+     ============================================================ */
+  function togglePause(force) {
+    const s = Air9.state; if (!s || s.phase !== 'play') return;
+    s.paused = force == null ? !s.paused : !!force;
+    const r = byId('a9Root'); if (r) r.classList.toggle('paused', s.paused);
+  }
+  Air9.back = function () {
+    const s = Air9.state; if (!s) return;
+    if (s.phase === 'result') { Air9.toCity(); return; }
+    togglePause();
+  };
+  Air9.toCity = function (openAirport) {
+    Air9.stopTicker(); Air9.state = null;
+    document.body.classList.remove('in-air');
+    try { goCity(P.currentCity); } catch (e) { console.warn(e); }
+    if (openAirport) setTimeout(function () { try { T9.openPanel('airport'); } catch (e) {} }, 80);
+  };
+  Air9.stop = function () { Air9.stopTicker(); Air9.state = null; document.body.classList.remove('in-air'); };
+
+  /* ============================================================
+     点击处理
+     ============================================================ */
+  function handle(kind, el) {
+    const s = Air9.state; if (!s) return;
+    switch (kind) {
+      case 'quit': togglePause(); break;
+      case 'resume': togglePause(false); break;
+      case 'leave': Air9.toCity(); break;
+      case 'pick': if (s.phase === 'play' && !s.paused) pickItem(el.dataset.type, el.dataset.idx); break;
+      case 'discard': discardItem(el.dataset.ci); break;
+      case 'serve': serveSeat(Number(el.dataset.seat)); break;
+      case 'again': { const dest = s.destId; Air9.state = null; Air9.start(dest); break; }
+      case 'airport': Air9.toCity(true); break;
+      case 'back': Air9.toCity(); break;
+      default: break;
+    }
+  }
+  document.addEventListener('click', function (e) {
+    const el = e.target && e.target.closest ? e.target.closest('[data-air]') : null; if (!el) return;
+    if (ui.view !== 'air' || !Air9.state) return;
+    e.preventDefault(); e.stopPropagation();
+    try { handle(el.dataset.air, el); } catch (er) { console.warn('[Air9]', er); }
+  }, true);
+
+  /* ============================================================
+     接入渲染管线
+     ============================================================ */
+  const __a9PrevRenderApp = window.renderApp;
+  window.renderApp = function (opts) {
+    if (ui.view === 'air' && Air9.state) {
+      try { runAppCleanups(); } catch (e) {}
+      document.body.classList.add('in-air');
+      document.body.classList.remove('in-cook');
+      const app = document.getElementById('app');
+      if (app) app.innerHTML = Air9.state.phase === 'result' ? resultHtml() : playHtml();
+      return;
+    }
+    document.body.classList.remove('in-air');
+    return __a9PrevRenderApp.apply(this, arguments);
+  };
+
+  const __a9PrevBack = window.__onBack;
+  window.__onBack = function () {
+    if (ui.view === 'air' && Air9.state) { Air9.back(); return true; }
+    return __a9PrevBack.apply(this, arguments);
+  };
+})();
+
+/* ===== title_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.0 · 动态主界面（一整幅会呼吸的环球小镇）
+   云在飘、飞机绕地球飞、风车转、摩天轮转、小火车循环绕镇、热气球升空、餐馆冒热气
+   ============================================================ */
+(function () {
+  'use strict';
+
+  function v9Scene() {
+    // 小房子（背景排屋）
+    const houses = [
+      [92, 578, 40, 34, '#ffd9a0', '#d8563a', '#7a4a2a'], [150, 566, 34, 46, '#fff2c8', '#3e8fb5', '#c05a2a'], [590, 596, 38, 36, '#ffe1e1', '#b04a3a', '#7a4a2a'],
+      [700, 592, 42, 40, '#d8f0ff', '#3a7a5a', '#c05a2a'], [790, 570, 36, 46, '#fff2c8', '#e0812a', '#7a4a2a'], [860, 586, 40, 36, '#ffe7b0', '#4a7ab0', '#b04a2a'],
+      [960, 576, 36, 44, '#ffd9d0', '#b0563a', '#7a4a2a'], [1120, 582, 42, 38, '#fff2c8', '#3e8f6a', '#c05a2a'], [1190, 566, 36, 50, '#d8f0ff', '#c0503a', '#7a4a2a'],
+      [1234, 590, 34, 32, '#ffe1a0', '#5a7ab0', '#7a4a2a']
+    ];
+    const houseSvg = houses.map(h => {
+      const [x, y, w, hh, b, r, d] = h;
+      const roof = `${x - 6},${y} ${x + w / 2},${y - hh * 0.72} ${x + w + 6},${y}`;
+      return `<g>
+        <rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="3" fill="${b}" stroke="#6b4522" stroke-width="2.5"/>
+        <polygon points="${roof}" fill="${r}" stroke="#4f2c14" stroke-width="2.5" stroke-linejoin="round"/>
+        <rect x="${x + w * 0.16}" y="${y + hh * 0.3}" width="${w * 0.26}" height="${hh * 0.3}" rx="2" fill="#8fe0ff" stroke="#4f2c14" stroke-width="1.8"/>
+        <rect x="${x + w * 0.58}" y="${y + hh * 0.34}" width="${w * 0.26}" height="${hh * 0.62}" rx="2" fill="${d}" stroke="#4f2c14" stroke-width="1.8"/>
+      </g>`;
+    }).join('');
+    // 树
+    const trees = [[60, 606, 22], [212, 600, 20], [330, 592, 18], [560, 604, 20], [748, 606, 20], [936, 602, 22], [1080, 606, 20], [1258, 606, 22]].map(t => {
+      const [x, y, r] = t;
+      return `<g><rect x="${x - 3.5}" y="${y}" width="7" height="${r * 0.8}" rx="3" fill="#8a5a30"/><circle cx="${x}" cy="${y - r * 0.35}" r="${r}" fill="#4bb55a" stroke="#2c7a3c" stroke-width="2.5"/><circle cx="${x - r * 0.35}" cy="${y - r * 0.55}" r="${r * 0.55}" fill="#6fd36a"/></g>`;
+    }).join('');
+    // 摩天轮座舱
+    const cabins = Array.from({ length: 8 }, (_, i) => {
+      const a = (Math.PI * 2 / 8) * i;
+      return `<circle cx="${(Math.cos(a) * 60).toFixed(1)}" cy="${(Math.sin(a) * 60).toFixed(1)}" r="9" fill="${['#ffd23f', '#ff8a5a', '#6fd0ff', '#ff9ecb'][i % 4]}" stroke="#5a3010" stroke-width="2.5"/>`;
+    }).join('');
+    const spokes = Array.from({ length: 8 }, (_, i) => {
+      const a = (Math.PI * 2 / 8) * i;
+      return `<line x1="0" y1="0" x2="${(Math.cos(a) * 60).toFixed(1)}" y2="${(Math.sin(a) * 60).toFixed(1)}" stroke="#fff2d0" stroke-width="3"/>`;
+    }).join('');
+    // 风车叶片
+    const blades = Array.from({ length: 4 }, (_, i) => `<g transform="rotate(${i * 90})"><rect x="-5" y="-74" width="10" height="68" rx="4" fill="#fff4d8" stroke="#6b4522" stroke-width="2.5"/><rect x="-9" y="-76" width="18" height="30" rx="4" fill="#e8603a" stroke="#6b4522" stroke-width="2"/></g>`).join('');
+    // 飘空灯笼
+    const lanterns = [[300, 330, 12, 0], [420, 260, 10, -3], [880, 290, 11, -1.4], [1010, 350, 10, -2.2], [540, 316, 9, -3.6], [1180, 300, 11, -0.8]].map(l => {
+      const [x, y, r, d] = l;
+      return `<g class="v9t-lantern" style="animation-delay:${d}s" transform="translate(${x},${y})"><ellipse rx="${r}" ry="${r * 1.25}" fill="#ff5a3a" stroke="#a02a1a" stroke-width="2"/><rect x="${-r * 0.5}" y="${-r * 1.55}" width="${r}" height="${r * 0.35}" fill="#ffd23f"/><rect x="${-r * 0.5}" y="${r * 1.2}" width="${r}" height="${r * 0.35}" fill="#ffd23f"/><line x1="0" y1="${r * 1.55}" x2="0" y2="${r * 2.4}" stroke="#ffd23f" stroke-width="2"/></g>`;
+    }).join('');
+
+    return `<svg class="v9-scene" viewBox="0 0 1280 720" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="v9sky" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3bb2f2"/><stop offset=".42" stop-color="#8fe4ff"/><stop offset=".68" stop-color="#e6fbff"/><stop offset="1" stop-color="#fff0c8"/>
+        </linearGradient>
+        <linearGradient id="v9hillA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a8e89a"/><stop offset="1" stop-color="#6fd27a"/></linearGradient>
+        <linearGradient id="v9hillB" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7fdb7a"/><stop offset="1" stop-color="#48b45e"/></linearGradient>
+        <linearGradient id="v9sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fe8ff"/><stop offset="1" stop-color="#3fb2e8"/></linearGradient>
+        <radialGradient id="v9globe" cx=".36" cy=".3" r=".8"><stop offset="0" stop-color="#a8ecff"/><stop offset=".6" stop-color="#3aa6e8"/><stop offset="1" stop-color="#1a6fb8"/></radialGradient>
+        <radialGradient id="v9sun" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#fffbe0"/><stop offset=".55" stop-color="#ffe55a"/><stop offset="1" stop-color="#ffb01e"/></radialGradient>
+        <linearGradient id="v9roof" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6a4a"/><stop offset="1" stop-color="#cf3a24"/></linearGradient>
+      </defs>
+      <rect width="1280" height="720" fill="url(#v9sky)"/>
+
+      <!-- 太阳 -->
+      <g transform="translate(1050,112)">
+        <g class="v9t-sunrays">${Array.from({ length: 12 }, (_, i) => `<line x1="0" y1="-62" x2="0" y2="-88" stroke="#ffe36a" stroke-width="7" stroke-linecap="round" transform="rotate(${i * 30})"/>`).join('')}</g>
+        <circle r="52" fill="#fff6a8" opacity=".45"/><circle r="40" fill="url(#v9sun)"/>
+      </g>
+
+      <!-- 云 -->
+      <g class="v9-cloud c1" fill="#ffffff" opacity=".92"><ellipse cx="210" cy="150" rx="76" ry="26"/><ellipse cx="258" cy="132" rx="50" ry="28"/><ellipse cx="164" cy="140" rx="40" ry="20"/></g>
+      <g class="v9-cloud c2" fill="#ffffff" opacity=".82"><ellipse cx="620" cy="96" rx="66" ry="22"/><ellipse cx="662" cy="80" rx="42" ry="24"/><ellipse cx="582" cy="88" rx="34" ry="17"/></g>
+      <g class="v9-cloud c3" fill="#ffffff" opacity=".85"><ellipse cx="880" cy="196" rx="60" ry="20"/><ellipse cx="920" cy="180" rx="40" ry="22"/></g>
+      <g class="v9-cloud c4" fill="#ffffff" opacity=".7"><ellipse cx="420" cy="214" rx="54" ry="18"/><ellipse cx="456" cy="200" rx="34" ry="20"/></g>
+
+      <!-- 小鸟 -->
+      <g class="v9-birds" stroke="#3a2a1a" stroke-width="3" fill="none" stroke-linecap="round">
+        <path class="b1" d="M470 150 q10 -10 20 0 q10 -10 20 0"/><path class="b2" d="M530 180 q8 -8 16 0 q8 -8 16 0"/><path class="b3" d="M440 182 q7 -7 14 0 q7 -7 14 0"/>
+      </g>
+
+      <!-- 小地球 + 绕飞客机 -->
+      <g transform="translate(128,186)">
+        <circle r="70" fill="rgba(255,255,255,.35)"/>
+        <g class="v9t-globe">
+          <circle r="62" fill="url(#v9globe)" stroke="#fff" stroke-width="4"/>
+          <path d="M-46 -28 q20 -16 42 -8 q6 14 -8 22 q-16 4 -24 16 q-14 -4 -10 -30z" fill="#7bd36a"/>
+          <path d="M8 6 q24 -10 40 6 q-4 22 -24 30 q-18 -4 -16 -36z" fill="#7bd36a"/>
+          <path d="M-30 34 q14 -6 22 6 q-8 14 -22 10 q-8 -6 0 -16z" fill="#7bd36a"/>
+          <ellipse rx="62" ry="24" fill="none" stroke="rgba(255,255,255,.55)" stroke-width="2.5"/>
+          <ellipse rx="24" ry="62" fill="none" stroke="rgba(255,255,255,.45)" stroke-width="2.5"/>
+          <ellipse cx="-20" cy="-22" rx="16" ry="10" fill="rgba(255,255,255,.35)" transform="rotate(-25 -20 -22)"/>
+        </g>
+        <g>
+          <animateTransform attributeName="transform" type="rotate" from="0 0 0" to="360 0 0" dur="10s" repeatCount="indefinite"/>
+          <g transform="translate(0,-96)">
+            <path d="M-16 0 q16 -10 32 0 q-16 10 -32 0z" fill="#fff" stroke="#3a6a9a" stroke-width="2.5"/>
+            <path d="M0 -5 l14 -10 l2 10z" fill="#ff6a4a" stroke="#3a6a9a" stroke-width="2"/>
+            <path d="M-12 0 l-12 8 l14 -2z" fill="#ffd23f" stroke="#3a6a9a" stroke-width="2"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- 热气球 -->
+      <g class="v9t-balloon" transform="translate(925,222)">
+        <path d="M0 -46 q40 0 40 36 q0 24 -20 38 h-40 q-20 -14 -20 -38 q0 -36 40 -36z" fill="#ff8a5a" stroke="#7a3a12" stroke-width="3"/>
+        <path d="M-14 -44 q14 26 6 72 h16 q-8 -46 6 -72z" fill="#ffd23f" stroke="#7a3a12" stroke-width="2"/>
+        <line x1="-14" y1="28" x2="-10" y2="44" stroke="#7a3a12" stroke-width="2.5"/><line x1="14" y1="28" x2="10" y2="44" stroke="#7a3a12" stroke-width="2.5"/>
+        <rect x="-12" y="42" width="24" height="16" rx="4" fill="#b06a2e" stroke="#5a3010" stroke-width="2.5"/>
+      </g>
+
+      <!-- 飘空灯笼 -->
+      ${lanterns}
+
+      <!-- 远山 -->
+      <path d="M0 420 Q120 344 250 396 Q360 330 500 398 Q640 348 760 400 Q900 336 1040 396 Q1160 350 1280 402 L1280 520 L0 520 Z" fill="#a4e0c8" opacity=".8"/>
+      <path d="M0 444 Q170 384 330 432 Q480 386 640 438 Q820 392 980 436 Q1130 398 1280 442 L1280 560 L0 560 Z" fill="url(#v9hillA)"/>
+
+      <!-- 海面 / 湖面 -->
+      <path d="M0 452 L1280 452 L1280 486 Q1060 470 840 484 Q560 498 300 482 Q140 474 0 486 Z" fill="url(#v9sea)"/>
+      <g class="v9-wave" stroke="rgba(255,255,255,.8)" stroke-width="3" fill="none" stroke-linecap="round">
+        <path d="M90 466 q14 -6 28 0 q14 6 28 0"/><path d="M560 468 q14 -6 28 0 q14 6 28 0"/><path d="M1080 462 q14 -6 28 0 q14 6 28 0"/>
+      </g>
+      <g class="v9-wave v9-wave2" stroke="rgba(255,255,255,.6)" stroke-width="2.5" fill="none" stroke-linecap="round">
+        <path d="M260 474 q10 -5 20 0 q10 5 20 0"/><path d="M760 470 q10 -5 20 0 q10 5 20 0"/><path d="M1180 472 q10 -5 20 0 q10 5 20 0"/>
+      </g>
+      <g transform="translate(690,466)"><path d="M-22 6 h44 l-8 12 h-28z" fill="#fff8e6" stroke="#7a4a2a" stroke-width="2.5"/><rect x="-2" y="-22" width="4" height="28" fill="#7a4a2a"/><path d="M2 -20 l18 18 h-18z" fill="#ff6a4a" stroke="#7a4a2a" stroke-width="2"/></g>
+
+      <!-- 近山草坡 -->
+      <path d="M0 500 Q160 452 330 486 Q520 444 700 488 Q900 448 1090 488 Q1190 470 1280 490 L1280 720 L0 720 Z" fill="url(#v9hillB)"/>
+      <!-- 小镇地面 -->
+      <path d="M0 560 Q320 530 640 556 Q960 530 1280 560 L1280 720 L0 720 Z" fill="#62c468"/>
+      <path d="M0 596 Q320 572 640 592 Q960 572 1280 596 L1280 720 L0 720 Z" fill="#4fb45c" opacity=".7"/>
+
+      <!-- 后方树与房子 -->
+      ${trees}
+      ${houseSvg}
+
+      <!-- 风车 -->
+      <g transform="translate(252,494)">
+        <path d="M-22 66 L-14 -6 L14 -6 L22 66 Z" fill="#fff0cc" stroke="#6b4522" stroke-width="3"/>
+        <path d="M-20 -6 L0 -34 L20 -6 Z" fill="#d8563a" stroke="#6b4522" stroke-width="3" stroke-linejoin="round"/>
+        <rect x="-7" y="26" width="14" height="22" rx="3" fill="#8a5a30" stroke="#4f2c14" stroke-width="2"/>
+        <g transform="translate(0,-6)">
+          <g>${blades}<animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="11s" repeatCount="indefinite"/></g>
+          <circle r="9" fill="#ffd23f" stroke="#6b4522" stroke-width="3"/>
+        </g>
+      </g>
+
+      <!-- 摩天轮 -->
+      <g transform="translate(1052,470)">
+        <path d="M-34 104 L-10 0 L10 0 L34 104" fill="none" stroke="#7a4a2a" stroke-width="7" stroke-linecap="round"/>
+        <g>
+          <circle r="74" fill="none" stroke="#fff2d0" stroke-width="6"/>
+          <circle r="66" fill="none" stroke="#ff8a5a" stroke-width="5"/>
+          ${spokes}${cabins}
+          <animateTransform attributeName="transform" type="rotate" from="0" to="360" dur="22s" repeatCount="indefinite"/>
+        </g>
+        <circle r="12" fill="#ffd23f" stroke="#6b4522" stroke-width="3"/>
+        <rect x="-22" y="100" width="44" height="10" rx="5" fill="#7a4a2a"/>
+      </g>
+
+      <!-- 中央大餐馆 -->
+      <g transform="translate(640,600)">
+        <ellipse cx="0" cy="56" rx="138" ry="16" fill="rgba(20,70,30,.28)"/>
+        <!-- 烟囱 -->
+        <rect x="52" y="-98" width="24" height="46" rx="4" fill="#b0563a" stroke="#5a2c14" stroke-width="3"/>
+        <rect x="48" y="-104" width="32" height="10" rx="3" fill="#8a3a24" stroke="#5a2c14" stroke-width="3"/>
+        <g class="v9t-smoke" fill="#fff" opacity=".85"><circle class="s1" cx="64" cy="-108" r="8"/><circle class="s2" cx="70" cy="-108" r="10"/></g>
+        <!-- 屋顶 -->
+        <path d="M-112 -18 L0 -74 L112 -18 Z" fill="url(#v9roof)" stroke="#6b2c14" stroke-width="4" stroke-linejoin="round"/>
+        <path d="M-112 -18 L112 -18 L112 -2 L-112 -2 Z" fill="#fff4da" stroke="#6b2c14" stroke-width="3.5"/>
+        <!-- 招牌 -->
+        <rect x="-78" y="-56" width="156" height="30" rx="10" fill="#7a2a14" stroke="#ffd66e" stroke-width="3.5"/>
+        <text x="0" y="-35" text-anchor="middle" font-family="'ZCOOL KuaiLe','PingFang SC',sans-serif" font-size="20" fill="#ffe06a">开遍全球餐馆</text>
+        <circle cx="-100" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/><circle cx="-70" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/><circle cx="-40" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/><circle cx="-10" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/><circle cx="20" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/><circle cx="50" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/><circle cx="80" cy="-8" r="7" fill="#ffe06a" stroke="#6b2c14" stroke-width="2.5"/>
+        <!-- 墙体 -->
+        <rect x="-106" y="-2" width="212" height="62" rx="6" fill="#fff6e2" stroke="#6b2c14" stroke-width="4"/>
+        <!-- 大窗 + 厨师剪影 + 热气 -->
+        <rect x="-84" y="8" width="96" height="38" rx="6" fill="#ffd86a" stroke="#6b2c14" stroke-width="3"/>
+        <circle cx="-58" cy="30" r="9" fill="#fff" stroke="#b0561a" stroke-width="2.5"/>
+        <rect x="-68" y="22" width="20" height="7" rx="3" fill="#fff" stroke="#b0561a" stroke-width="2.5"/>
+        <path d="M-42 46 q0 -18 12 -18 q12 0 12 18z" fill="#c05a2a" stroke="#6b2c14" stroke-width="2.5"/>
+        <g class="v9t-steam" stroke="#fff" stroke-width="3.5" fill="none" stroke-linecap="round" opacity=".9"><path class="s1" d="M-30 4 q-6 -8 0 -14 q6 -6 0 -12"/><path class="s2" d="M-10 4 q-6 -8 0 -14 q6 -6 0 -12"/></g>
+        <!-- 门 -->
+        <rect x="26" y="8" width="46" height="52" rx="6" fill="#b85a2e" stroke="#6b2c14" stroke-width="3.5"/>
+        <rect x="32" y="14" width="34" height="18" rx="4" fill="#ffd86a" stroke="#6b2c14" stroke-width="2.5"/>
+        <circle cx="62" cy="40" r="3.5" fill="#ffe06a" stroke="#6b2c14" stroke-width="1.5"/>
+        <!-- 灯笼 -->
+        <g><line x1="-100" y1="-2" x2="-100" y2="10" stroke="#6b2c14" stroke-width="2"/><ellipse cx="-100" cy="20" rx="9" ry="12" fill="#ff5a3a" stroke="#8a2414" stroke-width="2.5"/><rect x="-5" y="-2" width="10" height="6" fill="#ffd23f"/></g>
+        <g><line x1="100" y1="-2" x2="100" y2="10" stroke="#6b2c14" stroke-width="2"/><ellipse cx="100" cy="20" rx="9" ry="12" fill="#ff5a3a" stroke="#8a2414" stroke-width="2.5"/><rect x="-5" y="-2" width="10" height="6" fill="#ffd23f"/></g>
+        <!-- 花坛 -->
+        <ellipse cx="-96" cy="58" rx="22" ry="7" fill="#3a8a4a"/><circle cx="-104" cy="54" r="5" fill="#ff9ecb"/><circle cx="-92" cy="52" r="5" fill="#ffd23f"/><circle cx="-84" cy="55" r="4" fill="#ff6a4a"/>
+        <ellipse cx="96" cy="58" rx="22" ry="7" fill="#3a8a4a"/><circle cx="88" cy="54" r="5" fill="#6fd0ff"/><circle cx="100" cy="52" r="5" fill="#ff9ecb"/><circle cx="108" cy="55" r="4" fill="#ffd23f"/>
+      </g>
+
+      <!-- 小镇主干道 -->
+      <path d="M0 666 Q320 640 640 658 Q960 642 1280 664 L1280 700 L0 700 Z" fill="#ffe4b0" opacity=".9"/>
+      <!-- 铁轨 + 小火车 -->
+      <g stroke="#7a5a3a" stroke-width="4"><line x1="0" y1="692" x2="1280" y2="692"/><line x1="0" y1="704" x2="1280" y2="704"/></g>
+      <g stroke="#5a3a1e" stroke-width="7" opacity=".65">${Array.from({ length: 24 }, (_, i) => `<line x1="${i * 56}" y1="686" x2="${i * 56}" y2="710"/>`).join('')}</g>
+      <g class="v9t-train">
+        <g transform="translate(0,684)">
+          <rect x="0" y="-26" width="58" height="30" rx="7" fill="#e0503a" stroke="#5a2414" stroke-width="3"/>
+          <rect x="30" y="-38" width="22" height="16" rx="4" fill="#ffd23f" stroke="#5a2414" stroke-width="3"/>
+          <rect x="46" y="-54" width="10" height="18" rx="3" fill="#7a4a2a" stroke="#5a2414" stroke-width="2.5"/>
+          <circle cx="14" cy="6" r="8" fill="#3a2a1a" stroke="#ffe06a" stroke-width="3"/><circle cx="44" cy="6" r="8" fill="#3a2a1a" stroke="#ffe06a" stroke-width="3"/>
+          <rect x="64" y="-24" width="46" height="26" rx="6" fill="#ffd23f" stroke="#5a2414" stroke-width="3"/>
+          <rect x="70" y="-18" width="14" height="12" rx="3" fill="#8fe0ff"/><rect x="88" y="-18" width="14" height="12" rx="3" fill="#8fe0ff"/>
+          <circle cx="76" cy="6" r="6" fill="#3a2a1a"/><circle cx="98" cy="6" r="6" fill="#3a2a1a"/>
+          <rect x="114" y="-24" width="46" height="26" rx="6" fill="#6fc8f2" stroke="#5a2414" stroke-width="3"/>
+          <rect x="120" y="-18" width="14" height="12" rx="3" fill="#fff6da"/><rect x="138" y="-18" width="14" height="12" rx="3" fill="#fff6da"/>
+          <circle cx="126" cy="6" r="6" fill="#3a2a1a"/><circle cx="148" cy="6" r="6" fill="#3a2a1a"/>
+          <rect x="164" y="-24" width="46" height="26" rx="6" fill="#ffa66a" stroke="#5a2414" stroke-width="3"/>
+          <rect x="170" y="-18" width="14" height="12" rx="3" fill="#fff6da"/><rect x="188" y="-18" width="14" height="12" rx="3" fill="#fff6da"/>
+          <circle cx="176" cy="6" r="6" fill="#3a2a1a"/><circle cx="198" cy="6" r="6" fill="#3a2a1a"/>
+        </g>
+      </g>
+      <!-- 前景草坡 -->
+      <path d="M0 714 Q200 696 420 712 Q640 700 860 714 Q1080 698 1280 712 L1280 720 L0 720 Z" fill="#2f9a4a"/>
+      <g fill="#ffd23f"><circle cx="70" cy="712" r="4"/><circle cx="110" cy="718" r="3.5"/><circle cx="1150" cy="710" r="4"/><circle cx="1210" cy="716" r="3.5"/></g>
+      <g fill="#ff8fb0"><circle cx="160" cy="716" r="3.5"/><circle cx="1090" cy="716" r="3.5"/></g>
+    </svg>`;
+  }
+
+  window.titleHtml = function () {
+    const city = getCity(P.currentCity || START_CITY);
+    const logo = '开遍全球餐馆';
+    const primary = hadSave ? '继续经营' : '开始游戏';
+    return `<main class="v2-title v8-title v9-title">
+      <div class="v9-scene-wrap">${v9Scene()}</div>
+      <div class="v2-title-shade v9-shade"></div>
+      <div class="v2-title-head">
+        <div class="logo-3d" aria-label="${logo}">
+          <span class="logo-back" aria-hidden="true">${logo}</span>
+          <span class="logo-front" aria-hidden="true">${logo}</span>
+        </div>
+        <div class="v2-logo-ribbon"><span>环球美食经营</span><i>✦</i><span>一灶烟火 · 百城风味</span></div>
+      </div>
+      <div class="v2-title-foot v8-title-menu">
+        <button class="v2-btn v2-btn-gold v2-btn-huge v2-btn-start" data-action="start">
+          <span class="vbs-ico">🍳</span><span>${primary}</span><i class="v2-shine"></i>
+        </button>
+        <div class="v8-menu-row">
+          <button class="v2-btn v2-btn-blue v8-menu-btn" data-action="open-settings"><span class="v8-mb-ico">⚙️</span><span>设置</span></button>
+          <button class="v2-btn v2-btn-red v8-menu-btn" data-action="exit-game"><span class="v8-mb-ico">🚪</span><span>退出游戏</span></button>
+        </div>
+        <div class="v2-save-tip">${hadSave
+          ? `掌柜存档 · 上次停在 <b>${city.name}</b> · 小镇 Lv.${t9LvInfo(P.t9 && P.t9.xp || 0).lv} · 盘缠 ￥${P.coins}`
+          : '从曼谷街角出发：种地做货 · 街坊订单 · 火车 · 机场 · 飞上云端厨房'}</div>
+      </div>
+      <div class="v2-title-corner">
+        <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
+        <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
+      </div>
+      <div class="v2-ver">v9.0 · 环球小镇 · 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+    </main>`;
+  };
+
+  // 脚本加载完成后，用 v9 动态主界面重新渲染标题页
+  try { if (typeof ui !== 'undefined' && ui.view === 'title') { renderAll(); } } catch (e) { console.warn('[Title9]', e); }
+})();
