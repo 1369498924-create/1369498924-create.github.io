@@ -4983,6 +4983,50 @@ img.av-svg { object-fit: contain; pointer-events: none; -webkit-user-drag: none;
 .a9-seat.vip .a9-who b { display: flex; align-items: center; gap: 3px; }
 .a9-who b .a9-nm { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
+/* v9.7 · 云端厨房：机上烤箱（主食加热 → 热好取出 → 烤糊倒掉） */
+.a9-oven { display:flex; align-items:center; gap:5px; margin: 2px 0 5px; }
+.a9-oven-lb { font-family: var(--font-game); font-size: 12.5px; color:#a1401f; white-space: nowrap; flex:none; }
+.a9-oslot { flex:1 1 0; min-width:0; height:42px; border-radius:10px; border:2px solid #cf9a5a; background:#fff6e2; display:flex; align-items:center; gap:4px; padding:2px 6px 4px; position:relative; overflow:hidden; cursor:pointer; text-align:left; font:inherit; transition: transform .1s, box-shadow .15s, border-color .15s; }
+.a9-oslot:hover { transform: translateY(-1px); }
+.a9-oslot:active { transform: translateY(1px) scale(.98); }
+.a9-oslot.empty { justify-content:center; gap:4px; border-style:dashed; border-color:#d8b98a; background:#fffaf0; color:#b18a5c; cursor:default; }
+.a9-oslot.empty i { font-style:normal; font-size:14px; font-weight:900; }
+.a9-oslot.empty small { font-size:10.5px; font-weight:800; }
+.a9-oart { width:30px; height:30px; flex:none; display:inline-flex; align-items:center; justify-content:center; }
+.a9-oart svg, .a9-oart img { width:100%; height:100%; object-fit:contain; display:block; }
+.a9-oinfo { min-width:0; display:flex; flex-direction:column; line-height:1.15; }
+.a9-oinfo b { font-family: var(--font-game); font-weight:400; font-size:11.5px; color:#5d3414; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.a9-oinfo small { font-size:10px; font-weight:800; color:#9a6a35; white-space:nowrap; }
+.a9-obar { position:absolute; left:0; bottom:0; height:4px; width:100%; background:#ff9a3c; transition: width .1s linear; }
+.a9-oslot.heat { background: linear-gradient(180deg,#fff3d6,#ffe2ad); border-color:#e08a2a; }
+.a9-oslot.heat .a9-obar { background: linear-gradient(90deg,#ff9a3c,#ffc23c); }
+.a9-oslot.ready { background: linear-gradient(180deg,#eaffe6,#c9f6bd); border-color:#3fae4a; box-shadow: 0 0 0 3px rgba(111,211,106,.28); animation: a9OvenReady 1s ease-in-out infinite; }
+.a9-oslot.ready .a9-oinfo small { color:#1f7a2c; }
+.a9-oslot.ready .a9-obar { background:#3fae4a; }
+.a9-oslot.burned { background: linear-gradient(180deg,#5a5148,#3a332d); border-color:#2a241f; }
+.a9-oslot.burned .a9-oinfo b { color:#f0d9b8; }
+.a9-oslot.burned .a9-oinfo small { color:#ff9a7a; }
+.a9-oslot.burned .a9-oart { filter: grayscale(1) brightness(.55); }
+.a9-oslot.burned .a9-obar { background:#ff5a3c; }
+@keyframes a9OvenReady { 0%,100% { box-shadow: 0 0 0 3px rgba(111,211,106,.25); } 50% { box-shadow: 0 0 0 6px rgba(111,211,106,.5); } }
+.a9-rextras .a9-roven { font-style:normal; font-size:12px; font-weight:800; color:#9a4a12; background:#ffe9c4; border-radius:99px; padding:2px 9px; }
+.a9-rextras .a9-rburn { font-style:normal; font-size:12px; font-weight:800; color:#b3261e; background:#ffe3de; border-radius:99px; padding:2px 9px; }
+@media (max-width: 980px), (max-height: 500px) {
+  .a9-oven { gap: 4px; margin: 1px 0 3px; }
+  .a9-oven-lb { font-size: 11px; }
+  .a9-oslot { height: 34px; padding: 1px 4px 3px; border-radius: 8px; gap: 3px; border-width: 1.5px; }
+  .a9-oart { width: 24px; height: 24px; }
+  .a9-oinfo b { font-size: 10px; }
+  .a9-oinfo small { font-size: 9px; }
+  .a9-obar { height: 3px; }
+}
+@media (max-height: 400px) {
+  .a9-oslot { height: 30px; }
+  .a9-oart { width: 20px; height: 20px; }
+  .a9-oinfo b { font-size: 9.5px; }
+  .a9-oinfo small { font-size: 8.5px; }
+}
+
 #bootSplash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 32%,#2b9ce0,#12508f 72%);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .4s ease}
 #bootSplash.gone{opacity:0;pointer-events:none}
 #bootSplash .bs-wok{font-size:58px;animation:bsSpin 1.6s ease-in-out infinite}
