@@ -10,7 +10,7 @@
 			<key>PayloadIdentifier</key>
 			<string>com.kaibian.canguan.webclip</string>
 			<key>PayloadUUID</key>
-			<string>CA7BD72D-7CCA-48AD-8374-8F08F59A2404</string>
+			<string>34667088-E4B0-4558-BCF4-A71A4EC00300</string>
 			<key>PayloadVersion</key>
 			<integer>1</integer>
 			<key>PayloadDisplayName</key>
@@ -744,7 +744,7 @@
 	<key>PayloadType</key>
 	<string>Configuration</string>
 	<key>PayloadUUID</key>
-	<string>995EE9AE-DB6D-4C32-9100-5263935E353C</string>
+	<string>A3B676FD-2B48-4036-A3E5-733299F9DCDD</string>
 	<key>PayloadVersion</key>
 	<integer>1</integer>
 	<key>PayloadRemovalDisallowed</key>
