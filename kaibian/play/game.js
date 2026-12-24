@@ -5693,7 +5693,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.4</span>
+      <span class="v2m-kicker">掌柜手册 · v9.5</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5703,7 +5703,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e05a9a">🌍</span><b>8 · 开新城（环球航线）</b><p>点底部「环球」→ 选下一座城市 → 付盘缠开城：地球转一圈飞到新城，展示当地地标与招牌小吃，进店就有新的原料、作坊、加工品和菜式。8 城：曼谷 → 东京 → 开罗 → 巴黎 → 罗马 → 墨西哥城 → 悉尼 → 纽约。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#c22a1c">🏮</span><b>9 · 庙会夜市（限时活动）</b><p>每 45 分钟（开 20 分钟、歇 25 分钟）小镇会开办一场「庙会夜市」：活动期间街坊单 / 贵客单盘缠 +50%、作坊制作速度 ×2、<b>3D 后厨堂食与云端航班餐费 +20%</b>；小镇上空灯笼升起，顶部倒计时条写明三项加成，后厨 HUD 挂出「🏮 庙会夜市 +20%」，3D 厨房的灶台上方也会真的挂起两盏红灯笼、亮起暖光，客舱 HUD 写明「餐费 +20%」。节庆里交订单、进后厨掌勺还能拿「赶集达人」「夜市掌勺」两枚成就。</p></div>
@@ -9101,7 +9101,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.4</span>
+      <span class="v2m-kicker">掌柜手册 · v9.5</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9111,7 +9111,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e05a9a">🌍</span><b>8 · 开新城（环球航线）</b><p>点底部「环球」→ 选下一座城市 → 付盘缠开城：地球转一圈飞到新城，展示当地地标与招牌小吃，进店就有新的原料、作坊、加工品和菜式。8 城：曼谷 → 东京 → 开罗 → 巴黎 → 罗马 → 墨西哥城 → 悉尼 → 纽约。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#c22a1c">🏮</span><b>9 · 庙会夜市（限时活动）</b><p>每 45 分钟（开 20 分钟、歇 25 分钟）小镇会开办一场「庙会夜市」：活动期间街坊单 / 贵客单盘缠 +50%、作坊制作速度 ×2、<b>3D 后厨堂食与云端航班餐费 +20%</b>；小镇上空灯笼升起，顶部倒计时条写明三项加成，后厨 HUD 挂出「🏮 庙会夜市 +20%」，3D 厨房的灶台上方也会真的挂起两盏红灯笼、亮起暖光，客舱 HUD 写明「餐费 +20%」。节庆里交订单、进后厨掌勺还能拿「赶集达人」「夜市掌勺」两枚成就。</p></div>
@@ -12995,6 +12995,10 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
   const DRINKS = [{ emoji: '🍵', name: '热茶' }, { emoji: '🧃', name: '鲜果汁' }, { emoji: '☕', name: '咖啡' }];
   const TOTAL_PAX = 12;
   const FLIGHT_SEC = 84;
+  // v9.5 云端厨房：气流颠簸 + 头等舱贵宾
+  const TURB = { firstMin: 15, firstSpan: 8, gapMin: 13, gapSpan: 8, warn: 1.6, dur: 4.4, vipChance: 0.24 };
+  const A9_VIP_SAY = ['头等舱的客人，麻烦来两份主食～', '两份主食各来一份，谢谢！', '本趟头等舱，想吃双份招牌', '请给我两份主食，饮品配菜照常'];
+  const A9_VIP_GOT = '✓ 头等舱两份主食齐了，谢谢款待！';
 
   const Air9 = window.Air9 = { state: null, _timer: 0, _last: 0 };
 
@@ -13028,7 +13032,10 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
       served: 0, missed: 0, earn: 0, festEarn: 0, combo: 0, comboMax: 0, timeTotal: FLIGHT_SEC, timeLeft: FLIGHT_SEC,
       counter: [], seats: [null, null, null, null, null, null], spawnCd: 0.5, ids: 0, lastCid: null,
       patBase: 20 * (1 + 0.10 * (up.charm || 0)) / Math.max(0.5, 1 - 0.08 * (up.oven || 0)),
-      cap: 3 + (up.cart || 0), tipMul: 1 + 0.12 * (up.tip || 0), lv, cv: 0, result: null
+      cap: 3 + (up.cart || 0), tipMul: 1 + 0.12 * (up.tip || 0), lv, cv: 0, result: null,
+      vip: 0, vipServed: 0, turbHeld: 0, turbHit: 0,
+      turbNext: FLIGHT_SEC - (TURB.firstMin + Math.random() * TURB.firstSpan),
+      turb: { phase: 'idle', left: 0, held: false, key: 0 }
     };
     Air9.state = s; Air9._last = Date.now();
     // 头三位旅客已在座上
@@ -13066,6 +13073,8 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
       p.patLeft -= dt;
       if (p.patLeft <= 0) { p.patLeft = 0; passengerAngry(s, i); }
     }
+    // v9.5 气流颠簸调度
+    updateTurb(s, dt);
     if (s.timeLeft <= 0) { s.timeLeft = 0; endRun('landed'); return; }
     if (s.spawned >= s.total && s.seats.every(p => !p || p.state === 'done')) { endRun('alldone'); return; }
     tickDom();
@@ -13075,13 +13084,79 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
     let c, guard = 0;
     do { c = s.pool[rnd(s.pool.length)]; guard++; } while (s.pool.length > 1 && c.id === s.lastCid && guard < 20);
     s.lastCid = c.id;
-    const patMax = s.patBase * (first ? 1.08 : (0.88 + Math.random() * 0.24));
+    // v9.5 头等舱贵宾：约四分之一的旅客坐头等舱，要两份主食、餐费双倍、耐心 +45%
+    const vip = Math.random() < TURB.vipChance;
+    const basePat = s.patBase * (first ? 1.08 : (0.88 + Math.random() * 0.24));
+    const patMax = basePat * (vip ? 1.45 : 1);
     const p = {
       id: ++s.ids, cid: c.id, main: rnd(s.dishes.length), side: rnd(SIDES.length), drink: rnd(DRINKS.length),
-      got: { main: false, side: false, drink: false }, patMax, patLeft: patMax, state: 'wait', say: A9_SAY[rnd(A9_SAY.length)]
+      vip, main2: vip ? rnd(s.dishes.length) : -1,
+      got: { main: false, main2: false, side: false, drink: false }, patMax, patLeft: patMax, state: 'wait',
+      say: vip ? A9_VIP_SAY[rnd(A9_VIP_SAY.length)] : A9_SAY[rnd(A9_SAY.length)]
     };
     s.seats[idx] = p; s.spawned++;
+    if (vip) { s.vip++; if (!first) safeToast(`👑 头等舱贵宾 ${T9.cust(c.id).name} 登机啦：要两份主食（餐费双倍）`, 'gold'); }
     renderSeats();
+  }
+
+  /* ============================================================
+     v9.5 气流颠簸：预警 → 摇晃；点「扶稳餐车」稳住有奖，没扶稳滑落一份餐 / 清空连击
+     ============================================================ */
+  function updateTurb(s, dt) {
+    const tb = s.turb;
+    if (tb.phase === 'idle') {
+      if (s.timeLeft > 14 && s.timeLeft <= s.turbNext) startTurb(s);
+      return;
+    }
+    tb.left -= dt;
+    if (tb.phase === 'warn' && tb.left <= 0) {
+      tb.phase = 'shake'; tb.left = TURB.dur;
+      safeSfx('whoosh');
+      const r = byId('a9Root'); if (r) r.classList.add('a9-turb');
+      const btn = byId('a9TurbBtn'); if (btn) btn.classList.add('show');
+    } else if (tb.phase === 'shake' && tb.left <= 0) {
+      endTurb(s);
+    }
+  }
+  function startTurb(s) {
+    const tb = s.turb;
+    tb.phase = 'warn'; tb.left = TURB.warn; tb.held = false; tb.key++;
+    safeToast('⚡ 前方气流颠簸 · 快扶稳餐车！', '');
+    const r = byId('a9Root'); if (r) r.classList.add('a9-turb-warn');
+    const btn = byId('a9TurbBtn'); if (btn) { btn.classList.add('show'); btn.classList.remove('held'); btn.disabled = false; }
+  }
+  function holdTurb() {
+    const s = Air9.state; if (!s || s.phase !== 'play' || s.paused) return;
+    const tb = s.turb; if (tb.phase === 'idle' || tb.held) return;
+    tb.held = true;
+    const btn = byId('a9TurbBtn'); if (btn) { btn.classList.add('held'); btn.disabled = true; }
+    const r = byId('a9Root'); if (r) r.classList.add('a9-held');
+    safeSfx('click');
+    const tx = byId('a9TurbTxt'); if (tx) tx.textContent = '已扶稳！稳住餐车…';
+  }
+  function endTurb(s) {
+    const tb = s.turb, held = tb.held;
+    tb.phase = 'idle'; tb.left = 0;
+    s.turbNext = s.timeLeft - (TURB.gapMin + Math.random() * TURB.gapSpan);
+    const r = byId('a9Root'); if (r) r.classList.remove('a9-turb', 'a9-turb-warn', 'a9-held');
+    const btn = byId('a9TurbBtn'); if (btn) { btn.classList.remove('show', 'held'); btn.disabled = false; }
+    let festMul = 1; try { if (typeof T9 !== 'undefined' && T9.airMult) festMul = T9.airMult(); } catch (e) { festMul = 1; }
+    if (held) {
+      s.turbHeld++; s.combo++; s.comboMax = Math.max(s.comboMax, s.combo);
+      const pay0 = (6 + s.lv * 0.8) * s.tipMul, pay = Math.round(pay0 * festMul);
+      s.earn += pay; s.festEarn = (s.festEarn || 0) + (pay - Math.round(pay0));
+      safeSfx('perfect'); safeToast(`🙌 稳稳扶住餐车！客舱平安 +¥${pay}（连击 ×${s.combo}）`, 'gold');
+    } else {
+      s.turbHit++;
+      if (s.counter.length) {
+        const i = rnd(s.counter.length); s.counter.splice(i, 1)[0]; s.cv++;
+        renderCounter();
+        safeSfx('bad'); safeToast('😵 没扶稳！一份餐从餐车上滑落了……', '');
+      } else {
+        s.combo = 0; safeSfx('bad'); safeToast('😵 颠簸太猛，餐车晃了一下，连击清零', '');
+      }
+    }
+    s.cv++; tickDom();
   }
 
   /* ============================================================
@@ -13108,7 +13183,10 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
     const matched = [];
     for (let i = 0; i < s.counter.length;) {
       const it = s.counter[i]; let hit = false;
-      if (it.type === 'dish' && !p.got.main && it.idx === p.main) { p.got.main = true; hit = true; }
+      if (it.type === 'dish') {
+        if (!p.got.main && it.idx === p.main) { p.got.main = true; hit = true; }
+        else if (p.vip && !p.got.main2 && it.idx === p.main2) { p.got.main2 = true; hit = true; }
+      }
       else if (it.type === 'side' && !p.got.side && it.idx === p.side) { p.got.side = true; hit = true; }
       else if (it.type === 'drink' && !p.got.drink && it.idx === p.drink) { p.got.drink = true; hit = true; }
       if (hit) matched.push(s.counter.splice(i, 1)[0]); else i++;
@@ -13119,6 +13197,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
       const dishName = getDish(s.dishes[p.main]).name;
       const lack = [];
       if (!p.got.main) lack.push('主食' + dishName);
+      if (p.vip && !p.got.main2) lack.push('头等舱第二份主食' + getDish(s.dishes[p.main2]).name);
       if (!p.got.side) lack.push('配菜' + SIDES[p.side].name);
       if (!p.got.drink) lack.push('饮品' + DRINKS[p.drink].name);
       safeToast(`✋ ${c.name} 没点餐车上的东西，还差：${lack.join('、')}`, '');
@@ -13127,16 +13206,18 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
     s.combo++; s.comboMax = Math.max(s.comboMax, s.combo);
     // v9.4 三线齐庆：庙会夜市开张期间，云端厨房的每一笔餐费与三样齐奖励再 +20%
     let festMul = 1; try { if (typeof T9 !== 'undefined' && T9.airMult) festMul = T9.airMult(); } catch (e) { festMul = 1; }
-    const pay0 = matched.reduce((sum, it) => sum + 4 + s.lv * 0.6 + Math.min(6, s.combo * 0.35), 0) * s.tipMul;
+    const vipMul = p.vip ? 2 : 1; // v9.5 头等舱贵宾：餐费与小费双倍
+    const pay0 = matched.reduce((sum, it) => sum + 4 + s.lv * 0.6 + Math.min(6, s.combo * 0.35), 0) * s.tipMul * vipMul;
     const pay = Math.round(pay0 * festMul);
     s.earn += pay; s.festEarn = (s.festEarn || 0) + (pay - Math.round(pay0));
     p.patLeft = Math.min(p.patMax, p.patLeft + 1.8);
-    const done = p.got.main && p.got.side && p.got.drink;
+    const done = p.got.main && p.got.side && p.got.drink && (!p.vip || p.got.main2);
     if (done) {
-      const bonus0 = (10 + Math.min(24, s.combo * 1.2)) * s.tipMul;
+      const bonus0 = (10 + Math.min(24, s.combo * 1.2)) * s.tipMul * vipMul;
       const bonus = Math.round(bonus0 * festMul);
       s.earn += bonus; s.festEarn = (s.festEarn || 0) + (bonus - Math.round(bonus0)); s.served++; p.state = 'done';
-      safeSfx('perfect'); safeToast(`😋 ${c.name} 三样齐啦！+¥${pay + bonus}（连击 ×${s.combo}）`, 'gold');
+      if (p.vip) s.vipServed = (s.vipServed || 0) + 1;
+      safeSfx('perfect'); safeToast(p.vip ? `👑 头等舱 ${c.name} 两份主食齐啦！+¥${pay + bonus}（贵宾双倍 · 连击 ×${s.combo}）` : `😋 ${c.name} 三样齐啦！+¥${pay + bonus}（连击 ×${s.combo}）`, 'gold');
       const snap = s; setTimeout(function () {
         if (Air9.state !== snap) return;
         const k = snap.seats.indexOf(p); if (k >= 0) { snap.seats[k] = null; if (snap.phase === 'play' && byId('a9Cabin')) renderSeats(); }
@@ -13202,19 +13283,20 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
       const patPct = Math.round(Math.min(1, Math.max(0, p.patLeft / p.patMax)) * 100);
       const patCls = patPct <= 25 ? 'low' : patPct <= 55 ? 'warn' : 'ok';
       const can = p.state === 'wait';
-      out += `<div class="a9-seat ${p.state} ${can ? 'can' : ''}" ${can ? `data-air="serve" data-seat="${i}"` : ''} data-seat="${i}">
+      out += `<div class="a9-seat ${p.state} ${p.vip ? 'vip' : ''} ${can ? 'can' : ''}" ${can ? `data-air="serve" data-seat="${i}"` : ''} data-seat="${i}">
         <div class="a9-seat-top">
           <span class="t9-av a9-av">${avatarSvg(c)}</span>
-          <div class="a9-who"><b>${esc(c.name)}</b><small>${esc(c.tag || c.trait || '旅客')}</small></div>
+          <div class="a9-who"><b>${p.vip ? '<span class="a9-vipb">👑 头等舱</span><span class="a9-nm">' + esc(c.name) + '</span>' : esc(c.name)}</b><small>${esc(c.tag || c.trait || '旅客')}</small></div>
           <em class="a9-mood">${p.state === 'done' ? '😋' : p.state === 'angry' ? '😤' : '🙂'}</em>
         </div>
         <div class="a9-say">“${esc(p.say)}”</div>
         <div class="a9-want">
           <span class="a9-need dish ${p.got.main ? 'got' : ''}" data-nm="main" data-ni="${i}">${dishCard(d.id)}<em>${esc(d.name)}</em><i class="a9-tick">✓</i></span>
+          ${p.vip ? `<span class="a9-need dish vip2 ${p.got.main2 ? 'got' : ''}" data-nm="main2" data-ni="${i}">${dishCard(getDish(s.dishes[p.main2]).id)}<em>${esc(getDish(s.dishes[p.main2]).name)}</em><i class="a9-tick">✓</i></span>` : ''}
           <span class="a9-need side ${p.got.side ? 'got' : ''}" data-nm="side" data-ni="${i}"><span class="a9-nemo">${SIDES[p.side].emoji}</span><em>${SIDES[p.side].name}</em><i class="a9-tick">✓</i></span>
           <span class="a9-need drink ${p.got.drink ? 'got' : ''}" data-nm="drink" data-ni="${i}"><span class="a9-nemo">${DRINKS[p.drink].emoji}</span><em>${DRINKS[p.drink].name}</em><i class="a9-tick">✓</i></span>
         </div>
-        ${can ? `<div class="a9-pat ${patCls}" data-pat="${i}"><i style="width:${patPct}%"></i></div>` : `<div class="a9-stamp">${p.state === 'done' ? '✓ 三样齐，用餐愉快！' : '等太久，起身走了…'}</div>`}
+        ${can ? `<div class="a9-pat ${patCls}" data-pat="${i}"><i style="width:${patPct}%"></i></div>` : `<div class="a9-stamp">${p.state === 'done' ? (p.vip ? A9_VIP_GOT : '✓ 三样齐，用餐愉快！') : '等太久，起身走了…'}</div>`}
       </div>`;
     }
     return out;
@@ -13236,7 +13318,18 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
       const p = s.seats[i]; if (!p || p.state !== 'wait') continue;
       const pat = document.querySelector(`.a9-pat[data-pat="${i}"]`);
       if (pat) { const pct = Math.min(1, Math.max(0, p.patLeft / p.patMax)); pat.firstElementChild.style.width = (pct * 100) + '%'; pat.classList.toggle('low', pct <= 0.25); pat.classList.toggle('warn', pct > 0.25 && pct <= 0.55); pat.classList.toggle('ok', pct > 0.55); }
-      ['main', 'side', 'drink'].forEach(k => { const n = document.querySelector(`.a9-need[data-nm="${k}"][data-ni="${i}"]`); if (n) n.classList.toggle('got', !!p.got[k]); });
+      ['main', 'main2', 'side', 'drink'].forEach(k => { const n = document.querySelector(`.a9-need[data-nm="${k}"][data-ni="${i}"]`); if (n) n.classList.toggle('got', !!p.got[k]); });
+    }
+    // v9.5 气流颠簸 HUD
+    const th = byId('a9TurbHeld'); if (th) th.textContent = s.turbHeld || 0;
+    const tb0 = byId('a9TurbBanner');
+    if (tb0) {
+      const tb = s.turb, on = tb.phase !== 'idle';
+      tb0.classList.toggle('show', on); tb0.classList.toggle('warn', tb.phase === 'warn'); tb0.classList.toggle('held', !!tb.held);
+      const tx = byId('a9TurbTxt');
+      if (tx && on) tx.textContent = tb.held ? '已扶稳！稳住餐车…' : (tb.phase === 'warn' ? '⚡ 前方气流颠簸 · 快扶稳餐车！' : '⚡ 正在颠簸 · 点「扶稳餐车」！');
+      const btn = byId('a9TurbBtn');
+      if (btn) { btn.classList.toggle('show', on); btn.classList.toggle('held', !!tb.held); btn.disabled = !!tb.held; }
     }
   }
 
@@ -13294,8 +13387,11 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
           <span class="a9-hcoin">💰 <b id="a9Coins">0</b></span>
           <span class="a9-hcombo" id="a9HCombo">🔥 连击 <b id="a9Combo">×0</b></span>
           <span class="a9-hserved">😋 <b id="a9Served">0/${s.total}</b></span>
+          <span class="a9-hturb">🙌 <b id="a9TurbHeld">0</b></span>
         </div>
       </header>
+      <div class="a9-turb-banner" id="a9TurbBanner" aria-live="polite"><span id="a9TurbTxt">⚡ 前方气流颠簸 · 快扶稳餐车！</span></div>
+      <button type="button" class="a9-turb-btn" id="a9TurbBtn" data-air="hold">🙌 扶稳餐车</button>
       <section class="a9-body">
         <div class="a9-galley">
           <div class="a9-station a9-main">
@@ -13313,7 +13409,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
           </div>
         </div>
         <div class="a9-cabin-wrap">
-          <div class="a9-cabin-head"><span>🪟 客舱 · 点旅客上餐（三样齐自动结单）</span><small>${s.total - s.spawned > 0 ? '还有 ' + (s.total - s.spawned) + ' 位旅客等待入座' : '全部旅客已入座'}</small></div>
+          <div class="a9-cabin-head"><span>🪟 客舱 · 点旅客上餐（三样齐自动结单）</span><small>${s.total - s.spawned > 0 ? '还有 ' + (s.total - s.spawned) + ' 位等待入座' : '全部入座'} · 👑 贵宾两份主食 · ⚡ 颠簸点扶稳</small></div>
           <div class="a9-cabin" id="a9Cabin">${seatsHtml()}</div>
         </div>
       </section>
@@ -13334,6 +13430,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
     if (r.animal) got.push(`<div class="a9-got ${r.animal.dup ? 'dup' : ''}"><span>${r.animal.emoji}</span><div><b>${r.animal.dup ? '遇见了老朋友 · ' + r.animal.name : '新伙伴入住动物园 · ' + r.animal.name}</b><small>${r.animal.dup ? '重复的动物折算成 ' + r.animal.bonus + ' 盘缠放进你的行囊。' : '它在你的小镇动物园安家了，每分钟帮你赚 3 枚门票！'}</small></div></div>`);
     if (r.artifact) got.push(`<div class="a9-got ${r.artifact.dup ? 'dup' : ''} art"><span>${r.artifact.emoji}</span><div><b>${r.artifact.dup ? '又一件藏品 · ' + r.artifact.name : '博物馆新藏品 · ' + r.artifact.name}</b><small>${r.artifact.dup ? '重复的文物折算成 ' + r.artifact.bonus + ' 盘缠。' : '已收入本城博物馆，所有街坊订单永久 +2% 盘缠！'}</small></div></div>`);
     const gradeTxt = r.stars === 3 ? '空厨之星！' : r.stars === 2 ? '稳稳当当！' : '还得再练练～';
+    const extrasHtml = (r.vipServed || r.turbHeld || r.turbHit) ? `<div class="a9-rextras">${r.vipServed ? `<em class="a9-rvip">👑 头等舱贵宾 ${r.vipServed} 位 · 双倍餐费</em>` : ''}${(r.turbHeld || r.turbHit) ? `<em class="a9-rturb">🙌 气流扶稳 ${r.turbHeld} 次${r.turbHit ? ` · 滑落 ${r.turbHit} 次` : ''}</em>` : ''}</div>` : '';
     return `<main class="a9-root a9-result" id="a9Root">
       <div class="a9-sky" aria-hidden="true"><span class="a9-cl c1"></span><span class="a9-cl c2"></span><span class="a9-wing"></span></div>
       <div class="a9-rcard">
@@ -13345,6 +13442,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
           <div><small>最高连击</small><b>×${r.comboMax}</b></div>
           <div><small>服务旅客</small><b>${r.served}/${r.total}</b></div>
         </div>
+        ${extrasHtml}
         <div class="a9-rrew"><h4>🎁 航班结算</h4><div class="a9-rrewline"><span class="a9-rcoin">+¥${r.coins}</span><span class="a9-rxp">+${r.xp} 经验</span>${matChips}</div>${got.join('')}</div>
         <div class="a9-rbtns">
           <button type="button" class="t9-btn t9-btn-gold t9-btn-big" data-air="again">🛫 再飞一班</button>
@@ -13386,10 +13484,10 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
     T9.addCoins(coins); T9.addXp(xp);
     const gotKeys = T9.addMats(mats); const matsN = {}; gotKeys.forEach(str => { const parts = String(str).split('×'); matsN[parts[0]] = Number(parts[1]) || (mats[parts[0]] || 1); });
     const pl = root.plane; pl.flights = (pl.flights || 0) + 1; pl.lastDest = s.destId;
-    const score = served * 100 + s.comboMax * 14 - missed * 40 + (early ? 60 : 0);
+    const score = served * 100 + s.comboMax * 14 - missed * 40 + (s.turbHeld || 0) * 20 - (s.turbHit || 0) * 15 + (early ? 60 : 0);
     pl.bestScore = Math.max(pl.bestScore || 0, score); pl.bestCombo = Math.max(pl.bestCombo || 0, s.comboMax);
-    stats.flights = (stats.flights || 0) + 1; stats.airServed = (stats.airServed || 0) + served;
-    s.result = { reason, early, served, missed, total: s.total, comboMax: s.comboMax, coins, xp, mats: gotKeys, matsN, stars: starsN, score, animal, artifact, dest: s.city, grade: starsN, festEarn: Math.max(0, Math.round(s.festEarn || 0)) };
+    stats.flights = (stats.flights || 0) + 1; stats.airServed = (stats.airServed || 0) + served; stats.airTurbHeld = (stats.airTurbHeld || 0) + (s.turbHeld || 0); stats.airVip = (stats.airVip || 0) + (s.vipServed || 0);
+    s.result = { reason, early, served, missed, total: s.total, comboMax: s.comboMax, coins, xp, mats: gotKeys, matsN, stars: starsN, score, animal, artifact, dest: s.city, grade: starsN, vip: s.vip || 0, vipServed: s.vipServed || 0, turbHeld: s.turbHeld || 0, turbHit: s.turbHit || 0, festEarn: Math.max(0, Math.round(s.festEarn || 0)) };
     try { save(); } catch (e) {}
     safeSfx('unlock');
     renderAll();
@@ -13416,6 +13514,18 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
   };
   Air9.stop = function () { Air9.stopTicker(); Air9.state = null; document.body.classList.remove('in-air'); };
 
+  // v9.5 探针钩子：读数 + 立刻来一次颠簸
+  Air9.debug = function () {
+    const s = Air9.state; if (!s) return null;
+    return {
+      phase: s.phase, timeLeft: s.timeLeft, earn: s.earn, combo: s.combo, comboMax: s.comboMax, counter: s.counter.length,
+      turb: { phase: s.turb.phase, left: s.turb.left, held: s.turb.held, key: s.turb.key, next: s.turbNext },
+      turbHeld: s.turbHeld || 0, turbHit: s.turbHit || 0, vip: s.vip || 0, vipServed: s.vipServed || 0,
+      vipSeats: s.seats.map(p => (p ? (p.vip ? 1 : 0) : 0)), seats: s.seats.map(p => (p ? p.state : 'empty')), result: s.result || null
+    };
+  };
+  Air9._turbNow = function () { const s = Air9.state; if (s && s.phase === 'play') { s.turbNext = s.timeLeft; startTurb(s); } };
+
   /* ============================================================
      点击处理
      ============================================================ */
@@ -13428,6 +13538,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
       case 'pick': if (s.phase === 'play' && !s.paused) pickItem(el.dataset.type, el.dataset.idx); break;
       case 'discard': discardItem(el.dataset.ci); break;
       case 'serve': serveSeat(Number(el.dataset.seat)); break;
+      case 'hold': holdTurb(); break;
       case 'again': { const dest = s.destId; Air9.state = null; Air9.start(dest); break; }
       case 'airport': Air9.toCity(true); break;
       case 'back': Air9.toCity(); break;
@@ -13718,7 +13829,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.4 · 环球小镇 · 庙会夜市 + 三线齐庆 + 掌柜指引 + 镇民房租 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.5 · 环球小镇 · 云端头等舱 + 气流颠簸 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
