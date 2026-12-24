@@ -5027,6 +5027,17 @@ img.av-svg { object-fit: contain; pointer-events: none; -webkit-user-drag: none;
   .a9-oinfo small { font-size: 8.5px; }
 }
 
+/* v9.8 · 云端厨房：饮品吧台（现倒进度条 → 绿了再点端走） */
+.a9-pick.mini { position: relative; overflow: hidden; }
+.a9-mbar { position:absolute; left:2px; right:2px; bottom:1px; height:3px; border-radius:3px; background: rgba(60,120,170,.16); pointer-events:none; overflow:hidden; }
+.a9-mbar i { display:block; height:100%; width:0%; background:#3aa8ff; border-radius:3px; transition: width .1s linear; }
+.a9-pick.mini.pouring { border-color:#3aa8ff; box-shadow: 0 0 0 2px rgba(58,168,255,.28), 0 2px 0 #c39a5e; }
+.a9-pick.mini.pouring .a9-mbar i { background: linear-gradient(90deg,#3aa8ff,#7fd4ff); }
+.a9-pick.mini.ready { border-color:#3fae4a; background: linear-gradient(180deg,#eaffe6,#c9f6bd); box-shadow: 0 0 0 2px rgba(111,211,106,.32), 0 2px 0 #c39a5e; animation: a9OvenReady 1s ease-in-out infinite; }
+.a9-pick.mini.ready .a9-mbar i { background:#3fae4a; }
+.a9-pick.mini.ready::after { content:'✓'; position:absolute; top:1px; right:2px; width:13px; height:13px; border-radius:50%; background:#3fae4a; color:#fff; font-size:9.5px; font-weight:900; line-height:13px; text-align:center; }
+.a9-rextras .a9-rpour { font-style:normal; font-size:12px; font-weight:800; color:#0f5f88; background:#d9efff; border-radius:99px; padding:2px 9px; }
+
 #bootSplash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 32%,#2b9ce0,#12508f 72%);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .4s ease}
 #bootSplash.gone{opacity:0;pointer-events:none}
 #bootSplash .bs-wok{font-size:58px;animation:bsSpin 1.6s ease-in-out infinite}
