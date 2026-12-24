@@ -5693,7 +5693,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.5</span>
+      <span class="v2m-kicker">掌柜手册 · v9.6</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5701,7 +5701,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9101,7 +9101,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.5</span>
+      <span class="v2m-kicker">掌柜手册 · v9.6</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9109,7 +9109,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：点出餐口的主食 / 配菜 / 饮品放上餐车，再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -10214,6 +10214,164 @@ function v8Haptic(ms) {
     });
     if (g.parent) g.parent.remove(g);
   }
+  /* ============================================================
+     v9.6 窗外城市窗景：按当前城市在窗玻璃前、窗棂后摆一组真 3D 小地标
+     （窗外底边为地面，原点在窗内底部中央）+ 太阳、会飘的云、会扇翅膀的鸟、热气球
+     ============================================================ */
+  function buildWindowView(g, wx, wy, wz, cityId, tint) {
+    const wG = new THREE.Group(); g.add(wG);
+    const innerW = 1.24, innerH = 1.16;
+    const yBot = wy - innerH / 2;            // 窗内底边
+    const z0 = wz;                           // 窗景平面（窗玻璃前、窗棂后）
+    const lm2 = c => new THREE.MeshLambertMaterial({ color: c });
+    const PAL = { sun: 0xfff0b0, cloud: 0xffffff, bird: 0x46607a };
+
+    // 太阳（右上格）+ 光晕
+    {
+      const halo = new THREE.Mesh(new THREE.CircleGeometry(0.19, 24), new THREE.MeshBasicMaterial({ color: 0xfff3b8, transparent: true, opacity: 0.35, depthWrite: false }));
+      halo.position.set(wx + 0.33, wy + 0.36, z0 - 0.004); wG.add(halo);
+      const sun = new THREE.Mesh(new THREE.CircleGeometry(0.105, 24), new THREE.MeshBasicMaterial({ color: PAL.sun }));
+      sun.position.set(wx + 0.33, wy + 0.36, z0); wG.add(sun);
+    }
+
+    // 窗内底部的地面条（远山 / 海平线 / 沙丘）
+    addBox(wG, innerW - 0.04, 0.07, 0.012, lm2(0x5f88a6), wx, yBot + 0.035, z0);
+
+    // ---- 地标群组（以窗内底部中央为原点）----
+    const lg = new THREE.Group(); lg.position.set(wx, yBot + 0.06, z0); wG.add(lg);
+    const sb = (w, h, d, c, x, y, z) => addBox(lg, w, h, d, lm2(c), x, y, z == null ? 0 : z);
+    const sc = (rt, rb, h, c, x, y, z, seg) => addCyl(lg, rt, rb, h, lm2(c), x, y, z == null ? 0 : z, seg || 12);
+    const ss = (r, c, x, y, z, sx, sy, sz, ws, hs) => addSph(lg, r, lm2(c), x, y, z, sx == null ? 1 : sx, sy == null ? 1 : sy, sz == null ? 1 : sz, ws || 10, hs || 8);
+    const sbar = (a, b, r, c) => addBar(lg, V3(a[0], a[1], a[2] || 0), V3(b[0], b[1], b[2] || 0), r, lm2(c));
+    const landmark = cityId || 'bangkok';
+
+    if (landmark === 'bangkok') {
+      // 郑王庙式高棉佛塔：中央大塔 + 两侧小塔 + 菩提树
+      const C1 = 0xe0b96c, C2 = 0xbf9550, C3 = 0xf3d489;
+      sb(0.30, 0.05, 0.03, C2, 0, 0.025); sb(0.24, 0.07, 0.03, C1, 0, 0.085); sb(0.17, 0.07, 0.03, C2, 0, 0.155);
+      sc(0.012, 0.105, 0.30, C1, 0, 0.34, 0, 12); sc(0.004, 0.05, 0.10, C2, 0, 0.54, 0, 10);
+      sc(0.004, 0.012, 0.16, C3, 0, 0.67, 0, 8);
+      for (const sx of [-1, 1]) {
+        sb(0.17, 0.04, 0.026, C2, sx * 0.33, 0.02); sb(0.13, 0.06, 0.026, C1, sx * 0.33, 0.07); sb(0.085, 0.06, 0.026, C2, sx * 0.33, 0.13);
+        sc(0.006, 0.055, 0.20, C1, sx * 0.33, 0.26, 0, 10); sc(0.004, 0.016, 0.09, C3, sx * 0.33, 0.40, 0, 8);
+      }
+      sc(0.012, 0.016, 0.16, 0x8a5a34, -0.5, 0.08, 0, 7);
+      for (let k = 0; k < 4; k++) ss(0.06, 0x3f8f4a, -0.5 + (k - 1.5) * 0.05, 0.19 + (k % 2) * 0.03, 0, 1, 0.6, 0.7, 7, 5);
+    } else if (landmark === 'tokyo') {
+      // 东京塔（红白相间）+ 远处富士山
+      const R = 0xd8574a, W = 0xf2efe8;
+      const mtn = new THREE.Mesh(new THREE.ConeGeometry(0.36, 0.2, 16), lm2(0x9fb7d0)); mtn.position.set(0.26, 0.10, -0.012); lg.add(mtn);
+      sb(0.14, 0.03, 0.02, W, 0.26, 0.18, -0.008);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) sbar([sx * 0.13, 0, sz * 0.02], [sx * 0.032, 0.27, sz * 0.012], 0.011, R);
+      sb(0.15, 0.028, 0.04, W, 0, 0.27); sb(0.12, 0.02, 0.03, R, 0, 0.295);
+      sc(0.022, 0.052, 0.24, R, 0, 0.41, 0, 10); sc(0.032, 0.034, 0.05, W, 0, 0.53, 0, 10);
+      sb(0.075, 0.022, 0.028, W, 0, 0.555);
+      sc(0.012, 0.026, 0.14, 0xf2efe8, 0, 0.635, 0, 8); sc(0.003, 0.007, 0.12, R, 0, 0.76, 0, 6);
+    } else if (landmark === 'cairo') {
+      // 吉萨金字塔群 + 椰枣树
+      const S1 = 0xe8cc8c;
+      const pyr = (r, h, x, z) => { const m = new THREE.Mesh(new THREE.ConeGeometry(r * 1.22, h, 4), lm2(S1)); m.rotation.y = Math.PI / 4; m.position.set(x, h / 2, z || 0); lg.add(m); return m; };
+      pyr(0.22, 0.42, 0.02); pyr(0.16, 0.30, -0.32); pyr(0.13, 0.24, 0.33);
+      sb(0.09, 0.02, 0.01, 0xcfae6c, -0.05, 0.012); sb(0.07, 0.012, 0.01, 0xcfae6c, -0.06, 0.028);
+      for (const sx of [-0.47, 0.47]) {
+        sc(0.012, 0.018, 0.2, 0x8a5f3a, sx, 0.1, 0, 7);
+        for (let k = 0; k < 4; k++) { const a = k / 4 * Math.PI * 2; const lf = ss(0.055, 0x3f8f4a, sx + Math.cos(a) * 0.05, 0.21, 0, 1.15, 0.45, 0.8, 7, 5); lf.rotation.z = Math.sin(a) * 0.5; }
+      }
+    } else if (landmark === 'paris') {
+      // 埃菲尔铁塔
+      const P1 = 0x4f6383, P2 = 0x6d82a2;
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) sbar([sx * 0.19, 0, sz * 0.035], [sx * 0.075, 0.2, sz * 0.022], 0.018, P1);
+      addBox(lg, 0.34, 0.03, 0.055, lm2(P2), 0, 0.21);
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) sbar([sx * 0.085, 0.225, sz * 0.022], [sx * 0.03, 0.44, sz * 0.014], 0.012, P1);
+      addBox(lg, 0.15, 0.026, 0.045, lm2(P2), 0, 0.445);
+      sc(0.014, 0.036, 0.16, P1, 0, 0.535, 0, 10); sc(0.004, 0.016, 0.2, P2, 0, 0.71, 0, 8);
+      sc(0.003, 0.004, 0.08, P1, 0, 0.85, 0, 6);
+    } else if (landmark === 'rome') {
+      // 罗马斗兽场：两层拱廊 + 顶层残垣 + 拱门洞
+      const C1 = 0xd2a677, C2 = 0xb98a5c, C3 = 0x6a4a34;
+      const wall = (rT, rB, h, y, c) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(rT, rB, h, 22, 1, true), lm2(c)); m.scale.z = 0.42; m.position.set(0, y, 0); lg.add(m); return m; };
+      wall(0.46, 0.47, 0.16, 0.08, C2); wall(0.45, 0.46, 0.15, 0.235, C1);
+      const top = new THREE.Mesh(new THREE.CylinderGeometry(0.44, 0.45, 0.11, 12, 1, true, Math.PI * 0.15, Math.PI * 0.95), lm2(C2)); top.scale.z = 0.42; top.position.set(0, 0.365, 0); lg.add(top);
+      for (let r2 = 0; r2 < 2; r2++) for (let k = 0; k < 7; k++) {
+        const a = -0.95 + k * 0.32; const px = Math.sin(a) * 0.455, pz = Math.cos(a) * 0.455 * 0.42;
+        const hole = addBox(lg, 0.045, 0.085, 0.02, lm2(C3), px, 0.085 + r2 * 0.155, pz + 0.012); hole.rotation.y = a;
+      }
+      sb(0.05, 0.03, 0.03, C1, -0.3, 0.5); sb(0.04, 0.04, 0.03, C2, -0.36, 0.47);
+    } else if (landmark === 'mexicocity') {
+      // 独立纪念柱 + 金色天使
+      const St = 0xe4cf96, Gd = 0xf0c04a;
+      sb(0.36, 0.045, 0.03, 0xb8a06a, 0, 0.022); sb(0.26, 0.05, 0.03, St, 0, 0.07); sb(0.32, 0.035, 0.035, 0xd4bd82, 0, 0.11);
+      sc(0.042, 0.058, 0.44, St, 0, 0.35, 0, 12); sb(0.13, 0.035, 0.035, 0xd4bd82, 0, 0.575); sb(0.09, 0.03, 0.03, St, 0, 0.605);
+      ss(0.05, Gd, 0, 0.67, 0, 1, 1.15, 0.85, 10, 8);
+      const w1 = ss(0.075, 0xf6d877, -0.075, 0.69, 0, 1.25, 0.5, 0.5, 8, 6); w1.rotation.z = 0.5;
+      const w2 = ss(0.075, 0xf6d877, 0.075, 0.69, 0, 1.25, 0.5, 0.5, 8, 6); w2.rotation.z = -0.5;
+      sc(0.008, 0.008, 0.11, Gd, 0.045, 0.76, 0, 6); ss(0.022, 0xfff1a8, 0.045, 0.825, 0, 1, 1, 1, 7, 5);
+    } else if (landmark === 'sydney') {
+      // 悉尼歌剧院（白帆）+ 海港大桥拱
+      const Sh = 0xf8fafc, Sh2 = 0xd8e4ee;
+      sb(0.74, 0.05, 0.035, 0xd8c8a8, 0, 0.025);
+      const sail = (r, x, rz) => {
+        const m = new THREE.Mesh(new THREE.SphereGeometry(r, 12, 8, 0, Math.PI, 0, Math.PI / 2), lm2(Sh));
+        m.scale.set(1, 1.35, 0.5); m.rotation.y = Math.PI / 2; m.rotation.z = rz || 0; m.position.set(x, 0.05, 0); lg.add(m); return m;
+      };
+      sail(0.115, -0.24, -0.22); sail(0.14, -0.08, -0.1); sail(0.16, 0.1, 0.04); sail(0.125, 0.27, 0.2);
+      sb(0.5, 0.025, 0.02, Sh2, 0, 0.06, 0.012);
+      const arch = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.014, 6, 18, Math.PI), lm2(0x5f7a92));
+      arch.position.set(0.02, 0.13, -0.012); arch.scale.set(1, 0.55, 1); lg.add(arch);
+      for (const sx of [-1, 1]) addBox(lg, 0.03, 0.15, 0.02, lm2(0x5f7a92), 0.02 + sx * 0.24, 0.075, -0.012);
+    } else {
+      // 纽约：自由女神像 + 天际线
+      const Cu = 0x86bfa8, Cu2 = 0x6aa68f, Bd = 0x6f8aa3, Bd2 = 0x87a2ba;
+      addBox(lg, 0.17, 0.13, 0.04, lm2(0xc9b28a), -0.3, 0.065); addBox(lg, 0.12, 0.04, 0.04, lm2(0xd9c49a), -0.3, 0.15);
+      sc(0.032, 0.072, 0.24, Cu2, -0.3, 0.29, 0, 10); ss(0.052, Cu, -0.3, 0.44, 0, 1, 1, 0.9, 10, 8);
+      for (let k = -2; k <= 2; k++) sbar([-0.3 + k * 0.022, 0.48, 0.012], [-0.3 + k * 0.04, 0.55, 0.012], 0.006, Cu);
+      sbar([-0.26, 0.4, 0.012], [-0.215, 0.57, 0.012], 0.013, Cu); ss(0.028, 0xffd23f, -0.212, 0.6, 0.012, 1, 1.2, 1, 8, 6);
+      addBox(lg, 0.14, 0.56, 0.03, lm2(Bd), 0.02, 0.28); addBox(lg, 0.03, 0.12, 0.03, lm2(Bd2), 0.02, 0.62);
+      addBox(lg, 0.11, 0.42, 0.03, lm2(Bd2), 0.18, 0.21); addBox(lg, 0.07, 0.08, 0.03, lm2(Bd2), 0.18, 0.46);
+      addBox(lg, 0.12, 0.34, 0.03, lm2(Bd), 0.34, 0.17); addBox(lg, 0.1, 0.3, 0.03, lm2(Bd2), -0.1, 0.15);
+      addBox(lg, 0.09, 0.42, 0.03, lm2(Bd2), 0.46, 0.21);
+    }
+
+    // 云（轻轻来回飘）
+    const clouds = [];
+    const mkCloud = (y, sc0, spd, ph) => {
+      const cg = new THREE.Group(); cg.position.set(wx, y, z0 + 0.004); wG.add(cg);
+      const cm = new THREE.MeshBasicMaterial({ color: PAL.cloud });
+      [[-0.07, 0, 0.05], [0, 0.016, 0.065], [0.075, 0, 0.05], [0.02, -0.004, 0.045]].forEach(p => {
+        const b = new THREE.Mesh(new THREE.SphereGeometry(p[2] * sc0, 9, 7), cm);
+        b.position.set(p[0] * sc0, p[1] * sc0, 0); b.scale.z = 0.25; cg.add(b);
+      });
+      clouds.push({ g: cg, x0: wx, y0: y, spd, ph });
+    };
+    mkCloud(wy + 0.40, 1.0, 0.16, 0.2);
+    mkCloud(wy + 0.20, 0.7, 0.11, 1.7);
+
+    // 飞鸟（两片翅膀会扇）
+    const birds = [];
+    const mkBird = (y, spd, ph, scale) => {
+      const bg = new THREE.Group(); bg.position.set(wx, y, z0 + 0.006); wG.add(bg);
+      const bm = new THREE.MeshBasicMaterial({ color: PAL.bird });
+      const wl = new THREE.Mesh(new THREE.BoxGeometry(0.06 * scale, 0.012 * scale, 0.008), bm); wl.position.x = -0.03 * scale; bg.add(wl);
+      const wr = new THREE.Mesh(new THREE.BoxGeometry(0.06 * scale, 0.012 * scale, 0.008), bm); wr.position.x = 0.03 * scale; bg.add(wr);
+      const body = new THREE.Mesh(new THREE.SphereGeometry(0.016 * scale, 7, 5), bm); body.scale.set(1.5, 0.8, 0.5); bg.add(body);
+      birds.push({ g: bg, wl, wr, x0: wx, y0: y, spd, ph });
+    };
+    mkBird(wy + 0.47, 0.42, 0.3, 1.0);
+    mkBird(wy + 0.41, 0.33, 1.1, 0.78);
+
+    // 热气球（慢慢飘过；悉尼留给海港大桥）
+    let balloon = null;
+    if (landmark !== 'sydney') {
+      const bg = new THREE.Group(); bg.position.set(wx, wy + 0.16, z0 + 0.004); wG.add(bg);
+      const env = new THREE.Mesh(new THREE.SphereGeometry(0.07, 10, 8), lm2(tint.accent || 0xe7a03a)); env.scale.set(1, 1.15, 0.45); env.position.y = 0.14; bg.add(env);
+      const band = new THREE.Mesh(new THREE.CylinderGeometry(0.035, 0.05, 0.05, 10), lm2(0xfff2c8)); band.position.y = 0.14; band.scale.z = 0.45; bg.add(band);
+      const basket = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.03, 0.02), lm2(0x8a5a34)); basket.position.y = 0.028; bg.add(basket);
+      balloon = { g: bg, x0: wx, y0: wy + 0.16, spd: 0.2, ph: 0.5 };
+    }
+
+    return { city: landmark, landmark, clouds, birds, balloon, parts: lg.children.length };
+  }
+
   function buildRoom(R, cityId) {
     const tint = cityTint(cityId);
     const g = new THREE.Group();
@@ -10270,6 +10428,9 @@ function v8Haptic(ms) {
     for (let i = 0; i < 5; i++) addSph(g, 0.11, i % 2 ? M.leaf() : M.leafDark(), winX + 0.5 + (i - 2) * 0.09, winY - 0.44 + (i % 2) * 0.09, wallZ + 0.28, 1, 1.2, 1, 7, 5);
     // 窗帘
     for (const sx of [-1, 1]) addBox(g, 0.26, 1.2, 0.08, lam(tint.accent), winX + sx * 0.82, winY + 0.16, wallZ + 0.16);
+
+    /* ---- v9.6 窗外城市窗景：当前城市的 3D 小地标 + 云 + 飞鸟 + 热气球（在窗玻璃前、窗棂后） ---- */
+    const winAnim = buildWindowView(g, winX, winY, wallZ + 0.158, cityId, tint);
 
     /* ---- 中部挂锅横杆：铜锅、钢盆、汤勺、锅铲 ---- */
     const rackX = cx - hallW * 0.03, rackY = 2.62;
@@ -10390,7 +10551,7 @@ function v8Haptic(ms) {
       trayMap[id] = { heap: tp.heap, x: rc.x, z: rc.z, w, d, el };
     });
 
-    return { group: g, trayMap, slab: { x0: slabX0, x1: slabX1, z0: slabZ0, z1: slabZ1 }, counterTopY: 0.365, boardTopY: 0.09, wallZ, board: { x: bench.x, z: bench.z, w: bW, d: bD } };
+    return { group: g, trayMap, slab: { x0: slabX0, x1: slabX1, z0: slabZ0, z1: slabZ1 }, counterTopY: 0.365, boardTopY: 0.09, wallZ, board: { x: bench.x, z: bench.z, w: bW, d: bD }, winAnim, winCity: cityId };
   }
 
   /* ============================================================
@@ -10691,6 +10852,16 @@ function v8Haptic(ms) {
         (S.festLanterns || []).forEach(L => { L.g.rotation.z = Math.sin(t * 1.5 + L.ph) * 0.075; L.g.rotation.x = Math.sin(t * 1.05 + L.ph) * 0.035; });
       } else if (S.festLight) { S.festLight.intensity = 0; }
     }
+    // v9.6 窗外城市窗景：云飘、飞鸟扇翅膀、热气球慢慢经过
+    const wa = S.room && S.room.winAnim;
+    if (wa) {
+      (wa.clouds || []).forEach((c, i) => { c.g.position.x = c.x0 + Math.sin(t * c.spd + c.ph) * 0.30; c.g.position.y = c.y0 + Math.sin(t * 0.9 + i * 1.6) * 0.012; });
+      (wa.birds || []).forEach((b, i) => {
+        b.g.position.x = b.x0 + Math.sin(t * b.spd + b.ph) * 0.33; b.g.position.y = b.y0 + Math.cos(t * b.spd * 1.7 + i) * 0.028;
+        const f = Math.sin(t * 10 + i * 1.4) * 0.55; b.wl.rotation.z = 0.3 + f; b.wr.rotation.z = -0.3 - f;
+      });
+      if (wa.balloon) { wa.balloon.g.position.x = wa.balloon.x0 + Math.sin(t * wa.balloon.spd + wa.balloon.ph) * 0.29; wa.balloon.g.position.y = wa.balloon.y0 + Math.sin(t * 1.3) * 0.02; }
+    }
     for (const id in S.bags) { const e = S.bags[id]; e.g.position.y = topY + (e.sel ? 0.13 + Math.abs(Math.sin(t * 3.4)) * 0.05 : 0); e.g.rotation.z = e.waste ? 0.28 : 0; e.g.rotation.y = e.sel ? Math.sin(t * 2.6) * 0.18 : 0; }
     if (S.trash) { try { S.trash.upd(dt, t, !!S.trashHot); } catch (e) {} }
     if (S.rawBasket && S.rawBasket.g.visible) { S.rawBasket.g.position.y = 0.09 + Math.sin(t * 2.4) * 0.008; }
@@ -10782,7 +10953,10 @@ function v8Haptic(ms) {
       bags: Object.keys(S2.bags).length, scoops: Object.keys(S2.scoops).length,
       hasRoom: !!S2.room, trash: !!S2.trash, plate: S2.plate ? S2.plate.kind : null, rawBasket: !!S2.rawBasket,
       roomKey: S2.roomKey,
-      festVisible: !!(S2.festG && S2.festG.visible), lanterns: (S2.festLanterns || []).length, festLight: S2.festLight ? +Number(S2.festLight.intensity).toFixed(2) : -1
+      festVisible: !!(S2.festG && S2.festG.visible), lanterns: (S2.festLanterns || []).length, festLight: S2.festLight ? +Number(S2.festLight.intensity).toFixed(2) : -1,
+      winCity: S2.room ? (S2.room.winCity || null) : null, winParts: S2.room && S2.room.winAnim ? S2.room.winAnim.parts : 0,
+      winClouds: S2.room && S2.room.winAnim ? S2.room.winAnim.clouds.length : 0, winBirds: S2.room && S2.room.winAnim ? S2.room.winAnim.birds.length : 0,
+      winBalloon: !!(S2.room && S2.room.winAnim && S2.room.winAnim.balloon)
     };
   };
 
@@ -13829,7 +14003,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.5 · 环球小镇 · 云端头等舱 + 气流颠簸 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.6 · 环球小镇 · 3D 后厨城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
