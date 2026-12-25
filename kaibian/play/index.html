@@ -6393,6 +6393,43 @@ img.av-svg { object-fit: contain; pointer-events: none; -webkit-user-drag: none;
   .t9sc-spboard.ranch .t9-note { font-size: 11px; margin-top: 6px; line-height: 1.45; }
 }
 
+
+/* ============================================================
+   v9.26 · 作坊升级（面板 t9-fup + 车间场景 t9sc-fup）
+   ============================================================ */
+.t9-fup { display: flex; align-items: center; gap: 10px; margin-top: 8px; padding: 9px 12px; border-radius: 14px; background: #f4f8ec; border: 2px solid #b9d39a; }
+.t9-fup.maxed { background: #fff6da; border-color: #e2b65e; }
+.t9-fup.can { border-color: #4aa35a; box-shadow: 0 3px 0 rgba(47, 120, 60, .25); }
+.t9-fupbadge { flex: none; font-family: var(--font-game); font-size: 15px; color: #4c7a24; background: #e2f2cc; border-radius: 10px; padding: 5px 9px; white-space: nowrap; }
+.t9-fup.maxed .t9-fupbadge { color: #8a5a10; background: #ffe9ae; }
+.t9-fuptxt { flex: 1; min-width: 0; }
+.t9-fuptxt b { display: block; font-size: 15px; color: #3f5a22; }
+.t9-fuptxt small { display: block; font-size: 12px; font-weight: 700; color: #6c7a52; line-height: 1.35; }
+.t9-fup .t9-btn { flex: none; font-size: 15px; padding: 8px 14px; border-radius: 12px; white-space: nowrap; }
+
+.t9sc-fup { margin: 10px auto 0; width: min(100%, 760px); display: flex; align-items: center; gap: 12px; background: rgba(255, 250, 236, .94); border: 2.5px solid #b7c99a; border-radius: 16px; padding: 8px 12px; box-shadow: 0 4px 0 rgba(60, 80, 30, .18); }
+.t9sc-fup.maxed { border-color: #e0b25a; background: rgba(255, 244, 214, .95); }
+.t9sc-fup.can { border-color: #3d9a52; box-shadow: 0 4px 0 rgba(40, 110, 56, .28); }
+.t9sc-fup .t9sc-fupbadge { flex: none; font-family: var(--font-game); font-size: 16px; color: #3c6e1e; background: #dff0c6; border-radius: 11px; padding: 6px 10px; white-space: nowrap; }
+.t9sc-fup.maxed .t9sc-fupbadge { color: #8a5a10; background: #ffe4a1; }
+.t9sc-fup .t9sc-fuptxt { flex: 1; min-width: 0; text-align: left; }
+.t9sc-fup .t9sc-fuptxt b { display: block; font-size: 17px; color: #35521c; line-height: 1.15; }
+.t9sc-fup .t9sc-fuptxt small { display: block; font-size: 12.5px; font-weight: 800; color: #65754c; line-height: 1.35; }
+.t9sc-fup .t9sc-fact.sm { flex: none; width: auto; padding: 8px 14px; font-size: 15px; border-radius: 13px; }
+
+@media (max-height: 480px) {
+  .t9sc-fup { margin-top: 6px; padding: 5px 8px; gap: 7px; border-radius: 11px; }
+  .t9sc-fup .t9sc-fupbadge { font-size: 11px; padding: 3px 6px; border-radius: 8px; }
+  .t9sc-fup .t9sc-fuptxt b { font-size: 12px; }
+  .t9sc-fup .t9sc-fuptxt small { font-size: 9.5px; line-height: 1.25; }
+  .t9sc-fup .t9sc-fact.sm { font-size: 11px; padding: 4px 8px; border-radius: 9px; }
+  .t9-fup { margin-top: 6px; padding: 6px 8px; gap: 6px; border-radius: 11px; }
+  .t9-fupbadge { font-size: 11px; padding: 3px 6px; }
+  .t9-fuptxt b { font-size: 12px; }
+  .t9-fuptxt small { font-size: 10px; }
+  .t9-fup .t9-btn { font-size: 11px; padding: 5px 8px; }
+}
+
 #bootSplash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 32%,#2b9ce0,#12508f 72%);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .4s ease}
 #bootSplash.gone{opacity:0;pointer-events:none}
 #bootSplash .bs-wok{font-size:58px;animation:bsSpin 1.6s ease-in-out infinite}

@@ -5789,7 +5789,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.25</span>
+      <span class="v2m-kicker">掌柜手册 · v9.26</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5797,7 +5797,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.26 新增</b>：作坊升级——每座作坊（香米坊、面包房……）都能从 Lv.1 升到 Lv.3：每升一级加工提速 15%、每份成品多产 1 个（如香米饭 Lv.1 ×1·10 秒 → Lv.3 ×3·8 秒），要盘缠与建材（木板/砖块/钢材/零件）且小镇等级达标；作坊车间底部升级条一键升，配方卡、灶位、收取数量全同步。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9207,7 +9207,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.25</span>
+      <span class="v2m-kicker">掌柜手册 · v9.26</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9215,7 +9215,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.26 新增</b>：作坊升级——每座作坊（香米坊、面包房……）都能从 Lv.1 升到 Lv.3：每升一级加工提速 15%、每份成品多产 1 个（如香米饭 Lv.1 ×1·10 秒 → Lv.3 ×3·8 秒），要盘缠与建材（木板/砖块/钢材/零件）且小镇等级达标；作坊车间底部升级条一键升，配方卡、灶位、收取数量全同步。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -11737,6 +11737,17 @@ const T9_COMMUNITY = [
   { id: 'c4', name: '小镇公园', icon: '🌳', lvl: 6, popCap: 5, time: 36, cost: { coins: 1050, mats: { steel: 5, wood: 4, nail: 2 } }, art: 'park', desc: '有湖有树有长椅，是小镇最舒服的角落，人口上限 +5。' }
 ];
 const T9_BASE_POPCAP = 4;      // 初始人口上限（建社区建筑可提升）
+
+/* ---------- v9.26 作坊升级：每座作坊可升到 Lv.3（每级加工提速 15%，每份成品 +1 个） ---------- */
+const T9_FAC_UP = {
+  maxLvl: 2,          // 0=Lv.1 基础 → 1=Lv.2 → 2=Lv.3
+  stepSpeed: 0.15,    // 每级提速 15%
+  stepQty: 1,         // 每级每份成品 +1
+  needUpPerLv: 1,     // 升级需要的小镇等级：作坊解锁等级 + 当前升级档 + 1
+  baseCoins: 120, coinsPerSec: 4, coinMul: 1.6,
+  mats: [{ wood: 2, brick: 2 }, { brick: 3, steel: 2, nail: 1 }]
+};
+window.T9_FAC_UP = T9_FAC_UP;
 const T9_BLD_SLOTS = 8;        // 住宅区 8 块地：4 种住宅 + 4 种社区建筑正好各一
 const T9_RENT_PER_POP = 1;     // v9.1 镇民租金：每位镇民每分钟交的房租（盘缠）
 const T9_RENT_MIN = 40;        // 房租最多攒多少分钟（离线也攒，封顶）
@@ -12137,6 +12148,7 @@ window.T9_WHEEL = [
     c.factories.forEach(f => {
       if (!t.facs[f.id]) t.facs[f.id] = { built: f.lvl <= 1, queue: [], building: null };
       const fs = t.facs[f.id]; if (!Array.isArray(fs.queue)) fs.queue = []; if (fs.building === undefined) fs.building = null;
+      if (typeof fs.lvl !== 'number') fs.lvl = 0;
     });
     if (!t.wh) t.wh = { goods: {}, capLv: 0 };
     if (!t.wh.goods) t.wh.goods = {};
@@ -12269,6 +12281,44 @@ window.T9_WHEEL = [
   T9.builtCount = function (town, typeId) { return town.bldgs.filter(b => b.type === typeId).length; };
   T9.specState = function (town, id) { return (town.specials[id] && town.specials[id].state) || 'none'; };
   T9.specBuilt = function (town, id) { return T9.specState(town, id) === 'built'; };
+
+  /* ---------- v9.26 作坊升级：Lv.1 → Lv.3（每级提速 15%、每级每份成品 +1） ---------- */
+  T9.FAC_MAX = T9_FAC_UP.maxLvl;
+  T9.facLvl = function (town, fid) { const st = town.facs && town.facs[fid]; return Math.max(0, Math.min(T9.FAC_MAX, (st && st.lvl) | 0)); };
+  T9.facQty = function (f, lvl) { return (f.outQty || 1) + Math.max(0, lvl | 0) * T9_FAC_UP.stepQty; };
+  T9.facSpeedMul = function (lvl) { return 1 + Math.max(0, lvl | 0) * T9_FAC_UP.stepSpeed; };
+  T9.facSec = function (f, lvl, now, festSpeed) {
+    let fs = (typeof festSpeed === 'number') ? festSpeed : 1;
+    if (typeof festSpeed !== 'number') { try { fs = (now ? T9.fest(now) : T9.fest()).facSpeed || 1; } catch (e) { fs = 1; } }
+    return Math.max(3, Math.round((f.time || 10) / (T9.facSpeedMul(lvl) * fs)));
+  };
+  T9.facUpCost = function (f, lvl) {
+    const L = Math.max(0, lvl | 0), k = L % T9_FAC_UP.mats.length;
+    const coins = Math.round((T9_FAC_UP.baseCoins + (f.time || 0) * T9_FAC_UP.coinsPerSec) * (L + 1) * T9_FAC_UP.coinMul);
+    return { coins: coins, mats: Object.assign({}, T9_FAC_UP.mats[k]) };
+  };
+  T9.facUpInfo = function (town, fid) {
+    const c = T9_CITY[P.currentCity] || T9_CITY[START_CITY]; const f = (c.factories || []).find(function (x) { return x.id === fid; }); const st = town.facs && town.facs[fid];
+    if (!f || !st) return null;
+    const lvl = T9.facLvl(town, fid), maxed = lvl >= T9.FAC_MAX;
+    const needLv = (f.lvl || 1) + lvl + T9_FAC_UP.needUpPerLv;
+    const cost = maxed ? null : T9.facUpCost(f, lvl);
+    const unlocked = T9.lv() >= needLv;
+    return { f: f, st: st, lvl: lvl, maxed: maxed, needLv: needLv, unlocked: unlocked, cost: cost,
+      can: !maxed && !!st.built && unlocked && T9.canAfford(cost),
+      curQty: T9.facQty(f, lvl), nextQty: maxed ? null : T9.facQty(f, lvl + 1),
+      curSec: T9.facSec(f, lvl), nextSec: maxed ? null : T9.facSec(f, lvl + 1) };
+  };
+  T9.facUp = function (town, fid, now) {
+    const info = T9.facUpInfo(town, fid); if (!info) return { err: 'none' };
+    if (!info.st.built) return { err: 'unbuilt' };
+    if (info.maxed) return { err: 'maxed' };
+    if (!info.unlocked) return { err: 'lv', needLv: info.needLv };
+    if (!T9.canAfford(info.cost)) return { err: 'cost', cost: info.cost };
+    T9.pay(info.cost); info.st.lvl = info.lvl + 1;
+    const root = T9.root(); root.stats.facUps = (root.stats.facUps || 0) + 1;
+    return { ok: true, lvl: info.st.lvl, qty: T9.facQty(info.f, info.st.lvl), sec: T9.facSec(info.f, info.st.lvl, now) };
+  };
 
   /* ---------- v9.25 开心牧场：喂本城谷物 → 定时产出 → 收获进仓库 / 引进更多只数 ---------- */
   T9.ranchFeedGid = function (cityId) { const c = T9_CITY[cityId] || T9_CITY[START_CITY]; return c.raws[0].id; };
@@ -13266,7 +13316,7 @@ function t9SvgOrdersBoard() {
 
 /* ===== town_3d_v9.js ===== */
 /* ============================================================
-   开遍全球餐馆 v9.25 · 透视 3D 沙盘小镇（含开心牧场：红谷仓 / 筒仓 / 风车 / 围栏 / 牲畜）（Three.js / WebGL 实时渲染，可拖动旋转）
+   开遍全球餐馆 v9.26 · 透视 3D 沙盘小镇（含开心牧场：红谷仓 / 筒仓 / 风车 / 围栏 / 牲畜）（Three.js / WebGL 实时渲染，可拖动旋转）
    —— 用正交 3/4 俯视相机把小镇搭成一个有体积的立体场景：
       农田土垄 + 作物、4 座作坊（锯齿厂房 + 烟囱炊烟）、8 块宅基地（坡顶小楼 / 社区建筑 / 空地）、
       环球机场（跑道 + 塔台 + 客机）、火车站（站台 + 铁轨 + 小火车）、码头 / 矿井 / 动物园 / 博物馆、
@@ -14319,25 +14369,30 @@ function t9SvgOrdersBoard() {
     }
     const readyN = st.queue.filter(q => q.ready).length, active = st.queue.find(q => !q.ready);
     const canMake = T9.hasGoods(town, f.in) && st.queue.length < 3;
+    const flvl = T9.facLvl(town, f.id); const fqty = T9.facQty(f, flvl); const finfo = T9.facUpInfo(town, f.id) || {};
     const slots = [0, 1, 2].map(i => {
       const q = st.queue[i];
       if (!q) return `<div class="t9-qslot empty"><span>＋</span><small>空灶位</small></div>`;
       const g = t9Good(q.out); const rem = q.done - now; const rc = rushCost(rem);
       return `<div class="t9-qslot ${q.ready ? 'ready' : 'busy'}">
         <span class="t9-qico">${g.emoji}</span>
-        <div class="t9-qinfo"><b>${g.name} ×${f.outQty || 1}</b>${T9.barHtml('q:' + f.id + ':' + i)}</div>
+        <div class="t9-qinfo"><b>${g.name} ×${q.qty || fqty}</b>${T9.barHtml('q:' + f.id + ':' + i)}</div>
         ${q.ready ? '<em class="t9-ok">待收取</em>' : btn(`⚡ ¥${rc}`, `data-t9="fac-rush" data-fid="${f.id}" data-qi="${i}"`, 't9-btn-mini t9-btn-ghost', P.coins < rc)}
       </div>`;
     }).join('');
     const inHtml = f.in.map(it => haveNeed(it[0], it[1])).join('');
     const festNow = T9.fest(now);
-    return `${shHead(f.emoji, `${city.name} · 作坊`, f.name, f.desc, `<em class="t9-hpill">${st.queue.length}/3 灶位</em>${festNow.active ? `<em class="t9-hpill t9-hpill-fest">🏮 ${festNow.name} ×${festNow.facSpeed}</em>` : ''}`)}
-      <div class="t9-recipe"><span class="t9-recipe-out"><i>${f.outIcon}</i><b>${f.outName} ×${f.outQty || 1}</b></span><span class="t9-recipe-arrow">←</span>${inHtml}<small>${f.time} 秒 / 份</small></div>
+    const upHtml = finfo.maxed
+      ? `<div class="t9-fup maxed"><span class="t9-fupbadge">🏭 作坊 Lv.${flvl + 1}</span><div class="t9-fuptxt"><b>已升到最高级 Lv.${T9.FAC_MAX + 1}</b><small>加工提速 ${Math.round(flvl * 15)}%、每份成品 ${fqty} 个${f.outName}</small></div></div>`
+      : `<div class="t9-fup ${finfo.can ? 'can' : ''}"><span class="t9-fupbadge">🏭 作坊 Lv.${flvl + 1}</span><div class="t9-fuptxt"><b>升级到 Lv.${flvl + 2}</b><small>加工提速 15%（${finfo.curSec}→${finfo.nextSec} 秒/份）· 每份 ${f.outName} ${fqty}→${finfo.nextQty} 个 · 需要小镇 Lv.${finfo.needLv} · ${T9.costText(finfo.cost)}</small></div>${btn(`⬆️ 升级 ¥${finfo.cost.coins}`, `data-t9="fac-up" data-fid="${f.id}"`, finfo.can ? 't9-btn-gold' : 't9-btn-disabled', !finfo.can)}</div>`;
+    return `${shHead(f.emoji, `${city.name} · 作坊`, f.name, f.desc, `<em class="t9-hpill">${st.queue.length}/3 灶位</em><em class="t9-hpill">作坊 Lv.${flvl + 1}</em>${festNow.active ? `<em class="t9-hpill t9-hpill-fest">🏮 ${festNow.name} ×${festNow.facSpeed}</em>` : ''}`)}
+      <div class="t9-recipe"><span class="t9-recipe-out"><i>${f.outIcon}</i><b>${f.outName} ×${fqty}</b></span><span class="t9-recipe-arrow">←</span>${inHtml}<small>${T9.facSec(f, flvl, now)} 秒 / 份</small></div>
       <div class="t9-queues">${slots}</div>
       <div class="t9-sh-tools">
         ${btn('▶ 开始制作一份', `data-t9="fac-cook" data-fid="${f.id}"`, canMake ? 't9-btn-gold' : 't9-btn-disabled', !canMake)}
         ${btn(`✅ 收取成品${readyN ? '（' + readyN + '）' : ''}`, `data-t9="fac-collect" data-fid="${f.id}"`, readyN ? 't9-btn-green' : 't9-btn-disabled', !readyN)}
       </div>
+      ${upHtml}
       <p class="t9-note">💡 ${canMake ? '原料够了，点「开始制作」就能下灶。' : st.queue.length >= 3 ? '灶位满了，先收取成品或等一会儿。' : '原料不足：还需要 ' + f.in.filter(it => (town.wh.goods[it[0]] || 0) < it[1]).map(it => `${t9Good(it[0]).name}×${it[1]}`).join('、') + '。'} 仓库空位 ${T9.whFree(town)}。</p>`;
   }
 
@@ -14820,10 +14875,18 @@ function t9SvgOrdersBoard() {
         if (!st.built) { fail('作坊还没建好'); break; }
         if (st.queue.length >= 3) { fail('灶位满了，先收取成品或等一会儿'); break; }
         if (!T9.takeGoods(town, f.in)) { fail('原料不够，先去种地或收原料'); break; }
-        const fspd = T9.fest(now).facSpeed; const cookSec = Math.max(3, Math.round(f.time / fspd));
-        st.queue.push({ id: 'q' + now + rnd(999), out: f.out, at: now, done: now + cookSec * 1000, ready: false });
+        const flvl = T9.facLvl(town, f.id); const fspd = T9.fest(now).facSpeed; const cookSec = T9.facSec(f, flvl, now, fspd);
+        const fqty = T9.facQty(f, flvl);
+        st.queue.push({ id: 'q' + now + rnd(999), out: f.out, qty: fqty, at: now, done: now + cookSec * 1000, ready: false });
         if (fspd > 1) try { toast(`🏮 节庆加成：这份「${f.outName}」只要 ${cookSec} 秒（×${fspd}）`, 'gold'); } catch (er) {}
+        else if (flvl > 0) try { toast(`🏭 作坊 Lv.${flvl + 1}：这份「${f.outName}」只要 ${cookSec} 秒、出锅 ×${fqty}`, 'gold'); } catch (er) {}
         commit('pop'); break;
+      }
+      case 'fac-up': {
+        const f = c.factories.find(x => x.id === el.dataset.fid) || {}; const res = T9.facUp(town, el.dataset.fid, now);
+        if (res.err) { fail(res.err === 'maxed' ? '这座作坊已经升到最高级啦' : res.err === 'unbuilt' ? '作坊还没建好' : res.err === 'lv' ? `升级「${f.name}」要小镇 Lv.${res.needLv}` : res.err === 'cost' ? `盘缠或建材不够：需要 ${T9.costText(res.cost)}` : '没有这座作坊'); break; }
+        try { sfx('perfect'); toast(`⬆️「${f.name}」升到 Lv.${res.lvl + 1}：每份产 ${res.qty} 个${f.outName}，${res.sec} 秒 / 份`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
       }
       case 'fac-collect': { collectFactory(town, el.dataset.fid); commit('coin'); break; }
       case 'fac-rush': {
@@ -15109,8 +15172,9 @@ function t9SvgOrdersBoard() {
     for (let i = 0; i < st.queue.length;) {
       const q = st.queue[i];
       if (!q.ready) { i++; continue; }
-      const add = T9.addGood(town, q.out, f.outQty || 1);
-      if (add < (f.outQty || 1)) { try { sfx('bad'); toast('仓库满了，先交订单或扩仓再来收', 'gold'); } catch (er) {} break; }
+      const qty = q.qty || (f.outQty || 1);
+      const add = T9.addGood(town, q.out, qty);
+      if (add < qty) { try { sfx('bad'); toast('仓库满了，先交订单或扩仓再来收', 'gold'); } catch (er) {} break; }
       st.queue.splice(i, 1); n++;
     }
     if (n) {
@@ -15141,7 +15205,7 @@ function t9SvgOrdersBoard() {
 
 /* ===== town_scenes_v9.js ===== */
 /* ============================================================
-   开遍全球餐馆 v9.25 · 小镇专属场景界面（良田/火车站/作坊/订单/仓库/建设/矿洞/码头/动物园/博物馆/备料间/机场候机厅/每日礼盒房/幸运转盘/荣誉墙/掌柜书房/开心牧场 共 17 种）
+   开遍全球餐馆 v9.26 · 小镇专属场景界面（良田/火车站/作坊/订单/仓库/建设/矿洞/码头/动物园/博物馆/备料间/机场候机厅/每日礼盒房/幸运转盘/荣誉墙/掌柜书房/开心牧场 共 17 种）
    - 良田（种田界面）：8 块田一屏铺开，点地块再点种子直接种，成熟点一下收，一键收获
    - 火车站（装车发车界面）：站台 + 会喷烟的小火车 + 每节车厢的装货卡片 + 一键装车 / 发车
    挂在 window.T9 上：T9.openScene('farm'|'train', opts) / T9.closeScene() / T9.sceneInfo()
@@ -15510,7 +15574,7 @@ function t9SvgOrdersBoard() {
   function facSlotHtml(f, st, i, now, coins) {
     const q = (st.queue || [])[i];
     if (!q) return `<div class="t9sc-stove empty"><span class="t9sc-snum">灶位 ${i + 1}</span><span class="t9sc-semp">＋</span><small>空灶位 · 点下面开火</small></div>`;
-    const g = goodOf(q.out); const qty = f.outQty || 1;
+    const g = goodOf(q.out); const qty = q.qty || T9.facQty(f, T9.facLvl(T9.curTown(), f.id));
     if (q.ready) return `<div class="t9sc-stove ready"><span class="t9sc-snum">灶位 ${i + 1}</span><span class="t9sc-spot"><i>${g.emoji}</i><u class="t9sc-pop">✨</u></span><b>${esc(g.name)} ×${qty}</b><em class="t9sc-sready">✅ 待收取</em></div>`;
     const rem = Math.max(0, q.done - now), rc = rushCostOf(rem);
     return `<div class="t9sc-stove busy"><span class="t9sc-snum">灶位 ${i + 1}</span><span class="t9sc-spot"><i>${g.emoji}</i><u class="t9sc-steam s1"></u><u class="t9sc-steam s2"></u><u class="t9sc-flame">🔥</u></span><b>${esc(g.name)} ×${qty}</b>${T9.barHtml('q:' + f.id + ':' + i)}<span class="t9sc-srow"><em data-sc-cd="${f.id}:${i}">还剩 ${Math.max(0, Math.ceil(rem / 1000))}s</em><button type="button" class="t9sc-frush" data-sc="frush" data-qi="${i}" ${coins < rc ? 'disabled' : ''}>⚡ ¥${rc}</button></span></div>`;
@@ -15519,16 +15583,21 @@ function t9SvgOrdersBoard() {
     const lv = lvNow(); const f = facDef(SC.fid); if (!f) return '';
     const stt = facState(f, town, lv); const st = stt.st || {};
     const festNow = T9.fest(now);
-    const sub = stt.key === 'built' ? `作坊 · ${stt.act}/3 灶位${festNow.active ? ' · 🏮 ' + festNow.name + ' ×' + festNow.facSpeed : ''}`
+    const flvl0 = T9.facLvl(town, f.id);
+    const sub = stt.key === 'built' ? `作坊 Lv.${flvl0 + 1} · ${stt.act}/3 灶位${festNow.active ? ' · 🏮 ' + festNow.name + ' ×' + festNow.facSpeed : ''}`
       : stt.key === 'building' ? '作坊 · 正在施工' : stt.key === 'can' ? '新作坊 · 可以开工建造' : `新作坊 · 小镇 Lv.${f.lvl || 1} 解锁`;
     let stage = '';
     if (stt.key === 'built') {
       const readyN = stt.readyN, canMake = T9.hasGoods(town, f.in) && (st.queue || []).length < 3;
+      const flvl = flvl0; const fqty = T9.facQty(f, flvl); const finfo = T9.facUpInfo(town, f.id) || {};
       const slots = [0, 1, 2].map(i => facSlotHtml(f, st, i, now, P.coins)).join('');
       const lackTxt = (f.in || []).filter(it => (town.wh.goods[it[0]] || 0) < it[1]).map(it => `${goodOf(it[0]).name}×${it[1]}`).join('、');
       const hint = canMake ? '原料够了，点「开始制作一份」就下灶；灶位最多同时做 3 份。' : (st.queue || []).length >= 3 ? '灶位满了，先收取成品或等一会儿。' : `原料不足：还需要 ${lackTxt}。仓库空位 ${T9.whFree(town)}。`;
+      const upHtml = finfo.maxed
+        ? `<div class="t9sc-fup maxed"><span class="t9sc-fupbadge">🏭 作坊 Lv.${flvl + 1}</span><div class="t9sc-fuptxt"><b>已升到最高级 Lv.${T9.FAC_MAX + 1}</b><small>加工提速 ${Math.round(flvl * 15)}%、每份成品 ${fqty} 个${esc(f.outName)}</small></div></div>`
+        : `<div class="t9sc-fup ${finfo.can ? 'can' : ''}"><span class="t9sc-fupbadge">🏭 作坊 Lv.${flvl + 1}</span><div class="t9sc-fuptxt"><b>升级到 Lv.${flvl + 2}</b><small>提速 15%（${finfo.curSec}→${finfo.nextSec} 秒/份）· 每份 ${esc(f.outName)} ${fqty}→${finfo.nextQty} 个 · 要小镇 Lv.${finfo.needLv} · ${esc(T9.costText(finfo.cost))}</small></div><button type="button" class="t9sc-fact gold sm ${finfo.can ? '' : 'no'}" data-sc="fup" ${finfo.can ? '' : 'disabled'}>⬆️ 升级 ¥${finfo.cost.coins}</button></div>`;
       stage = `<div class="t9sc-frecipe">
-          <div class="t9sc-fout" style="--fc:${f.color || '#e7b84a'}"><span class="t9sc-foutico">${f.outIcon}</span><div><b>${esc(f.outName)} ×${f.outQty || 1}</b><small>每份 ${f.time} 秒${festNow.active ? ' · 🏮 ×' + festNow.facSpeed : ''}</small></div></div>
+          <div class="t9sc-fout" style="--fc:${f.color || '#e7b84a'}"><span class="t9sc-foutico">${f.outIcon}</span><div><b>${esc(f.outName)} ×${fqty}</b><small>每份 ${T9.facSec(f, flvl, now, festNow.facSpeed)} 秒${flvl > 0 ? ' · 作坊 Lv.' + (flvl + 1) : ''}${festNow.active ? ' · 🏮 ×' + festNow.facSpeed : ''}</small></div></div>
           <span class="t9sc-farrow">←</span>
           <div class="t9sc-fins">${facInChips(f, town)}</div>
         </div>
@@ -15537,6 +15606,7 @@ function t9SvgOrdersBoard() {
           <button type="button" class="t9sc-fact gold ${canMake ? '' : 'no'}" data-sc="fcook" ${canMake ? '' : 'disabled'}>▶ 开始制作一份</button>
           <button type="button" class="t9sc-fact green ${readyN ? '' : 'no'}" data-sc="fcollect" ${readyN ? '' : 'disabled'}>✅ 收取成品${readyN ? '（' + readyN + '）' : ''}</button>
         </div>
+        ${upHtml}
         <p class="t9sc-fhint">💡 ${esc(hint)}</p>`;
     } else if (stt.key === 'building') {
       const rem = Math.max(0, ((st.building && st.building.done) || now) - now), rc = rushCostOf(rem);
@@ -15609,17 +15679,26 @@ function t9SvgOrdersBoard() {
     if (!st || !st.built) return;
     if (st.queue.length >= 3) { snd('bad'); say('灶位满了，先收取成品或等一会儿', 'gold'); return; }
     if (!T9.takeGoods(town, f.in)) { snd('bad'); say('原料不够，先去种地或收原料', 'gold'); return; }
-    const fspd = T9.fest(now).facSpeed; const cookSec = Math.max(3, Math.round(f.time / fspd));
-    st.queue.push({ id: 'q' + now + Math.floor(Math.random() * 999), out: f.out, at: now, done: now + cookSec * 1000, ready: false });
-    snd('pop'); say(fspd > 1 ? `🏮 节庆加成：这份「${f.outName}」只要 ${cookSec} 秒（×${fspd}）` : `${f.outIcon}${f.outName} 下灶啦，${cookSec} 秒后出锅`, '');
+    const flvl = T9.facLvl(town, f.id); const fspd = T9.fest(now).facSpeed; const cookSec = T9.facSec(f, flvl, now, fspd);
+    const fqty = T9.facQty(f, flvl);
+    st.queue.push({ id: 'q' + now + Math.floor(Math.random() * 999), out: f.out, qty: fqty, at: now, done: now + cookSec * 1000, ready: false });
+    snd('pop'); say(fspd > 1 ? `🏮 节庆加成：这份「${f.outName}」只要 ${cookSec} 秒（×${fspd}）` : flvl > 0 ? `🏭 作坊 Lv.${flvl + 1}：${f.outIcon}${f.outName} 下灶啦，${cookSec} 秒后出锅 ×${fqty}` : `${f.outIcon}${f.outName} 下灶啦，${cookSec} 秒后出锅`, '');
+    try { save(); } catch (e) {} T9.refreshAll();
+  }
+  function facUp(fid) {
+    const town = T9.curTown(); const f = facDef(fid); if (!f) return; const now = Date.now();
+    const res = T9.facUp(town, f.id, now);
+    if (res.err) { snd('bad'); say(res.err === 'maxed' ? `「${f.name}」已经升到最高级 Lv.${T9.FAC_MAX + 1}` : res.err === 'unbuilt' ? '作坊还没建好' : res.err === 'lv' ? `升级要小镇 Lv.${res.needLv}` : res.err === 'cost' ? `盘缠或建材不够：需要 ${T9.costText(res.cost)}` : '没有这座作坊', 'gold'); return; }
+    snd('perfect'); say(`⬆️「${f.name}」升到 Lv.${res.lvl + 1}：加工提速 ${Math.round(res.lvl * 15)}%，每份产 ${res.qty} 个${f.outName}、${res.sec} 秒 / 份`, 'gold');
     try { save(); } catch (e) {} T9.refreshAll();
   }
   function facCollect(fid) {
     const town = T9.curTown(); const f = facDef(fid); if (!f) return; const st = town.facs[f.id]; if (!st) return;
-    let n = 0; const qty = f.outQty || 1;
+    let n = 0;
     for (let i = 0; i < st.queue.length;) {
       const q = st.queue[i];
       if (!q.ready) { i++; continue; }
+      const qty = q.qty || (f.outQty || 1);
       const add = T9.addGood(town, q.out, qty);
       if (add < qty) { snd('bad'); say('仓库满了，先交订单或扩仓再来收', 'gold'); break; }
       st.queue.splice(i, 1); n++;
@@ -15884,6 +15963,7 @@ function t9SvgOrdersBoard() {
       else if (act === 'fswitch') facSwitch(b.dataset.fid);
       else if (act === 'fcook') facCook(SC.fid);
       else if (act === 'fcollect') facCollect(SC.fid);
+      else if (act === 'fup') facUp(SC.fid);
       else if (act === 'frush') facRush(SC.fid, Number(b.dataset.qi));
       else if (act === 'fbuild') facBuild(SC.fid);
       else if (act === 'frushb') facRushBuild(SC.fid);
@@ -17104,7 +17184,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.25 · 开心牧场 + 机场候机厅 + 每日礼盒房 + 幸运转盘 + 荣誉墙 + 掌柜书房 + 矿洞 + 码头 + 动物园 + 博物馆 + 备料间 + 建设 + 订单 + 仓库 + 作坊 + 良田 + 火车站 全功能专属场景 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.26 · 作坊升级 + 开心牧场 + 机场候机厅 + 每日礼盒房 + 幸运转盘 + 荣誉墙 + 掌柜书房 + 矿洞 + 码头 + 动物园 + 博物馆 + 备料间 + 建设 + 订单 + 仓库 + 作坊 + 良田 + 火车站 全功能专属场景 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
