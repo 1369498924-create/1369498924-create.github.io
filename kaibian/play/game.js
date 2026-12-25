@@ -5789,7 +5789,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.17</span>
+      <span class="v2m-kicker">掌柜手册 · v9.18</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5797,8 +5797,8 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇也用上了真 3D——农田土垄与作物、作坊锯齿厂房和冒烟的烟囱、坡顶小楼与社区建筑、码头/矿井/动物园/博物馆、机场塔台客机、火车站与奔跑的小火车、开遍全球餐馆（招牌、雨棚、灯笼、遮阳伞）、订单木牌、树花路灯，全部是有体积的立体模型，会随风摆动、按真实时间变换昼夜光色。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e05a9a">🌍</span><b>8 · 开新城（环球航线）</b><p>点底部「环球」→ 选下一座城市 → 付盘缠开城：地球转一圈飞到新城，展示当地地标与招牌小吃，进店就有新的原料、作坊、加工品和菜式。8 城：曼谷 → 东京 → 开罗 → 巴黎 → 罗马 → 墨西哥城 → 悉尼 → 纽约。</p></div>
@@ -7552,7 +7552,8 @@ function k4StageInfo(slot) {
     }
   }
   if (d.scooped && d.scooped.some(s => s.slotKey === slot.key)) return { code: 'cook', label: '沥油装袋' };
-  const tok = d.ready.find(t => t.slotKey === slot.key);
+  let tok = d.ready.find(t => t.slotKey === slot.key);
+  if (!tok && kcIsOilDish(slot.dish.id)) tok = (d.ready || []).find(t => t.bagged && !t.slotKey && t.state === 'done' && t.dishId === slot.dish.id);
   if (tok) return tok.state === 'done' ? { code: 'done', label: '端给我！' } : { code: 'waste', label: '已离店' };
   if (k4HasInProgress(slot.key)) return { code: 'cook', label: '烹制中' };
   return { code: 'new', label: '点我接单' };
@@ -7628,7 +7629,7 @@ function k4CustomerLeaves(slot) {
   for (const sid in day.stations) {
     day.stations[sid] = day.stations[sid].map(it => (it && it.slotKey === slot.key) ? null : it);
   }
-  day.ready = day.ready.filter(t => t.slotKey !== slot.key);
+  day.ready = day.ready.filter(t => t.slotKey !== slot.key || t.bagged);
   if (day.scooped) day.scooped = day.scooped.filter(s => s.slotKey !== slot.key);
   if (k4SelToken && !day.ready.some(t => t.id === k4SelToken)) k4SelToken = null;
   toast(`${slot.customer.name}等不及，气鼓鼓地走了`, 'bad');
@@ -7713,8 +7714,9 @@ function k4OnSlotClick(key) {
     if (tok) { k4DropTokenToSlot(tok.id, key); return; }
     k4SelToken = null;
   }
-  const doneTok = day.ready.find(t => t.slotKey === key && t.state === 'done');
-  if (doneTok) { k4ServeToken(doneTok.id); return; }
+  let doneTok = day.ready.find(t => t.slotKey === key && t.state === 'done');
+  if (!doneTok && kcIsOilDish(slot.dish.id)) doneTok = (day.ready || []).find(t => t.bagged && !t.slotKey && t.state === 'done' && t.dishId === slot.dish.id);
+  if (doneTok) { k4ServeToken(doneTok.id, key); return; }
   if (k4HasInProgress(key)) {
     if (day.active !== key) toast('这位客人的菜已经在做啦，看看灶台或出餐口');
     else if (day.prep && kcIsOilDish(day.prep.dishId)) { toast('把案板上的生薯条拖进油锅（或点一下生薯条）', 'gold'); kcPulseEl('#k4Bench'); kcPulseEl('.k4-st[data-st="fry"]'); }
@@ -8079,19 +8081,17 @@ function k4OilBag(scoopedId) {
   const day = ui.day; if (!day || !day.scooped) return;
   const i = day.scooped.findIndex(s => s.id === scoopedId); if (i < 0) return;
   const s = day.scooped[i];
-  const slot = kcSlotByKey(s.slotKey);
-  if (!slot) {
-    day.scooped.splice(i, 1);
-    toast('这位客人已经走了，这份薯条只能倒掉', 'bad');
-    k4RenderCounter(); k4RenderHall(true);
-    return;
+  const bagsNow = day.ready.filter(t => t.bagged && t.state !== 'waste').length;
+  const others = day.ready.length - day.ready.filter(t => t.bagged).length;
+  if (others >= KC_READY_MAX || bagsNow >= 4) {
+    toast(bagsNow >= 4 ? '薯条储存架满了（最多存 4 袋），先端给点薯条的客人腾地方' : '前台摆满了，先把做好的端给客人腾个位置', 'gold');
+    kcPulseEl('#k4Counter'); return;
   }
-  if (day.ready.length >= KC_READY_MAX) { toast('前台摆满了，先把做好的端给客人腾个位置', 'gold'); kcPulseEl('#k4Counter'); return; }
   day.scooped.splice(i, 1);
-  day.ready.push({ id: 't' + (++day.seq), slotKey: s.slotKey, dishId: s.dishId, dishArt: s.dishArt, vessel: 'bag', bagged: true,
+  day.ready.push({ id: 't' + (++day.seq), slotKey: null, dishId: s.dishId, dishArt: s.dishArt, vessel: 'bag', bagged: true, stock: true,
     state: 'done', accuracy: s.accuracy, doneness: s.doneness, extras: s.extras });
   sfx('pop');
-  toast(`🍟 装袋完成，一份「${slot.dish.name}」摆上前台！拖给${slot.customer.name}（或点袋子再点客人）`, 'good');
+  toast(`🍟 装好一袋，摆上储存架！现在存着 ${bagsNow + 1}/4 袋 —— 谁的薯条单来了，点他或点袋子就能直接端给他`, 'good');
   k4RenderCounter(); k4RenderPickup(); k4RenderHall(true);
   kcPulseEl('#k4Counter');
 }
@@ -8184,22 +8184,25 @@ function k4DropTokenToSlot(tokId, key) {
   const slot = kcSlotByKey(key);
   const slEl = document.querySelector(`.k4-slot[data-key="${key}"]`);
   if (!slot) { sfx('bad'); toast('这位客人已经走了…', 'bad'); return; }
-  if (tok.slotKey !== key || tok.dishId !== slot.dish.id) {
+  const okOwn = tok.slotKey === key && tok.dishId === slot.dish.id;
+  const okStock = !tok.slotKey && tok.bagged && tok.dishId === slot.dish.id;
+  if (!okOwn && !okStock) {
     sfx('bad');
     const owner = kcSlotByKey(tok.slotKey);
-    toast(`上错客人啦！这份是${owner ? owner.customer.name + '的' : '别人的'}`, 'bad');
+    toast(tok.bagged ? `上错客人啦！${slot.customer.name}没点这份` : `上错客人啦！这份是${owner ? owner.customer.name + '的' : '别人的'}`, 'bad');
     if (slEl) shakeEl(slEl);
     return;
   }
   k4SelToken = null;
-  k4ServeToken(tokId);
+  k4ServeToken(tokId, key);
 }
 
 /* ---------- 上菜结算（沿用 v3 的评分与连击规则） ---------- */
-function k4ServeToken(id) {
+function k4ServeToken(id, forKey) {
   const day = ui.day; if (!day) return;
   const tok = day.ready.find(t => t.id === id); if (!tok || tok.state !== 'done') return;
-  const slot = kcSlotByKey(tok.slotKey);
+  if (tok.bagged && !tok.slotKey && !forKey) { toast('点一下袋子拿起来，再点要这份薯条的客人'); return; }
+  const slot = kcSlotByKey(forKey || tok.slotKey);
   if (!slot) { tok.state = 'waste'; k4RenderPickup(); toast('这位客人已经走了，这份只能倒掉'); return; }
   const order = slot.order, dish = slot.dish, city = getCity(day.cityId);
   if (order.dishId !== tok.dishId) { toast('上错菜啦！', 'bad'); return; }
@@ -8494,6 +8497,13 @@ function k4CounterHtml(day) {
     }
     const sel = k4SelToken === tok.id;
     const don = tok.doneness === 'perfect' ? '火候刚好 ✓' : tok.doneness === 'good' ? '微过火 ✓' : '偏生 ✓';
+    if (!tok.slotKey) {
+      const n = day.ready.filter(t => t.bagged && !t.slotKey && t.state === 'done').indexOf(tok) + 1;
+      return `<button class="k4-bag-token is-stock ${sel ? 'is-sel' : ''}" data-k4="token" data-id="${tok.id}" aria-label="储存的薯条袋第 ${n} 袋，点我端给点薯条的客人">
+        <img class="k4-bag-img" src="${k4Spr('wb_fries_bag')}" alt="" draggable="false">
+        <span class="k4-bag-cap"><b>${sel ? '点客人上菜' : '🍟 薯条 ' + n}</b><i>${sel ? '端在手里啦' : '点我端给客人'}</i></span>
+      </button>`;
+    }
     return `<button class="k4-bag-token ${sel ? 'is-sel' : ''}" data-k4="token" data-id="${tok.id}" aria-label="袋装薯条，端给 ${slot ? slot.customer.name : '客人'}">
       <span class="k4-bag-av">${slot ? avatarSvg(slot.customer, { mini: true }) : '👋'}</span>
       <img class="k4-bag-img" src="${k4Spr('wb_fries_bag')}" alt="" draggable="false">
@@ -8501,7 +8511,7 @@ function k4CounterHtml(day) {
     </button>`;
   }).join('');
   const empty = (!scooped.length && !bags.length)
-    ? `<em class="k4-ctr-hint">前台台面 · 油锅捞出的薯条拖进薯条袋，装好的一袋袋摆这儿</em>` : '';
+    ? `<em class="k4-ctr-hint">前台台面 · 油锅捞出的薯条拖进薯条袋，装好的袋子放储存架（最多存 4 袋，客人来了直接端）</em>` : '';
   return `<div class="k4-ctr-spot">
       <button class="k4-bagspot ${scooped.length ? 'is-ready' : ''}" id="k4BagSpot" data-k4="bagspot" aria-label="薯条袋">
         <img src="${k4Spr('wb_bag_spot')}" alt="" draggable="false"><span>薯条袋</span>
@@ -9197,7 +9207,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.17</span>
+      <span class="v2m-kicker">掌柜手册 · v9.18</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9205,8 +9215,8 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇也用上了真 3D——农田土垄与作物、作坊锯齿厂房和冒烟的烟囱、坡顶小楼与社区建筑、码头/矿井/动物园/博物馆、机场塔台客机、火车站与奔跑的小火车、开遍全球餐馆（招牌、雨棚、灯笼、遮阳伞）、订单木牌、树花路灯，全部是有体积的立体模型，会随风摆动、按真实时间变换昼夜光色。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#e05a9a">🌍</span><b>8 · 开新城（环球航线）</b><p>点底部「环球」→ 选下一座城市 → 付盘缠开城：地球转一圈飞到新城，展示当地地标与招牌小吃，进店就有新的原料、作坊、加工品和菜式。8 城：曼谷 → 东京 → 开罗 → 巴黎 → 罗马 → 墨西哥城 → 悉尼 → 纽约。</p></div>
@@ -13167,7 +13177,7 @@ function t9SvgOrdersBoard() {
 
 /* ===== town_3d_v9.js ===== */
 /* ============================================================
-   开遍全球餐馆 v9.17 · 真 3D 小镇（Three.js / WebGL 实时渲染）
+   开遍全球餐馆 v9.18 · 透视 3D 沙盘小镇（Three.js / WebGL 实时渲染，可拖动旋转）
    —— 用正交 3/4 俯视相机把小镇搭成一个有体积的立体场景：
       农田土垄 + 作物、4 座作坊（锯齿厂房 + 烟囱炊烟）、8 块宅基地（坡顶小楼 / 社区建筑 / 空地）、
       环球机场（跑道 + 塔台 + 客机）、火车站（站台 + 铁轨 + 小火车）、码头 / 矿井 / 动物园 / 博物馆、
@@ -13181,6 +13191,7 @@ function t9SvgOrdersBoard() {
   const T3 = {};
   const S = { renderer: null, scene: null, cam: null, canvas: null, sig: '', raf: 0, anims: [], puffs: [], parts: [], W: 0, H: 0, on: false, t0: 0, city: '' };
   const PI = Math.PI;
+  S.az = 0; S.el = 0.70; S.d = 1400; S.d0 = 1400; S.picks = []; S.drag = null;
 
   /* ---------- 小工具 ---------- */
   function seeded(seed) { let s = (seed >>> 0) || 7; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
@@ -13664,37 +13675,114 @@ function t9SvgOrdersBoard() {
     const cv = document.createElement('canvas'); cv.className = 't9-gl'; cv.setAttribute('aria-hidden', 'true');
     sw.insertBefore(cv, sw.firstChild);
     try {
-      S.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'default' });
+      S.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: true, powerPreference: 'default' });
     } catch (e) { S.renderer = null; try { cv.remove(); } catch (e2) {} return false; }
-    S.renderer.setClearColor(0x8fd3ee, 1);
+    S.renderer.setClearColor(0x000000, 0);
     S.canvas = cv;
+    if (!sw.querySelector('.t9-sky')) { const sky = document.createElement('div'); sky.className = 't9-sky'; sw.insertBefore(sky, cv); }
+    S.skyEl = sw.querySelector('.t9-sky');
     S.scene = new THREE.Scene();
-    S.scene.background = new THREE.Color(0x8fd3ee);
     const hemi = new THREE.HemisphereLight(0xfff6e8, 0x6a7a5a, 0.55); S.scene.add(hemi);
     const sun = new THREE.DirectionalLight(0xfff2d8, 0.42); sun.position.set(-260, 520, 380); S.scene.add(sun);
     const fill = new THREE.DirectionalLight(0xffe4c0, 0.10); fill.position.set(300, 260, 320); S.scene.add(fill);
     S.lights = { hemi: hemi, sun: sun, fill: fill };
-    S.cam = new THREE.OrthographicCamera(-720, 720, 400, -400, 1, 4000);
-    S.pitch = 52 * PI / 180;
-    S.cam.position.set(0, Math.sin(S.pitch) * 1000, Math.cos(S.pitch) * 1000);
-    S.cam.lookAt(0, 0, 0);
+    S.cam = new THREE.PerspectiveCamera(32, 1, 20, 12000);
+    S.az = 0; S.el = 0.70;
+    /* 射线拾取：直接点 3D 场景里的建筑（旋转视角后照样点得准），命中就触发原 DOM 热区的 click */
+    const ray = new THREE.Raycaster(); const ndc = new THREE.Vector2();
+    S.hitAt = function (ev) {
+      if (!S.picks || !S.picks.length) return null;
+      const r = cv.getBoundingClientRect();
+      ndc.x = ((ev.clientX - r.left) / r.width) * 2 - 1; ndc.y = -((ev.clientY - r.top) / r.height) * 2 + 1;
+      ray.setFromCamera(ndc, S.cam);
+      let best = null, bd = Infinity;
+      for (let i = 0; i < S.picks.length; i++) {
+        const hs = ray.intersectObject(S.picks[i].mesh, false);
+        if (hs.length && hs[0].distance < bd) { bd = hs[0].distance; best = S.picks[i]; }
+      }
+      return best;
+    };
+    cv.style.pointerEvents = 'auto'; cv.style.touchAction = 'none'; cv.style.cursor = 'grab';
+    let down = null;
+    cv.addEventListener('pointerdown', function (ev) {
+      down = { x: ev.clientX, y: ev.clientY, az: S.az, el: S.el, t: Date.now(), moved: false };
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      cv.style.cursor = 'grabbing'; S.drag = down;
+    });
+    cv.addEventListener('pointermove', function (ev) {
+      if (down) {
+        const dx = ev.clientX - down.x, dy = ev.clientY - down.y;
+        if (!down.moved && Math.abs(dx) + Math.abs(dy) > 7) down.moved = true;
+        if (down.moved) {
+          S.az = Math.max(-0.62, Math.min(0.62, down.az - dx * 0.0042));
+          S.el = Math.max(0.40, Math.min(1.00, down.el + dy * 0.0028));
+          S.d = S.d0 * (1 + 0.26 * Math.abs(S.az));
+          setCam(S.d);
+        }
+      } else {
+        cv.style.cursor = S.hitAt(ev) ? 'pointer' : 'grab';
+      }
+    });
+    function up(ev) {
+      if (!down) return;
+      const d0 = down; down = null; S.drag = null; cv.style.cursor = 'grab';
+      if (d0.moved && S.hintEl) S.hintEl.classList.add('is-off');
+      if (!d0.moved && Date.now() - d0.t < 700) {
+        let h = null; try { h = S.hitAt(ev); } catch (e) {}
+        if (h && h.el) { try { h.el.click(); } catch (e) {} }
+      }
+    }
+    cv.addEventListener('pointerup', up);
+    cv.addEventListener('pointercancel', function () { down = null; S.drag = null; cv.style.cursor = 'grab'; });
+    /* v9.18 操作提示：首次进镇浮在底部，拖动一次或 10 秒后淡出 */
+    if (!sw.querySelector('.t9-rot-hint')) {
+      const hint = document.createElement('div'); hint.className = 't9-rot-hint';
+      hint.innerHTML = '<i>↔</i> 按住拖动 · 旋转看 3D 小镇';
+      sw.appendChild(hint); S.hintEl = hint;
+      setTimeout(function () { if (S.hintEl) S.hintEl.classList.add('is-off'); }, 10000);
+    }
     return true;
   }
 
+  /* 透视相机：真正的 3/4 立体视角，可拖动旋转（方位角 ±35°、俯角 23°–57°） */
+  const TARGET = new THREE.Vector3(0, 26, -4);
+  function setCam(d) {
+    const el = S.el, az = S.az;
+    S.cam.position.set(TARGET.x + Math.sin(az) * Math.cos(el) * d, TARGET.y + Math.sin(el) * d, TARGET.z + Math.cos(az) * Math.cos(el) * d);
+    S.cam.lookAt(TARGET);
+  }
   function fit() {
     const sw = document.querySelector('.t9-stagewrap'); if (!sw || !S.renderer) return;
     const W = sw.clientWidth || 1280, H = sw.clientHeight || 720;
-    const wr = document.getElementById('t9World').getBoundingClientRect();
-    if (W < 10 || H < 10 || wr.width < 10) return;
+    if (W < 10 || H < 10) return;
     S.W = W; S.H = H;
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
-    S.renderer.setPixelRatio(dpr);
+    S.renderer.setPixelRatio(Math.min(2, window.devicePixelRatio || 1));
     S.renderer.setSize(W, H, false);
-    // 正交相机：让地面平面 x∈[-640,640] ↔ 世界的横向像素、z∈[-360,360] ↔ 纵向像素
-    const hw = 640 * W / wr.width;
-    const hh = 360 * Math.sin(S.pitch) * H / wr.height;
-    S.cam.left = -hw; S.cam.right = hw; S.cam.top = hh; S.cam.bottom = -hh;
-    S.cam.updateProjectionMatrix();
+    S.cam.aspect = W / H;
+    // 二分求「刚好把整座岛（含最高屋顶）装进画面」的相机距离
+    const ax = 0.975, ay = 0.905;
+    const pts = [[-686, 0, -398], [686, 0, -398], [-686, 0, 408], [686, 0, 408], [0, 112, 0], [-330, 106, 0], [330, 106, 0], [500, 98, 230], [-500, 74, 250], [600, 78, -60], [-640, 66, -60], [0, 30, 408]];
+    let lo = 500, hi = 9000;
+    const v = new THREE.Vector3();
+    for (let it = 0; it < 24; it++) {
+      const mid = (lo + hi) / 2;
+      setCam(mid); S.cam.updateProjectionMatrix(); S.cam.updateMatrixWorld();
+      let ok = true;
+      for (let i = 0; i < pts.length; i++) {
+        v.set(pts[i][0], pts[i][1], pts[i][2]).project(S.cam);
+        if (Math.abs(v.x) > ax || Math.abs(v.y) > ay || v.z > 1) { ok = false; break; }
+      }
+      if (ok) hi = mid; else lo = mid;
+    }
+    S.d0 = Math.round(hi); S.d = S.d0 * (1 + 0.26 * Math.abs(S.az));
+    setCam(S.d); S.cam.updateProjectionMatrix();
+  }
+
+  function pickMat() { return bas(0xffffff, { transparent: true, opacity: 0, depthWrite: false, colorWrite: false }); }
+  function addPick(root, el, r, zoff, h) {
+    const m = new THREE.Mesh(gBox(Math.max(20, r.w * 0.94), h, Math.max(20, r.d * 0.9)), pickMat());
+    m.position.set(r.x, h / 2, r.z + zoff); m.renderOrder = -1;
+    root.add(m); S.picks.push({ mesh: m, el: el });
   }
 
   S.animPush = function (fn) { S.anims.push(fn); };
@@ -13712,37 +13800,40 @@ function t9SvgOrdersBoard() {
     S.anims = []; S.puffs = [];
     const root = new THREE.Group(); scene.add(root);
 
-    // ---- 地面：草地 + 马路 + 各区地坪 ----
-    const ground = new THREE.Group(); ground.position.y = -0.4; root.add(ground);
-    flat(ground, 1, PL.grass, 0, 0, 0, 4000, 3000).rotation.x = -PI / 2;
-    for (let k = -4; k <= 4; k++) flat(ground, 1, tone(PL.grass, k % 2 ? 0.035 : -0.02), k * 156, 0.004, 0, 150, 3000, 0.55);
-    flat(ground, 1, tone(PL.grass, -0.035), 0, 0.02, -300, 1400, 110, 0.45);
+    // ---- 地面：立体沙盘岛屿（泥土侧壁 + 岩层 + 草皮）+ 马路 ----
+    S.picks = [];
+    const ground = new THREE.Group(); root.add(ground);
+    box(ground, 1376, 64, 806, 0x8a5a3a, 0, -33, 4);
+    box(ground, 1374, 10, 800, 0x6b4630, 0, -30, 4);
+    box(ground, 1392, 14, 822, 0x5f3f2c, 0, -72, 4);
+    box(ground, 1382, 6, 812, tone(PL.grass, -0.015), 0, -3, 4);
+    for (let k = -4; k <= 4; k++) box(ground, 150, 0.5, 800, tone(PL.grass, k % 2 ? 0.045 : -0.025), k * 152, 0.25, 4);
     // 马路
-    box(root, 1400, 1, 15, PL.road, 0, 0.1, -81);
-    box(root, 1400, 1, 15, PL.road, 0, 0.1, 53);
-    box(root, 15, 1, 760, PL.road, 290, 0.1, -10);
+    box(root, 1352, 1, 15, PL.road, 0, 0.1, -81);
+    box(root, 1352, 1, 15, PL.road, 0, 0.1, 53);
+    box(root, 15, 1, 780, PL.road, 290, 0.1, -8);
     for (let k = -23; k <= 23; k++) { if (Math.abs(k * 30) > 26 && Math.abs(k * 30 - 290) > 12) box(root, 12, 0.5, 2, 0xffffff, k * 29, 0.7, -81); }
-    for (let k = -8; k <= 8; k++) { if (Math.abs(k * 30 - 290) > 12) box(root, 12, 0.5, 2, 0xffffff, k * 30 - 10, 0.7, 53); }
-    for (let k = -9; k <= 9; k++) box(root, 2, 0.5, 12, 0xffffff, 290, 0.7, k * 36 - 6);
+    for (let k = -22; k <= 22; k++) { if (Math.abs(k * 30) > 26 && Math.abs(k * 30 - 290) > 12) box(root, 12, 0.5, 2, 0xffffff, k * 30 - 10, 0.7, 53); }
+    for (let k = -10; k <= 10; k++) box(root, 2, 0.5, 12, 0xffffff, 290, 0.7, k * 36 - 6);
 
     // ---- 读 DOM 热区 ----
     const q = function (sel) { return Array.prototype.slice.call(stage.querySelectorAll(sel)); };
     // 1) 街坊订单木牌
-    q('.t9-board').forEach(function (el) { const r = rectToWorld(el.getBoundingClientRect(), wr); const m = makeBoard(); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); });
+    q('.t9-board').forEach(function (el) { const r = rectToWorld(el.getBoundingClientRect(), wr); const m = makeBoard(); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); addPick(root, el, r, 8, 76); });
     // 2) 田地前的地坪
     const fz = stage.querySelector('.t9-farmzone');
     if (fz) { const r = rectToWorld(fz.getBoundingClientRect(), wr); flat(root, 1, PL.grass, r.x, 0.02, r.z, r.w * 1.02, r.d * 1.04).rotation.x = -PI / 2; box(root, r.w + 8, 3, r.d + 4, 0x9ed27a, r.x, 0.8, r.z).scale.y = 1; }
     // 3) 田块
     q('.t9-plot').forEach(function (el, i) {
       const r = rectToWorld(el.getBoundingClientRect(), wr);
-      const m = makePlot(i, String(el.className), town, P); m.position.set(r.x, 0, r.z); root.add(m);
+      const m = makePlot(i, String(el.className), town, P); m.position.set(r.x, 0, r.z); root.add(m); addPick(root, el, r, 0, 44);
     });
     // 4) 作坊
     const facDefs = {}; try { const c = (window.T9_CITY || {})[P.currentCity]; (c && c.factories || []).forEach(function (f) { facDefs[f.id] = f; }); } catch (e) {}
     q('.t9-fslot').forEach(function (el, i) {
       const r = rectToWorld(el.getBoundingClientRect(), wr);
       const f = facDefs[el.dataset.fid] || null;
-      const m = makeFactory(i + 1, String(el.className), f, P); m.position.set(r.x, 0, r.z + 16); m.scale.setScalar(0.94); root.add(m);
+      const m = makeFactory(i + 1, String(el.className), f, P); m.position.set(r.x, 0, r.z + 16); m.scale.setScalar(0.94); root.add(m); addPick(root, el, r, 16, 82);
     });
     // 5) 住宅 / 社区建筑 / 空地
     q('.t9-slot').forEach(function (el, i) {
@@ -13760,31 +13851,33 @@ function t9SvgOrdersBoard() {
         try { const b = (town.bldgs || [])[i]; cat = b ? b.cat : ''; type = b ? b.type : ''; } catch (e) {}
         m = (cat === 'house' || !cat) ? makeHouse(i + 3, null, PL) : makeCommunity(i + 1, null, PL);
       }
-      m.position.set(r.x, 0, r.z + (/\bempty\b/.test(cls) ? 0 : 20)); m.scale.setScalar(/\bempty\b/.test(cls) ? 1 : 0.92); root.add(m);
+      const emp = /\bempty\b/.test(cls);
+      m.position.set(r.x, 0, r.z + (emp ? 0 : 20)); m.scale.setScalar(emp ? 1 : 0.92); root.add(m);
+      addPick(root, el, r, emp ? 0 : 20, emp ? 34 : 86);
     });
     // 6) 装饰排
     q('.t9-deco').forEach(function (el, i) {
       const r = rectToWorld(el.getBoundingClientRect(), wr);
-      const m = makeDeco(i, /\bon\b/.test(String(el.className))); m.position.set(r.x, 0, r.z + 4); root.add(m);
+      const m = makeDeco(i, /\bon\b/.test(String(el.className))); m.position.set(r.x, 0, r.z + 4); root.add(m); addPick(root, el, r, 4, 42);
     });
     // 7) 环球机场
     const ap = stage.querySelector('.t9-airport');
-    if (ap) { const r = rectToWorld(ap.getBoundingClientRect(), wr); const m = makeAirport(String(ap.className), PL); m.position.set(r.x, 0, r.z + 14); root.add(m); }
+    if (ap) { const r = rectToWorld(ap.getBoundingClientRect(), wr); const m = makeAirport(String(ap.className), PL); m.position.set(r.x, 0, r.z + 14); root.add(m); addPick(root, ap, r, 14, 78); }
     // 8) 火车站
     const st = stage.querySelector('.t9-station');
-    if (st) { const r = rectToWorld(st.getBoundingClientRect(), wr); const m = makeStation(String(st.className), town, PL); m.position.set(r.x, 0, r.z + 12); root.add(m); }
+    if (st) { const r = rectToWorld(st.getBoundingClientRect(), wr); const m = makeStation(String(st.className), town, PL); m.position.set(r.x, 0, r.z + 12); root.add(m); addPick(root, st, r, 12, 70); }
     // 9) 特色建筑
     q('.t9-spec').forEach(function (el) {
       const r = rectToWorld(el.getBoundingClientRect(), wr);
       const id = el.dataset.id || ''; if (!id) return;
-      const m = makeSpec(id, String(el.className), PL); m.position.set(r.x, 0, r.z + 12); m.scale.setScalar(0.96); root.add(m);
+      const m = makeSpec(id, String(el.className), PL); m.position.set(r.x, 0, r.z + 12); m.scale.setScalar(0.96); root.add(m); addPick(root, el, r, 12, 68);
     });
     // 10) 餐馆
     const rest = stage.querySelector('.t9-rest');
-    if (rest) { const r = rectToWorld(rest.getBoundingClientRect(), wr); const m = makeRestaurant(PL); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); }
+    if (rest) { const r = rectToWorld(rest.getBoundingClientRect(), wr); const m = makeRestaurant(PL); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); addPick(root, rest, r, 8, 94); }
     // 11) 湖边绿地
     const za = stage.querySelector('.t9-zooamb');
-    if (za) { const r = rectToWorld(za.getBoundingClientRect(), wr); const m = makeZooLake(/\bzooamb\b/.test(String(za.className)) && !/idle/.test(String(za.className))); m.position.set(r.x, 0, r.z); root.add(m); }
+    if (za) { const r = rectToWorld(za.getBoundingClientRect(), wr); const m = makeZooLake(/\bzooamb\b/.test(String(za.className)) && !/idle/.test(String(za.className))); m.position.set(r.x, 0, r.z); root.add(m); addPick(root, za, r, 2, 28); }
 
     // ---- 风景：树、花、路灯（沿空地/路旁，避开上面各区块）----
     const trees = [[-622, 172, 0.9], [-248, 172, 0.8], [-622, -292, 0.85], [-248, -286, 0.75], [288, -300, 0.8], [624, -300, 0.85], [288, 190, 0.7], [626, 190, 0.75], [160, -292, 0.65], [-120, -294, 0.7], [-420, -300, 0.7], [628, 56, 0.62], [-628, -200, 0.6], [100, 262, 0.85], [-60, 266, 0.8], [230, 262, 0.7], [-320, 262, 0.9], [-500, 262, 0.8], [520, 268, 0.72], [-610, 62, 0.6]];
@@ -13856,8 +13949,10 @@ function t9SvgOrdersBoard() {
       S.lights.sun.intensity = 0.10 + 0.32 * dayK;
       S.lights.sun.color.setRGB(1, 0.76 + 0.22 * dayK - 0.22 * dusk, 0.56 + 0.40 * dayK - 0.36 * dusk);
       S.lights.fill.intensity = 0.04 + 0.07 * dayK;
-      const bg = 0.25 + 0.72 * dayK;
-      S.renderer.setClearColor(new THREE.Color(0.56 * bg + 0.06 * dusk, 0.80 * bg + 0.04 * dusk, 0.93 * (0.35 + 0.65 * dayK) - 0.06 * dusk), 1);
+      if (S.skyEl && S.skyEl.style) {
+        const k = 0.28 + 0.72 * dayK;
+        S.skyEl.style.filter = 'brightness(' + (0.42 + 0.58 * dayK).toFixed(2) + ') saturate(' + (0.7 + 0.3 * k).toFixed(2) + ')';
+      }
     }
     try { S.renderer.render(S.scene, S.cam); } catch (e) {}
   }
@@ -13865,7 +13960,9 @@ function t9SvgOrdersBoard() {
   T3.start = function () { if (S.raf) return; S.raf = requestAnimationFrame(frame); };
   T3.stop = function () { if (S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; } };
   T3.sync = sync;
-  T3.info = function () { const sw = document.querySelector('.t9-stagewrap'); return { on: !!S.raf, canvas: !!S.canvas, W: S.W, H: S.H, sig: S.sig.slice(0, 80), anims: S.anims.length, puffs: S.puffs.length, buildErr: S.buildErr || null, canvasRect: sw ? (function () { const r = sw.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })() : null }; };
+  T3.picksInfo = function () { const r = S.canvas ? S.canvas.getBoundingClientRect() : { left: 0, top: 0, width: 1, height: 1 }; const v = new THREE.Vector3(); return S.picks.map(function (p, i) { v.copy(p.mesh.position).project(S.cam); return { i: i, cls: String(p.el.className || ''), x: Math.round(r.left + (v.x + 1) / 2 * r.width), y: Math.round(r.top + (1 - v.y) / 2 * r.height) }; }); };
+  T3.resetView = function () { S.az = 0; S.el = 0.70; S.d = S.d0; setCam(S.d); };
+  T3.info = function () { const sw = document.querySelector('.t9-stagewrap'); return { on: !!S.raf, canvas: !!S.canvas, W: S.W, H: S.H, az: +S.az.toFixed(3), el: +S.el.toFixed(3), d: S.d, picks: S.picks.length, sig: S.sig.slice(0, 80), anims: S.anims.length, puffs: S.puffs.length, buildErr: S.buildErr || null, canvasRect: sw ? (function () { const r = sw.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })() : null }; };
   window.T9_3D = T3;
 
   /* ---------- 挂到既有刷新链上 ---------- */
@@ -15731,7 +15828,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.17 · 真 3D 小镇 · 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 真 3D 立体小镇 + 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.18 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
