@@ -4530,13 +4530,25 @@ let lastToastKey = '', lastToastAt = 0;
 function toast(msg, kind = '') {
   const root = $('#toastRoot'); if (!root) return;
   const key = kind + '|' + msg, now = Date.now();
-  if (key === lastToastKey && now - lastToastAt < 1400) return; // 同一句提示短时间只弹一次，避免连点叠成一堵墙
+  const tipsOn = (typeof P !== 'undefined' && P && P.tips === true); // v9.16：智能提示默认关闭
+  if (!tipsOn) {
+    // 关闭智能提示时只保留「gold 奖励/解锁」提示，且 6 秒内最多 1 条；其余提示一律不弹
+    if (kind !== 'gold') return;
+    if (now - (toast._goldAt || 0) < 6000) return;
+    toast._goldAt = now;
+  }
+  if (key === lastToastKey && now - lastToastAt < 4000) return; // 同一句提示 4 秒内只弹一次
+  // v9.16：提示减量——8 秒内最多 4 条；非金币类普通提示 8 秒内最多 2 条，其余直接忽略，避免刷屏
+  window.__tq = window.__tq || { at: [], plain: 0 };
+  const q = window.__tq; q.at = q.at.filter(t => now - t < 8000);
+  if (kind) { if (q.at.length >= 4) return; q.at.push(now); q.plain = 0; }
+  else { if (q.at.length >= 3 || q.plain >= 1) return; q.at.push(now); q.plain++; }
   lastToastKey = key; lastToastAt = now;
-  while (root.children.length >= 3) root.firstElementChild.remove();
+  while (root.children.length >= 2) root.firstElementChild.remove();
   const el = document.createElement('div'); el.className = 'toast ' + kind; el.textContent = msg;
   root.appendChild(el);
-  setTimeout(() => { el.style.transition = 'opacity .3s, transform .3s'; el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; }, 2400);
-  setTimeout(() => el.remove(), 2750);
+  setTimeout(() => { el.style.transition = 'opacity .3s, transform .3s'; el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; }, 1900);
+  setTimeout(() => el.remove(), 2250);
 }
 function closeOverlay() {
   if (ui.overlay === 'onboarding') { P.tutorialSeen = true; save(); }
@@ -4749,8 +4761,12 @@ renderAll();
    —— 小镇/标题：木琴 + 拨弦 + 风铃，轻柔；厨房：加木鱼、沙锤、小鼓，热闹
    —— 首次点击/触摸后启动（满足 iOS / Android 手势策略），随声音开关启停
    ============================================================ */
-const BGM_BEAT = 60 / 112 / 2; // 八分音符 ≈ 0.268s
-const BGM_LOOP_STEPS = 64;     // 8 小节 × 8 个八分音符 ≈ 17.1 秒
+const BGM_LOOP_STEPS = 64;     // 8 小节 × 8 个八分音符
+/* v9.16：四首原创循环配乐（同一套五声合成器，不同调式 / 速度 / 编排）
+   A 江南小调  C 宫五声 112bpm 木琴 + 拨弦（标题 / 小镇）
+   B 巴蜀麻辣  D 羽五声 132bpm 木琴 + 木鱼 + 鼓点（3D 后厨做菜）
+   C 云端西餐  F 宫五声  98bpm 钟琴 + 暖垫（飞机客舱）
+   D 岭南茶楼  G 宫五声 104bpm 拨弦 + 滑音（标题 / 小镇 第二首） */
 const BGM_CHORDS = [
   { root: 48, fifth: 55, pad: [60, 64, 67], arp: [72, 76, 79, 84] }, // C
   { root: 45, fifth: 52, pad: [57, 60, 64], arp: [69, 72, 76, 81] }, // Am
@@ -4761,19 +4777,64 @@ const BGM_CHORDS = [
   { root: 48, fifth: 55, pad: [60, 64, 67], arp: [72, 76, 79, 84] }, // C
   { root: 45, fifth: 52, pad: [57, 60, 64], arp: [69, 72, 76, 81] }  // Am
 ];
-/* 旋律音符（MIDI，0 表示休止）：前 4 小节 A 段 → 后 4 小节 B 段 */
 const BGM_MELODY = [
-  // A：C | Am | F | G
   76, 0, 79, 81, 79, 76, 74, 0,
   72, 0, 74, 76, 81, 79, 76, 0,
   81, 79, 76, 74, 72, 74, 76, 0,
   74, 76, 79, 81, 79, 0, 74, 0,
-  // B：F | G | C | Am
   74, 76, 79, 81, 79, 76, 74, 0,
   76, 79, 81, 84, 81, 79, 76, 0,
   79, 81, 84, 81, 79, 76, 74, 72,
   76, 74, 72, 0, 74, 76, 72, 0
 ];
+function bgmRng(seed) { let s = (seed >>> 0) || 1; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+function bgmMakeTrack(cfg) {
+  const sc = cfg.scale, L = sc.length;
+  const deg = (base, step) => base + sc[((step % L) + L) % L] + 12 * Math.floor(step / L);
+  const chords = cfg.prog.map(d => ({
+    root: deg(cfg.root, d), fifth: deg(cfg.root, d + 2),
+    pad: [deg(cfg.padBase, d), deg(cfg.padBase, d + 2), deg(cfg.padBase, d + 4)],
+    arp: [deg(cfg.arpBase, d), deg(cfg.arpBase, d + 2), deg(cfg.arpBase, d + 4), deg(cfg.arpBase, d + 5)]
+  }));
+  const rnd = bgmRng(cfg.seed);
+  const rhythms = [[1, 0, 1, 1, 1, 0, 1, 0], [1, 1, 1, 0, 1, 1, 1, 0], [1, 0, 0, 1, 1, 1, 0, 1], [1, 1, 0, 1, 1, 0, 1, 1]];
+  const picks = [0, 2, 4, 5, 4, 2, 3, 4, 2, 0, 5, 4, 2, 3];
+  const melody = [];
+  for (let bar = 0; bar < 8; bar++) {
+    const rh = rhythms[(bar + (cfg.rhythmShift || 0)) % rhythms.length];
+    const d = cfg.prog[bar];
+    for (let i = 0; i < 8; i++) {
+      if (!rh[i]) { melody.push(0); continue; }
+      let off = picks[Math.floor(rnd() * picks.length)];
+      if (i === 0) off = 0; else if (i === 4) off = rnd() < 0.5 ? 0 : 2;
+      if (bar === 7 && i >= 6) off = 0;
+      melody.push(deg(cfg.melBase, d + off));
+    }
+  }
+  return { id: cfg.id, name: cfg.name, bpm: cfg.bpm, chords, melody, style: cfg.style || 'mallet' };
+}
+const BGM_TRACKS = [
+  { id: 'jiangnan', name: '江南小调', bpm: 112, chords: BGM_CHORDS, melody: BGM_MELODY, style: 'mallet' },
+  bgmMakeTrack({ id: 'bashu', name: '巴蜀麻辣', bpm: 132, root: 50, padBase: 62, arpBase: 74, melBase: 74, scale: [0, 3, 5, 7, 10], prog: [0, 0, 2, 3, 0, 4, 3, 0], seed: 20261, rhythmShift: 1, style: 'fire' }),
+  bgmMakeTrack({ id: 'yunduan', name: '云端西餐', bpm: 98, root: 41, padBase: 65, arpBase: 77, melBase: 77, scale: [0, 2, 4, 7, 9], prog: [0, 2, 3, 0, 1, 2, 3, 0], seed: 7711, rhythmShift: 2, style: 'cloud' }),
+  bgmMakeTrack({ id: 'lingnan', name: '岭南茶楼', bpm: 104, root: 43, padBase: 67, arpBase: 79, melBase: 74, scale: [0, 2, 4, 7, 9], prog: [0, 3, 2, 1, 0, 3, 2, 0], seed: 9527, rhythmShift: 0, style: 'pipa' })
+];
+let bgmTrackIdx = -1;
+function bgmIsAir() {
+  try {
+    if (typeof ui === 'undefined' || !ui) return false;
+    if (ui.view === 'air') return true;
+    const tp = ui.t9 && ui.t9.panel ? String(ui.t9.panel) : '';
+    return /air|plane|flight/i.test(tp);
+  } catch (e) { return false; }
+}
+function bgmTrackIndex() {
+  if (bgmIsCooking()) return 1;
+  if (bgmIsAir()) return 2;
+  return (bgmLoop % 2) ? 3 : 0;
+}
+function bgmTrack() { return BGM_TRACKS[Math.max(0, Math.min(BGM_TRACKS.length - 1, bgmTrackIdx))] || BGM_TRACKS[0]; }
+function bgmBeat() { return 60 / bgmTrack().bpm / 2; }
 
 let bgmTimer = null, bgmGain = null, bgmNext = 0, bgmStep = 0, bgmSteps = 0, bgmLoop = 0;
 /* v8：配乐音量系数（设置里可调，0~1） */
@@ -4892,36 +4953,66 @@ function bgmIsCooking() {
   try { return typeof ui !== 'undefined' && ui && ui.view === 'cook' && !ui.serve; } catch (e) { return false; }
 }
 
-/* 编排一个八分音符步进 */
+/* 编排一个八分音符步进（v9.16：按当前曲目风格编排） */
 function bgmPlayStep(step, t) {
   if (!actx || !bgmGain) return;
-  const bar = Math.floor(step / 8) % BGM_CHORDS.length;
+  const TR = bgmTrack(), beat = bgmBeat();
+  const bar = Math.floor(step / 8) % TR.chords.length;
   const local = step % 8;
-  const ch = BGM_CHORDS[bar];
+  const ch = TR.chords[bar];
   const cooking = bgmIsCooking();
+  const st = TR.style;
   const phase = bar >= 4; // B 段稍丰富
 
-  // 1) 主旋律：木琴
-  const mel = BGM_MELODY[step];
+  // 1) 主旋律
+  const mel = TR.melody[step];
   if (mel) {
-    bgmMallet(mel, t, cooking ? 0.058 : 0.052, local === 0 || local === 4);
-    if (phase && !cooking) bgmMallet(mel + 12, t + BGM_BEAT * 0.5, 0.010, false); // 小镇里的轻声高八度回声
+    if (st === 'cloud') {
+      bgmVoice(bgmMidi(mel), t, 0.9, 'sine', 0.050, { attack: 0.012 });
+      bgmVoice(bgmMidi(mel + 12), t, 0.5, 'sine', 0.014, { attack: 0.01 });
+    } else if (st === 'pipa') {
+      bgmVoice(bgmMidi(mel), t, 0.22, 'triangle', 0.060, { attack: 0.004, lowpass: 2600 });
+      bgmVoice(bgmMidi(mel + 12), t + 0.02, 0.12, 'sine', 0.010, { attack: 0.003 });
+    } else if (st === 'fire') {
+      bgmMallet(mel, t, 0.064, local === 0 || local === 4);
+      bgmMallet(mel + 12, t, 0.014, false);
+    } else {
+      bgmMallet(mel, t, cooking ? 0.058 : 0.052, local === 0 || local === 4);
+      if (phase && !cooking) bgmMallet(mel + 12, t + beat * 0.5, 0.010, false);
+    }
   }
-  // 2) 贝斯：每小节 3~4 个落点
-  if (local === 0) bgmBass(ch.root, t, BGM_BEAT * 2.6, cooking ? 0.07 : 0.055);
-  else if (local === 3) { if (cooking) bgmBass(ch.root + 12, t, BGM_BEAT * 0.8, 0.03); }
-  else if (local === 4) bgmBass(ch.root, t, BGM_BEAT * 1.6, cooking ? 0.062 : 0.048);
-  else if (local === 6) bgmBass(ch.fifth, t, BGM_BEAT * 1.2, cooking ? 0.052 : 0.042);
-  // 3) 暖垫和弦：每小节铺一次
-  if (local === 0) bgmPad(ch.pad, t, BGM_BEAT * 8 * 0.94, cooking ? 0.0075 : 0.0105);
-  // 4) 拨弦分解：反拍轻轻一拨
+  // 2) 贝斯
+  if (local === 0) bgmBass(ch.root, t, beat * 2.6, st === 'cloud' ? 0.050 : (cooking ? 0.07 : 0.055));
+  else if (local === 3) { if (cooking || st === 'fire') bgmBass(ch.root + 12, t, beat * 0.8, 0.03); }
+  else if (local === 4) bgmBass(ch.root, t, beat * 1.6, st === 'cloud' ? 0.042 : (cooking ? 0.062 : 0.048));
+  else if (local === 6) { if (st !== 'cloud') bgmBass(ch.fifth, t, beat * 1.2, cooking ? 0.052 : 0.042); }
+  // 3) 暖垫和弦
+  if (local === 0) bgmPad(ch.pad, t, beat * 8 * 0.94, st === 'cloud' ? 0.015 : (cooking ? 0.0075 : 0.0105));
+  // 4) 分解和弦
   if (local % 2 === 1) {
     const idx = (local - 1) / 2;
     const note = ch.arp[(idx + (phase ? 1 : 0)) % ch.arp.length];
-    bgmVoice(bgmMidi(note), t, 0.24, 'triangle', cooking ? 0.013 : 0.017, { attack: 0.004 });
+    if (st === 'pipa' || (st === 'fire' && phase)) {
+      bgmVoice(bgmMidi(note), t, 0.22, 'triangle', 0.018, { attack: 0.003, lowpass: 3000 });
+      if (st === 'pipa') bgmVoice(bgmMidi(note) * 1.5, t + beat * 0.25, 0.1, 'sine', 0.006, { attack: 0.002 });
+    } else if (st !== 'cloud') {
+      bgmVoice(bgmMidi(note), t, 0.24, 'triangle', cooking ? 0.013 : 0.017, { attack: 0.004 });
+    }
   }
-  // 5) 厨房节奏组：小鼓 + 沙锤 + 木鱼；小镇只留很轻的沙锤与风铃
-  if (cooking) {
+  // 5) 节奏组
+  if (st === 'fire') {
+    if (local === 0 || local === 4 || (phase && local === 7)) bgmKick(t, 0.09);
+    if (local === 2 || local === 6) bgmWood(t, local === 2 ? 980 : 820, 0.034);
+    if (local === 3 || local === 7) bgmWood(t, 1240, 0.016);
+    bgmShaker(t, local % 2 === 0 ? 0.024 : 0.013);
+  } else if (st === 'cloud') {
+    if (local === 0) bgmVoice(bgmMidi(ch.arp[3] + 12), t, 0.6, 'sine', 0.012, { attack: 0.01 });
+    if (local === 4) bgmShaker(t, 0.006);
+  } else if (st === 'pipa') {
+    if (local === 2 || local === 6) bgmWood(t, local === 2 ? 760 : 690, 0.018);
+    if (local === 0 || local === 4) bgmKick(t, 0.04);
+    if (local % 2 === 0) bgmShaker(t, 0.007);
+  } else if (cooking) {
     if (local === 0 || local === 4) bgmKick(t, 0.085);
     if (local === 2 || local === 6) bgmWood(t, local === 2 ? 900 : 780, 0.028);
     if (local === 7) bgmWood(t, 1120, 0.014);
@@ -4930,7 +5021,7 @@ function bgmPlayStep(step, t) {
     if (local === 2 || local === 6) bgmShaker(t, 0.008);
     if (local === 0 && (bar === 0 || bar === 4)) {
       bgmVoice(bgmMidi(ch.arp[3] + 12), t, 0.42, 'sine', 0.013, { attack: 0.004 });
-      bgmVoice(bgmMidi(ch.arp[2] + 12), t + BGM_BEAT, 0.3, 'sine', 0.008, { attack: 0.004 });
+      bgmVoice(bgmMidi(ch.arp[2] + 12), t + beat, 0.3, 'sine', 0.008, { attack: 0.004 });
     }
   }
 }
@@ -4942,10 +5033,12 @@ function bgmSchedule() {
   if (bgmNext < now - 0.3) bgmNext = now + 0.06;
   let guard = 0;
   while (bgmNext < now + 0.22 && guard < 12) {
+    const want = bgmTrackIndex();
+    if (want !== bgmTrackIdx) { bgmTrackIdx = want; bgmStep = 0; } // 换场景/换曲：从头起新曲
     bgmPlayStep(bgmStep, bgmNext);
     bgmStep++;
     if (bgmStep >= BGM_LOOP_STEPS) { bgmStep = 0; bgmLoop++; }
-    bgmNext += BGM_BEAT;
+    bgmNext += bgmBeat();
     bgmSteps++;
     guard++;
   }
@@ -4994,7 +5087,10 @@ function bgmInfo() {
     step: bgmStep,
     loop: bgmLoop,
     view: (typeof ui !== 'undefined' && ui) ? ui.view : '',
-    cooking: bgmIsCooking()
+    cooking: bgmIsCooking(),
+    track: bgmTrack().name,
+    trackIndex: bgmTrackIdx,
+    tracks: BGM_TRACKS.map(t => t.name)
   };
 }
 
@@ -5693,7 +5789,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.15</span>
+      <span class="v2m-kicker">掌柜手册 · v9.16</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5701,7 +5797,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9101,7 +9197,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.15</span>
+      <span class="v2m-kicker">掌柜手册 · v9.16</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9109,7 +9205,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9277,6 +9373,11 @@ function v8SettingsHtml() {
         <button class="v2-btn v2-btn-mini v2-btn-blue" data-action="toggle-fullscreen">${v8IsFull() ? '退出全屏' : '进入全屏'}</button>
       </div>
       <div class="v8-set-row v8-set-line">
+        <span class="v8-set-ico">💡</span>
+        <div class="v8-set-main"><b>智能提示</b><small>开启后弹出操作小贴士与提醒；关闭时只保留奖励 / 解锁提示</small></div>
+        <button class="v2-btn v2-btn-mini ${P.tips === true ? 'v2-btn-green' : 'v2-btn-muted'}" data-action="toggle-tips">${P.tips === true ? '已开启' : '已关闭'}</button>
+      </div>
+      <div class="v8-set-row v8-set-line">
         <span class="v8-set-ico">📖</span>
         <div class="v8-set-main"><b>玩法手册</b><small>小镇经营 · 掌柜指引 · 3D 后厨炸薯条 · 云端厨房 · 开城与庙会夜市</small></div>
         <button class="v2-btn v2-btn-mini v2-btn-blue" data-action="open-help">查看</button>
@@ -9364,7 +9465,7 @@ overlayHtml = function () {
 };
 
 /* ---------- 捕获阶段接管新 action，避免 app.js 误处理 ---------- */
-const V8_ACTIONS = ['open-settings', 'exit-game', 'exit-cancel', 'exit-confirm', 'exit-reenter', 'toggle-vibrate', 'toggle-fullscreen'];
+const V8_ACTIONS = ['open-settings', 'exit-game', 'exit-cancel', 'exit-confirm', 'exit-reenter', 'toggle-vibrate', 'toggle-fullscreen', 'toggle-tips'];
 document.addEventListener('click', (e) => {
   const el = e.target.closest('[data-action]');
   if (!el) return;
@@ -9387,6 +9488,7 @@ document.addEventListener('click', (e) => {
     renderOverlay(); return;
   }
   if (action === 'toggle-fullscreen') { sfx('click'); v8ToggleFullscreen(); return; }
+  if (action === 'toggle-tips') { P.tips = (P.tips !== true); save(); sfx('click'); renderOverlay(); return; }
 }, true);
 
 /* 滑杆：实时改音量 */
@@ -10066,7 +10168,72 @@ function v8Haptic(ms) {
       }
     };
   }
-  const ST_BUILDERS = { fry: buildFryer, micro: buildMicro, griddle: buildGriddle, stove: buildStove, steam: buildSteam, oven: buildOven };
+  /* v9.16：给六个工位统一加一层做工细节——脚垫 / 底座钢板 / 四角铆钉 / 侧面把手 / 铭牌 / 表盘 / 台面油渍 / 腰线 / 散热槽 */
+  function dressStation(id, st) {
+    const g = st.group; if (!g) return st;
+    const w = st.w || 0.9, d = st.d || 0.6, h = st.h || 0.45;
+    const bw = w * 0.94, bd = Math.min(d * 0.86, w * 0.68);
+    const dark = M.steelDark(), steel = M.steel();
+    // 四个橡胶脚垫 + 底座钢板
+    for (const sx of [-1, 1]) for (const sz of [-1, 1]) addCyl(g, 0.034, 0.04, 0.028, M.black(), sx * (bw / 2 - 0.07), 0.014, sz * (bd / 2 - 0.07), 10);
+    addBox(g, bw * 1.02, 0.022, bd * 1.02, dark, 0, 0.036, 0);
+    // 四角铆钉（正面上下 + 顶沿）
+    for (const sx of [-1, 1]) {
+      addSph(g, 0.019, steel, sx * (bw / 2 - 0.035), 0.085, bd / 2 + 0.014, 1, 1, 0.55, 8, 6);
+      addSph(g, 0.019, steel, sx * (bw / 2 - 0.035), Math.max(0.12, h - 0.055), bd / 2 + 0.014, 1, 1, 0.55, 8, 6);
+      addSph(g, 0.017, steel, sx * (bw / 2 - 0.035), h - 0.012, -bd / 2 + 0.05, 1, 0.6, 1, 8, 6);
+      addSph(g, 0.017, steel, sx * (bw / 2 - 0.035), h - 0.012, bd / 2 - 0.05, 1, 0.6, 1, 8, 6);
+    }
+    // 侧面不锈钢把手（两侧竖杆 + 两个连接座）
+    for (const sx of [-1, 1]) {
+      addBar(g, V3(sx * (bw / 2 + 0.045), h * 0.36, -bd * 0.2), V3(sx * (bw / 2 + 0.045), h * 0.36, bd * 0.2), 0.016, steel);
+      addBar(g, V3(sx * (bw / 2), h * 0.36, -bd * 0.2), V3(sx * (bw / 2 + 0.045), h * 0.36, -bd * 0.2), 0.014, steel);
+      addBar(g, V3(sx * (bw / 2), h * 0.36, bd * 0.2), V3(sx * (bw / 2 + 0.045), h * 0.36, bd * 0.2), 0.014, steel);
+    }
+    // 正面铭牌（深色底板 + 一道亮钢线 + 两颗小钉）
+    addBox(g, bw * 0.24, 0.052, 0.014, dark, bw * 0.36, h * 0.74, bd / 2 + 0.008);
+    addBox(g, bw * 0.19, 0.012, 0.016, steel, bw * 0.36, h * 0.74, bd / 2 + 0.011);
+    for (const sx of [-1, 1]) addSph(g, 0.009, steel, bw * 0.36 + sx * bw * 0.10, h * 0.74, bd / 2 + 0.014, 1, 1, 0.6, 6, 4);
+    // 腰线（正面一条细缝）
+    addBox(g, bw * 0.94, 0.007, 0.006, dark, 0, h * 0.60, bd / 2 + 0.005);
+    // 圆形表盘（白盘 + 红针）：油锅 / 烤炉 装在正面铭牌对侧
+    if (id === 'fry' || id === 'oven' || id === 'stove') {
+      const gx = -bw * 0.34, gy = h * 0.74, gz = bd / 2 + 0.014;
+      const face = addCyl(g, 0.052, 0.052, 0.014, basic(0xf6f1e2), gx, gy, gz, 16); face.rotation.x = Math.PI / 2;
+      const ring = new THREE.Mesh(new THREE.TorusGeometry(0.054, 0.008, 6, 18), steel); ring.position.set(gx, gy, gz + 0.006); g.add(ring);
+      const needle = addBox(g, 0.007, 0.044, 0.006, basic(0xc0392b), gx + 0.014, gy + 0.012, gz + 0.012); needle.rotation.z = -0.6;
+      addSph(g, 0.009, basic(0x2b2b2b), gx, gy, gz + 0.014, 1, 1, 0.6, 6, 4);
+    }
+    // 侧面散热槽（三条）
+    if (id === 'micro' || id === 'oven' || id === 'griddle') {
+      for (let k = 0; k < 3; k++) addBox(g, 0.012, 0.022, bd * 0.5, M.black(), -bw / 2 - 0.004, h * (0.30 + k * 0.12), 0);
+    }
+    // 台面上的油渍 / 水渍（半透明深色椭圆 + 小滴）
+    const spill = new THREE.MeshBasicMaterial({ color: 0x3a2410, transparent: true, opacity: 0.15, depthWrite: false });
+    const st1 = new THREE.Mesh(new THREE.CircleGeometry(Math.min(bw * 0.24, 0.17), 20), spill);
+    st1.rotation.x = -Math.PI / 2; st1.position.set(-bw * 0.22, 0.004, bd / 2 + 0.085); st1.scale.set(1.35, 0.72, 1); g.add(st1);
+    const st2 = new THREE.Mesh(new THREE.CircleGeometry(0.038, 12), spill);
+    st2.rotation.x = -Math.PI / 2; st2.position.set(-bw * 0.02, 0.004, bd / 2 + 0.14); g.add(st2);
+    // 油锅：油槽口一圈小铆钉（8 颗）
+    if (id === 'fry') {
+      const vw = bw * 0.74, vd = bd * 0.66;
+      for (let k = 0; k < 4; k++) {
+        const px = -vw / 2 + (k + 0.5) * (vw / 4);
+        addSph(g, 0.013, steel, px, h + 0.062, vd / 2 + 0.03, 1, 0.7, 1, 6, 4);
+        addSph(g, 0.013, steel, px, h + 0.062, -vd / 2 - 0.03, 1, 0.7, 1, 6, 4);
+      }
+    }
+    return st;
+  }
+  const ST_BASE = { fry: buildFryer, micro: buildMicro, griddle: buildGriddle, stove: buildStove, steam: buildSteam, oven: buildOven };
+  const ST_BUILDERS = {};
+  Object.keys(ST_BASE).forEach(id => {
+    ST_BUILDERS[id] = function (w, d) {
+      const st = ST_BASE[id](w, d);
+      try { dressStation(id, st); } catch (e) { if (typeof console !== 'undefined') console.warn('dressStation', id, e); }
+      return st;
+    };
+  });
 
   /* ============================================================
      台面小物件：薯条袋 / 沥油网 / 垃圾桶 / 袋架 / 料盆 / 餐具
@@ -10910,19 +11077,143 @@ function v8Haptic(ms) {
     } else { rec.done = true; }
     return rec;
   }
+  function custHex(c) { return typeof c === 'string' ? c : (c && c.getHexString ? '#' + c.getHexString() : '#b8453a'); }
+  function custDarken(col, k) { try { const c = new THREE.Color(col); c.multiplyScalar(k); return c.getHex(); } catch (e) { return 0x553333; } }
+  function custLook(cid) {
+    let c = null; try { c = (typeof CUSTOMERS !== 'undefined') ? (CUSTOMERS.find(x => x.id === cid) || null) : null; } catch (e) {}
+    let L = null; try { L = (typeof lookOf === 'function') ? lookOf(c || { id: cid }) : null; } catch (e) {}
+    if (!L) L = { skin: 1, age: 'adult', hair: 'short', hairColor: 'black', beard: 'none', glasses: 'none', hat: 'none', acc: 'none', cloth: '#b8453a' };
+    const sk = (typeof AV_SKINS !== 'undefined' && AV_SKINS[L.skin | 0]) || { b: '#f8d2b4', s: '#e8b18e' };
+    const hc = (typeof AV_HAIR !== 'undefined' && AV_HAIR[L.hairColor]) || '#241813';
+    return { c: c || { id: cid, name: cid }, L, sk, hairCol: hc, cloth: L.cloth || '#b8453a' };
+  }
+  /* v9.16：按食客造型档案搭一个真 3D 小人（脚底在 y=0，正面朝 +z，总高约 1.9） */
+  function buildCustomer3D(cid) {
+    const inf = custLook(cid), L = inf.L;
+    const g = new THREE.Group();
+    const skinM = lam(inf.sk.b), skinD = lam(inf.sk.s), clothM = lam(inf.cloth), clothD = lam(custDarken(inf.cloth, 0.72));
+    const hairM = lam(inf.hairCol), pantM = lam(custDarken(inf.cloth, 0.5)), shoeM = lam(0x35271f);
+    const whiteM = basic(0xffffff), inkM = basic(0x241813), mouthM = lam(0x9c4038);
+    const young = L.age === 'young' || L.age === 'child';
+    const hsh = (typeof hashStr === 'function') ? hashStr(cid) : 7;
+    const accent = ['#b8453a', '#3f6f6a', '#3f5f8a', '#a8732f', '#7a4a7a'][hsh % 5];
+    // 腿 + 鞋
+    for (const sx of [-1, 1]) {
+      addCyl(g, 0.088, 0.074, 0.62, pantM, sx * 0.105, 0.37, 0, 10);
+      const shoe = rboxMesh(0.17, 0.095, 0.27, 0.045, shoeM); shoe.position.set(sx * 0.105, 0.05, 0.035); g.add(shoe);
+    }
+    // 躯干（上窄下宽的圆润卡通身形）+ 肩线 + 衣摆
+    const torso = addCyl(g, 0.205, 0.255, 0.54, clothM, 0, 0.96, 0, 18); torso.scale.z = 0.72;
+    addSph(g, 0.238, clothM, 0, 1.19, 0, 1.0, 0.48, 0.70, 16, 8);
+    const hem = addCyl(g, 0.262, 0.262, 0.075, clothD, 0, 0.71, 0, 18); hem.scale.z = 0.72;
+    addSph(g, 0.235, pantM, 0, 0.665, 0, 0.98, 0.42, 0.68, 16, 8);
+    // 衣领 / 围裙 / 围巾 / 耳环
+    addBox(g, 0.17, 0.05, 0.03, clothD, 0, 1.235, 0.125);
+    if (L.acc === 'apron') {
+      addBox(g, 0.34, 0.52, 0.022, lam(0xf6ead4), 0, 0.86, 0.148);
+      addBox(g, 0.34, 0.045, 0.024, lam(0xd8c29f), 0, 0.66, 0.148);
+      addBox(g, 0.035, 0.34, 0.02, lam(0xf6ead4), -0.11, 1.12, 0.13);
+      addBox(g, 0.035, 0.34, 0.02, lam(0xf6ead4), 0.11, 1.12, 0.13);
+    }
+    if (L.acc === 'scarf') { addCyl(g, 0.175, 0.20, 0.11, lam(accent), 0, 1.235, 0, 14); addBox(g, 0.10, 0.28, 0.03, lam(accent), 0.10, 1.06, 0.15); }
+    if (L.acc === 'earrings') { for (const sx of [-1, 1]) addSph(g, 0.024, basic(0xf2c94c), sx * 0.235, 1.43, 0.02, 1, 1, 1, 8, 6); }
+    // 手臂 + 手
+    for (const sx of [-1, 1]) {
+      addSph(g, 0.082, clothM, sx * 0.225, 1.165, 0, 1, 1, 1, 12, 8);
+      const arm = addCyl(g, 0.074, 0.066, 0.44, clothM, sx * 0.285, 0.955, 0, 12); arm.rotation.z = sx * -0.17;
+      const cuff = addCyl(g, 0.060, 0.060, 0.05, clothD, sx * 0.322, 0.745, 0, 10);
+      addSph(g, 0.077, skinM, sx * 0.328, 0.70, 0.0, 1, 1.05, 1, 12, 8);
+    }
+    // 脖子 + 头
+    addCyl(g, 0.078, 0.09, 0.11, skinD, 0, 1.30, 0, 10);
+    addSph(g, 0.235, skinM, 0, 1.52, 0, 1.0, 1.06, 0.98, 18, 14);
+    for (const sx of [-1, 1]) addSph(g, 0.048, skinD, sx * 0.232, 1.52, 0.0, 0.55, 1, 0.8, 8, 6);
+    // 眼睛 / 眉毛 / 鼻子 / 嘴
+    const blink = (hsh % 5 === 0);
+    for (const sx of [-1, 1]) {
+      if (blink) addBox(g, 0.075, 0.016, 0.02, inkM, sx * 0.088, 1.545, 0.212);
+      else {
+        addSph(g, 0.044, whiteM, sx * 0.088, 1.548, 0.196, 0.92, 1.05, 0.5, 10, 8);
+        addSph(g, 0.025, inkM, sx * 0.088, 1.548, 0.222, 1, 1, 0.5, 8, 6);
+        addSph(g, 0.009, whiteM, sx * 0.08, 1.562, 0.236, 1, 1, 1, 6, 4);
+      }
+      addBox(g, 0.082, 0.02, 0.022, hairM, sx * 0.09, 1.625, 0.2);
+    }
+    addSph(g, 0.034, skinD, 0, 1.485, 0.236, 0.9, 1.1, 0.9, 8, 6);
+    addBox(g, blink ? 0.07 : 0.10, 0.022, 0.022, mouthM, 0, 1.415, 0.214);
+    // 胡须
+    if (L.beard && L.beard !== 'none') {
+      const bm = lam(custDarken(inf.hairCol, 0.9));
+      addSph(g, 0.16, bm, 0, 1.395, 0.14, 1.05, 0.52, 0.72, 12, 8);
+      if (L.beard === 'mustache') addBox(g, 0.13, 0.035, 0.03, bm, 0, 1.445, 0.222);
+    }
+    // 头发
+    const hair = L.hair || 'short';
+    const covered = (hair === 'hijab' || L.hat === 'hijab');
+    if (covered) {
+      const hm = lam(inf.hairCol);
+      addSph(g, 0.272, hm, 0, 1.53, -0.02, 1.0, 1.14, 1.0, 16, 12);
+      addCyl(g, 0.20, 0.30, 0.26, hm, 0, 1.36, -0.02, 14);
+    } else if (hair !== 'bald') {
+      addSph(g, 0.246, hairM, 0, 1.585, -0.015, 1.02, 0.94, 1.02, 16, 12);   // 头顶
+      addSph(g, 0.238, hairM, 0, 1.51, -0.07, 1.02, 1.0, 0.92, 16, 12);      // 后脑
+      if (hair === 'long' || hair === 'wavy') { addBox(g, 0.44, 0.56, 0.16, hairM, 0, 1.24, -0.14); addBox(g, 0.10, 0.36, 0.10, hairM, -0.22, 1.32, 0.0); addBox(g, 0.10, 0.36, 0.10, hairM, 0.22, 1.32, 0.0); }
+      if (hair === 'bob') { addBox(g, 0.44, 0.26, 0.18, hairM, 0, 1.36, -0.1); }
+      if (hair === 'bun') addSph(g, 0.115, hairM, 0, 1.80, -0.12, 1, 1, 1, 10, 8);
+      if (hair === 'ponytail') { addSph(g, 0.10, hairM, 0, 1.72, -0.22, 1, 1, 1.5, 10, 8); addBox(g, 0.12, 0.4, 0.12, hairM, 0, 1.52, -0.26); }
+      if (hair === 'twintails') { for (const sx of [-1, 1]) { addSph(g, 0.095, hairM, sx * 0.26, 1.56, -0.06, 1, 1.5, 1, 10, 8); addBox(g, 0.10, 0.36, 0.10, hairM, sx * 0.28, 1.30, -0.06); } }
+      if (hair === 'braids') { for (const sx of [-1, 1]) { addSph(g, 0.07, hairM, sx * 0.24, 1.42, 0.04, 1, 1.2, 1, 8, 6); addSph(g, 0.06, hairM, sx * 0.25, 1.24, 0.06, 1, 1.2, 1, 8, 6); addSph(g, 0.05, hairM, sx * 0.25, 1.08, 0.07, 1, 1.2, 1, 8, 6); } }
+      if (hair === 'curly' || hair === 'afro') { addSph(g, 0.305, hairM, 0, 1.63, -0.05, 1.05, 1.0, 1.05, 14, 10); for (let k = 0; k < 6; k++) { const a = k / 6 * Math.PI * 2; addSph(g, 0.09, hairM, Math.cos(a) * 0.24, 1.66 + Math.sin(a * 2) * 0.05, -0.06 + Math.sin(a) * 0.2, 1, 1, 1, 8, 6); } }
+      if (hair === 'spiky' || hair === 'mohawk') { for (let k = 0; k < 5; k++) { const sp = new THREE.Mesh(new THREE.ConeGeometry(0.06, 0.17, 6), hairM); sp.position.set((k - 2) * 0.075, 1.82 - Math.abs(k - 2) * 0.02, hair === 'mohawk' ? 0 : -0.02); g.add(sp); } }
+      if (hair === 'bowl') { addSph(g, 0.252, hairM, 0, 1.60, 0.0, 1.02, 0.86, 1.02, 16, 12); }
+      if (hair === 'short' || hair === 'buzz') { addSph(g, 0.244, hairM, 0, 1.60, 0.0, 1.01, 0.80, 1.0, 16, 10); }
+    }
+    // 头饰
+    const hat = L.hat || 'none';
+    if (hat === 'cap') {
+      const hm = lam(accent);
+      addCyl(g, 0.255, 0.25, 0.12, hm, 0, 1.71, 0, 16);
+      const brim = addBox(g, 0.34, 0.03, 0.20, hm, 0, 1.70, 0.235); brim.rotation.x = -0.20;
+      addSph(g, 0.03, lam(0xffffff), 0, 1.765, 0, 1, 0.6, 1, 8, 6);
+    } else if (hat === 'beanie') {
+      const hm = lam(inf.cloth);
+      addSph(g, 0.258, hm, 0, 1.66, 0, 1, 0.82, 1, 16, 10);
+      addCyl(g, 0.262, 0.262, 0.07, lam(custDarken(inf.cloth, 0.8)), 0, 1.64, 0, 16);
+      addSph(g, 0.07, lam(0xf2f2f2), 0, 1.87, 0, 1, 1, 1, 8, 6);
+    } else if (hat === 'straw') {
+      const st = lam(0xe3c26a);
+      const brim = addCyl(g, 0.375, 0.41, 0.03, st, 0, 1.735, -0.03, 18); brim.rotation.x = -0.16;
+      addCyl(g, 0.235, 0.27, 0.16, st, 0, 1.81, 0, 14);
+      addCyl(g, 0.272, 0.276, 0.045, lam(0xb8453a), 0, 1.755, 0, 14);
+    } else if (hat === 'bandana') {
+      const hm = lam(accent);
+      addCyl(g, 0.252, 0.252, 0.075, hm, 0, 1.675, 0, 16);
+      addSph(g, 0.06, hm, 0.18, 1.63, -0.18, 1, 1, 1.2, 8, 6);
+    } else if (hat === 'headband') {
+      addCyl(g, 0.25, 0.25, 0.045, lam(accent), 0, 1.66, 0, 16);
+    }
+    // 眼镜
+    if (L.glasses && L.glasses !== 'none') {
+      const gm = basic(0x242424);
+      for (const sx of [-1, 1]) {
+        const rim = new THREE.Mesh(new THREE.TorusGeometry(0.064, 0.012, 6, 16), gm);
+        rim.position.set(sx * 0.088, 1.548, 0.232); g.add(rim);
+        addBox(g, 0.012, 0.012, 0.10, gm, sx * 0.155, 1.55, 0.18);
+      }
+      addBox(g, 0.055, 0.012, 0.012, gm, 0, 1.548, 0.238);
+    }
+    g.userData = { young, baseH: young ? 1.66 : 1.92 };
+    return g;
+  }
   function removeCustomer(key) {
     const e = S.customers[key]; if (!e) return;
-    if (e.mesh) { _custRoot.remove(e.mesh); e.mesh.geometry.dispose(); e.mat.dispose(); }
+    if (e.mesh) { _custRoot.remove(e.mesh); try { e.mesh.traverse(o => { if (o.geometry) o.geometry.dispose(); }); } catch (er) {} }
     delete S.customers[key];
   }
   function makeCustomer(key, cid) {
-    const rec = customerTex(cid);
-    const mat = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, alphaTest: 0.04, side: THREE.DoubleSide });
-    if (rec.tex) { mat.map = rec.tex; mat.needsUpdate = true; }
-    rec.mats.push(mat);
-    const mesh = new THREE.Mesh(new THREE.PlaneGeometry(1, 1), mat);
-    mesh.renderOrder = 2; _custRoot.add(mesh);
-    return { key, cid, rec, mat, mesh, x: 0, z: -3, h: 3, w: 1.8, spawn: 0, idx: 0 };
+    const grp = buildCustomer3D(cid);
+    _custRoot.add(grp);
+    return { key, cid, mesh: grp, mat: null, x: 0, z: -3, h: 3, w: 1.8, spawn: 0, idx: 0, baseH: (grp.userData && grp.userData.baseH) || 1.92, rot: (Math.abs((typeof hashStr === 'function' ? hashStr(cid) : 1)) % 9 - 4) * 0.05 };
   }
   function syncCustomers(k, day) {
     const els = k.querySelectorAll('#k4Hall .k4-slot');
@@ -10955,13 +11246,15 @@ function v8Haptic(ms) {
       const sp = e.spawn < 1 ? (1.24 - 0.24 * Math.cos(e.spawn * Math.PI * 1.5)) * e.spawn : 1;   // 进场回弹
       const pct = clamp01((slot.deadline - day.clock) / slot.patience);
       const angry = pct < 0.28 && !slot.payDue;
-      const bob = Math.sin(t * 2.1 + e.idx * 1.7) * 0.025 * e.h * 0.4;
-      const activeK = ui.day.active === slot.key ? 1.025 : 1;
-      e.mesh.position.set(e.x + (angry ? Math.sin(t * 36) * 0.035 : 0), (e.h * sp) / 2 + bob + (slot.payDue ? 0 : 0), e.z);
-      e.mesh.scale.set(e.w * sp * activeK, e.h * sp * activeK, 1);
+      const active = ui.day.active === slot.key;
+      const bob = Math.abs(Math.sin(t * 2.1 + e.idx * 1.7)) * 0.035;
+      const activeK = active ? 1.05 : 1;
+      const sc = (e.h * sp * activeK) / (e.baseH || 1.92) * 0.92;
+      e.mesh.position.set(e.x + (angry ? Math.sin(t * 36) * 0.03 : 0), bob * sc, e.z);
+      e.mesh.scale.setScalar(sc);
+      e.mesh.rotation.y = (e.rot || 0) + Math.sin(t * 1.25 + e.idx * 2.1) * 0.07 + (active ? Math.sin(t * 3.2) * 0.05 : 0) + (angry ? Math.sin(t * 20) * 0.04 : 0);
+      e.mesh.rotation.z = active ? Math.sin(t * 3.2 + 0.6) * 0.025 : 0;
       e.mesh.visible = true;
-      // 生气时脸色微红、点单中微微发亮
-      if (angry) e.mat.color.setRGB(1.0, 0.86, 0.82); else if (ui.day.active === slot.key) e.mat.color.setRGB(1.0, 0.98, 0.9); else e.mat.color.setRGB(1, 1, 1);
     }
   }
 
@@ -14721,7 +15014,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.15 · 环球小镇 · 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.16 · 全球小镇 · 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
