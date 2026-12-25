@@ -5789,7 +5789,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.16</span>
+      <span class="v2m-kicker">掌柜手册 · v9.17</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5797,7 +5797,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇也用上了真 3D——农田土垄与作物、作坊锯齿厂房和冒烟的烟囱、坡顶小楼与社区建筑、码头/矿井/动物园/博物馆、机场塔台客机、火车站与奔跑的小火车、开遍全球餐馆（招牌、雨棚、灯笼、遮阳伞）、订单木牌、树花路灯，全部是有体积的立体模型，会随风摆动、按真实时间变换昼夜光色。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9197,7 +9197,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.16</span>
+      <span class="v2m-kicker">掌柜手册 · v9.17</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9205,7 +9205,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇也用上了真 3D——农田土垄与作物、作坊锯齿厂房和冒烟的烟囱、坡顶小楼与社区建筑、码头/矿井/动物园/博物馆、机场塔台客机、火车站与奔跑的小火车、开遍全球餐馆（招牌、雨棚、灯笼、遮阳伞）、订单木牌、树花路灯，全部是有体积的立体模型，会随风摆动、按真实时间变换昼夜光色。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 一袋袋摆到前台台面再端给客人。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -13165,6 +13165,723 @@ function t9SvgOrdersBoard() {
   })();
 })();
 
+/* ===== town_3d_v9.js ===== */
+/* ============================================================
+   开遍全球餐馆 v9.17 · 真 3D 小镇（Three.js / WebGL 实时渲染）
+   —— 用正交 3/4 俯视相机把小镇搭成一个有体积的立体场景：
+      农田土垄 + 作物、4 座作坊（锯齿厂房 + 烟囱炊烟）、8 块宅基地（坡顶小楼 / 社区建筑 / 空地）、
+      环球机场（跑道 + 塔台 + 客机）、火车站（站台 + 铁轨 + 小火车）、码头 / 矿井 / 动物园 / 博物馆、
+      开遍全球餐馆（双层楼 + 条纹雨棚 + 屋顶招牌 + 灯笼 + 户外桌椅）、街坊订单木牌、装饰物、
+      池塘、树、花丛、路灯、马路。
+   —— 点击仍由原本的透明 DOM 热区负责（与 3D 摆位一一对齐），不改变任何既有玩法逻辑。
+   ============================================================ */
+(function () {
+  'use strict';
+  if (typeof THREE === 'undefined') return;
+  const T3 = {};
+  const S = { renderer: null, scene: null, cam: null, canvas: null, sig: '', raf: 0, anims: [], puffs: [], parts: [], W: 0, H: 0, on: false, t0: 0, city: '' };
+  const PI = Math.PI;
+
+  /* ---------- 小工具 ---------- */
+  function seeded(seed) { let s = (seed >>> 0) || 7; return function () { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; }; }
+  function hashStr(s) { let h = 2166136261; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619); } return h >>> 0; }
+  const matCache = {};
+  function lam(hex, opt) { const k = hex + '|' + (opt ? JSON.stringify(opt) : ''); if (!matCache[k]) matCache[k] = new THREE.MeshLambertMaterial(Object.assign({ color: hex }, opt || {})); return matCache[k]; }
+  function bas(hex, opt) { const k = 'b' + hex + '|' + (opt ? JSON.stringify(opt) : ''); if (!matCache[k]) matCache[k] = new THREE.MeshBasicMaterial(Object.assign({ color: hex }, opt || {})); return matCache[k]; }
+  const geoCache = {};
+  function gBox(w, h, d) { const k = 'B' + w.toFixed(1) + ',' + h.toFixed(1) + ',' + d.toFixed(1); return geoCache[k] || (geoCache[k] = new THREE.BoxGeometry(w, h, d)); }
+  function gCyl(rt, rb, h, seg) { const k = 'C' + rt.toFixed(2) + ',' + rb.toFixed(2) + ',' + h.toFixed(2) + ',' + (seg || 14); return geoCache[k] || (geoCache[k] = new THREE.CylinderGeometry(rt, rb, h, seg || 14)); }
+  function gCone(r, h, seg) { const k = 'K' + r.toFixed(2) + ',' + h.toFixed(2) + ',' + (seg || 4); return geoCache[k] || (geoCache[k] = new THREE.ConeGeometry(r, h, seg || 4)); }
+  function gCone4(r, h) { const k = 'K4' + r.toFixed(2) + ',' + h.toFixed(2); if (!geoCache[k]) { const g = new THREE.ConeGeometry(r, h, 4); g.rotateY(Math.PI / 4); geoCache[k] = g; } return geoCache[k]; }
+  function cone4(p, r, h, hex, x, y, z) { return add(p, gCone4(r, h), lam(hex), x, y, z); }
+  function tone(hex, dl) { const c = new THREE.Color(hex); c.offsetHSL(0, 0, dl); return c.getHex(); }
+  function gSph(r, ws, hs) { const k = 'S' + r.toFixed(2) + ',' + (ws || 12) + ',' + (hs || 10); return geoCache[k] || (geoCache[k] = new THREE.SphereGeometry(r, ws || 12, hs || 10)); }
+  function gPlane(w, d) { const k = 'P' + w.toFixed(1) + ',' + d.toFixed(1); return geoCache[k] || (geoCache[k] = new THREE.PlaneGeometry(w, d)); }
+  function gCirc(r, seg) { const k = 'O' + r.toFixed(2) + ',' + (seg || 20); return geoCache[k] || (geoCache[k] = new THREE.CircleGeometry(r, seg || 20)); }
+
+  function add(p, geo, mat, x, y, z) { const m = new THREE.Mesh(geo, mat); m.position.set(x || 0, y || 0, z || 0); p.add(m); return m; }
+  function box(p, w, h, d, hex, x, y, z) { return add(p, gBox(w, h, d), lam(hex), x, y, z); }
+  function cyl(p, rt, rb, h, hex, x, y, z, seg) { return add(p, gCyl(rt, rb, h, seg), lam(hex), x, y, z); }
+  function cone(p, r, h, hex, x, y, z, seg) { return add(p, gCone(r, h, seg), lam(hex), x, y, z); }
+  function sph(p, r, hex, x, y, z, sx, sy, sz) { const m = add(p, gSph(r), lam(hex), x, y, z); if (sx != null) m.scale.set(sx, sy, sz); return m; }
+  /* flat：r 为基准半径；sx/sz 传的是「直径」（世界单位），不传则按 2r */
+  function flat(p, r, hex, x, y, z, sx, sz, op) { const m = add(p, gCirc(r, 22), op != null ? bas(hex, { transparent: true, opacity: op, depthWrite: false }) : lam(hex), x, y, z); m.rotation.x = -PI / 2; if (sx != null) m.scale.set(sx * 0.5 / r, sz * 0.5 / r, 1); return m; }
+  function shadow(p, w, d) { const m = flat(p, 1, 0x0a2a1a, 0, 0.05, 0, w * 1.12, d * 1.12, 0.20); return m; }
+
+  /* ---------- 城市色板 ---------- */
+  const CITY_PAL = {
+    bangkok: { grass: 0x7fd06a, road: 0xf0dfb8, roof: [0xd9583e, 0xc0472f, 0xb8862e, 0x3f8f6a], wall: [0xfff0c9, 0xffe0c2, 0xe7f6d8, 0xffe9a8], water: 0x49b6e0, accent: 0xc44b3a },
+    cairo: { grass: 0xe6c877, road: 0xd9bf8c, roof: [0xd9a441, 0xc7813a, 0xe0b35a, 0x9a5f36], wall: [0xfff1d0, 0xf7e2b8, 0xffe8b0, 0xf0d9a0], water: 0x3fa9d6, accent: 0xb8862e },
+    paris: { grass: 0x8ed182, road: 0xe6dccb, roof: [0x4a6b9a, 0x5a7aa8, 0x3f5c80, 0x7a8ba0], wall: [0xfff4e0, 0xfbe8cf, 0xffefd8, 0xf3e3c8], water: 0x4aa7d8, accent: 0x3f5f9a },
+    tokyo: { grass: 0x86d47a, road: 0xe8dfd0, roof: [0x3d4a66, 0xb84a3a, 0x2f7a7a, 0x565f78], wall: [0xfff3ea, 0xffe6e0, 0xf6f0e2, 0xffffff], water: 0x45b0dc, accent: 0xd9486a },
+    newyork: { grass: 0x7fcb70, road: 0xdcdcdc, roof: [0x8a4a3a, 0x4a5a7a, 0xa85a3a, 0x5a6a6a], wall: [0xfdf1d8, 0xffe6cf, 0xe6eef6, 0xfff0d0], water: 0x3f9fd0, accent: 0x3a6ea8 },
+    istanbul: { grass: 0x8ccf78, road: 0xead9bd, roof: [0xb8453a, 0xc85a3a, 0x9a3f3a, 0xb86a3a], wall: [0xfff0d8, 0xffe4c0, 0xfff4e4, 0xf6dcb8], water: 0x3fa9d8, accent: 0xa83a3a },
+    rome: { grass: 0x9acf6a, road: 0xe9d6b4, roof: [0xc06a3a, 0xa8532f, 0xd07a45, 0xb35a3a], wall: [0xffe9c2, 0xfbe0b0, 0xfff0d0, 0xf3d9a8], water: 0x44a8d4, accent: 0xc0502e },
+    seoul: { grass: 0x86d07c, road: 0xe7dccb, roof: [0x3f6f8a, 0x4a7a9a, 0x2f5f7a, 0x7a4a5a], wall: [0xfff2e6, 0xfde6d8, 0xeef4ff, 0xfff6e0], water: 0x48b0e0, accent: 0x3a6aa8 }
+  };
+  function pal(cityId) { return CITY_PAL[cityId] || CITY_PAL.bangkok; }
+
+  /* ============================================================
+     建模：房子 / 社区建筑 / 作坊 / 田地 / 机场 / 火车站 / 特色建筑 / 餐馆 / 订单牌 / 装饰 / 风景
+     ============================================================ */
+  function windowPane(g, x, y, z, w, h) {
+    box(g, w, h, 1.4, 0xffffff, x, y, z);
+    box(g, w - 3, h - 3, 1.2, 0x9fd8ff, x, y, z + 0.8);
+    box(g, 1.2, h - 3, 1.3, 0xffffff, x, y, z + 1.0);
+    box(g, w - 3, 1.2, 1.3, 0xffffff, x, y, z + 1.0);
+  }
+  function makeHouse(seed, def, P) {
+    const g = new THREE.Group(), rnd = seeded(seed * 131 + 17);
+    const wall = P.wall[Math.floor(rnd() * P.wall.length)], roof = P.roof[Math.floor(rnd() * P.roof.length)];
+    const W = 62 + rnd() * 10, D = 44 + rnd() * 8, H = 36 + rnd() * 16;
+    shadow(g, W, D);
+    // 地基 + 墙体
+    box(g, W + 8, 6, D + 8, 0xe6dcc8, 0, 3, 0);
+    box(g, W, H, D, wall, 0, 6 + H / 2, 0);
+    // 四坡屋顶 + 屋脊
+    const rf = cone4(g, Math.max(W, D) * 0.80, 30 + rnd() * 8, roof, 0, 6 + H + 14, 0); rf.scale.z = (D + 12) / (W + 12);
+    box(g, W * 0.42, 4, 5, roof, 0, 6 + H + 29, 0);
+    // 门 + 门把 + 台阶
+    box(g, 14, 22, 2.4, 0x7a4a2a, 0, 6 + 11, D / 2 + 1.2);
+    sph(g, 1.7, 0xffd24a, 4.5, 6 + 11, D / 2 + 2.8, 1, 1, 0.5);
+    box(g, 20, 3, 8, 0xd8cdb8, 0, 1.5, D / 2 + 5);
+    // 窗 + 窗台花箱
+    for (const sx of [-1, 1]) {
+      windowPane(g, sx * W * 0.30, 6 + H * 0.62, D / 2 + 0.9, 14, 14);
+      box(g, 13, 3.4, 4, 0x8a5a3a, sx * W * 0.30, 6 + H * 0.62 - 9, D / 2 + 2.6);
+      for (let k = 0; k < 3; k++) sph(g, 2.4, [0xff7da0, 0xffd24a, 0xff9f5a][(k + seed) % 3], sx * W * 0.30 + (k - 1) * 4, 6 + H * 0.62 - 6.4, D / 2 + 3, 1, 1, 1);
+    }
+    // 侧窗
+    for (const sx of [-1, 1]) windowPane(g, sx * (W / 2 + 0.8), 6 + H * 0.55, 0, 12, 12);
+    // 烟囱 + 炊烟
+    if (rnd() < 0.75) {
+      const cx = (rnd() < 0.5 ? -1 : 1) * W * 0.24, cz = -D * 0.14;
+      box(g, 9, 22, 9, 0xb5553c, cx, 6 + H + 24, cz);
+      box(g, 11, 3, 11, 0xd6c2b0, cx, 6 + H + 36, cz);
+      S.puffs.push({ g, x: cx, y: 6 + H + 40, z: cz, ph: rnd() * 6 });
+    }
+    // 屋前小栅栏 + 草丛
+    for (let k = -2; k <= 2; k++) { if (Math.abs(k) < 1) continue; box(g, 3, 8, 3, 0xf4e3bd, k * 12, 4, D / 2 + 13); box(g, 26, 2, 2, 0xf4e3bd, k * 12, 6, D / 2 + 13); }
+    return g;
+  }
+  function makeCommunity(seed, def, P) {
+    const g = new THREE.Group(), rnd = seeded(seed * 71 + 5);
+    const wall = P.wall[(seed + 1) % P.wall.length], roof = P.roof[(seed + 2) % P.roof.length];
+    const W = 92, D = 56, H = 46;
+    shadow(g, W, D);
+    box(g, W + 10, 6, D + 10, 0xe6dcc8, 0, 3, 0);
+    box(g, W, H, D, wall, 0, 6 + H / 2, 0);
+    // 平顶 + 女儿墙 + 楼顶小阁
+    box(g, W + 6, 5, D + 6, 0xd8cdb8, 0, 6 + H + 2, 0);
+    box(g, W * 0.34, 22, D * 0.42, wall, -W * 0.2, 6 + H + 15, -D * 0.1);
+    const r2 = cone4(g, W * 0.3, 14, roof, -W * 0.2, 6 + H + 33, -D * 0.1); r2.scale.z = 0.7;
+    // 门廊：四根柱子 + 雨棚
+    for (const sx of [-1, 1]) { cyl(g, 3, 3.2, 34, 0xfff8ec, sx * W * 0.32, 6 + 17, D / 2 + 10, 10); }
+    box(g, W * 0.8, 5, 22, roof, 0, 6 + 36, D / 2 + 8);
+    box(g, 18, 26, 2.4, 0x6a4a3a, 0, 6 + 13, D / 2 + 1.2);
+    // 窗
+    for (let i = 0; i < 3; i++) windowPane(g, (i - 1) * W * 0.30, 6 + H * 0.58, D / 2 + 0.9, 15, 15);
+    // 旗杆 + 旗
+    cyl(g, 1.4, 1.6, 46, 0xdcdcdc, W * 0.38, 6 + H + 22, -D * 0.2, 8);
+    box(g, 18, 11, 1.6, P.accent, W * 0.38 + 9.5, 6 + H + 36, -D * 0.2);
+    // 门口绿植
+    for (const sx of [-1, 1]) { sph(g, 7, 0x4fa85a, sx * W * 0.42, 11, D / 2 + 12, 1, 1, 1); }
+    return g;
+  }
+  function makeFactory(seed, cls, f, P) {
+    const g = new THREE.Group(), rnd = seeded(seed * 53 + 3);
+    const col = f && f.color ? new THREE.Color(f.color).getHex() : 0xe0a53c;
+    const built = /\bbuilt\b/.test(cls), building = /\bbuilding\b/.test(cls);
+    shadow(g, 110, 72);
+    if (!built && !building) {
+      // 空地 / 可建 / 未解锁：草坪 + 木牌 + 围栏
+      flat(g, 1, 0x8ccf6a, 0, 0.08, 0, 104, 66);
+      box(g, 6, 34, 6, 0x8a5a3a, -22, 17, 0);
+      box(g, 44, 24, 4, 0xf6e7c6, -22, 40, 0);
+      box(g, 36, 5, 5, 0xb8862e, -22, 44, 0);
+      box(g, 30, 4, 5, col, -22, 37, 0);
+      // 围栏一圈
+      for (let k = -3; k <= 3; k++) { box(g, 3.4, 16, 3.4, 0xf4e3bd, k * 15, 8, 34); box(g, 3.4, 16, 3.4, 0xf4e3bd, k * 15, 8, -34); }
+      box(g, 100, 3, 3, 0xf4e3bd, 0, 11, 34); box(g, 100, 3, 3, 0xf4e3bd, 0, 11, -34);
+      if (/\bcan\b/.test(cls)) { // 可建：一堆建材
+        box(g, 26, 12, 16, 0xd9a441, 26, 6, 10); box(g, 22, 10, 14, 0xc78a2e, 26, 17, 10);
+        box(g, 12, 24, 12, 0xb0b6be, -46, 12, -18);
+      } else if (/\block\b/.test(cls)) { // 未解锁：草丛
+        for (let k = 0; k < 4; k++) sph(g, 8, 0x4fa85a, 20 + k * 14, 7, -18 + (k % 2) * 16, 1, 0.8, 1);
+      }
+      return g;
+    }
+    // 厂房主体
+    box(g, 104, 8, 66, 0xd8cdb8, 0, 4, 0);
+    box(g, 96, 40, 56, 0xfff0d0, 0, 8 + 20, 0);
+    box(g, 96, 6, 56, col, 0, 8 + 40 + 2, 0);
+    // 锯齿屋顶（三段斜面）
+    for (let k = 0; k < 3; k++) {
+      const rz = -18 + k * 18;
+      const r = box(g, 100, 5, 22, 0x9aa4ae, 0, 8 + 52 + 6, rz); r.rotation.x = -0.42;
+      box(g, 100, 12, 3, 0xe6e0d2, 0, 8 + 52 + 6, rz - 11);
+    }
+    // 烟囱（红白条纹）+ 白烟
+    cyl(g, 7, 8.5, 44, 0xc0472f, 34, 8 + 44 + 14, -18, 12);
+    cyl(g, 7.2, 7.2, 5, 0xffffff, 34, 8 + 44 + 24, -18, 12);
+    cyl(g, 7.6, 7.6, 5, 0xffffff, 34, 8 + 44 + 38, -18, 12);
+    S.puffs.push({ g, x: 34, y: 8 + 44 + 50, z: -18, ph: rnd() * 6, big: true });
+    // 大门 + 招牌
+    box(g, 24, 26, 3, 0x6a4a3a, 0, 8 + 13, 28.5);
+    box(g, 30, 4, 4, col, 0, 8 + 27, 29);
+    box(g, 46, 14, 4, 0x3a2a1e, 0, 8 + 45, 28.5);
+    box(g, 38, 6, 4.5, 0xffd24a, 0, 8 + 45, 29);
+    // 侧窗（两扇）+ 货箱
+    for (const sx of [-1, 1]) windowPane(g, sx * 30, 8 + 24, 28.6, 14, 14);
+    box(g, 14, 14, 14, 0xd9a441, -44, 15, 34); box(g, 12, 12, 12, 0xc78a2e, -44, 28, 34);
+    // 传送带 / 料斗
+    box(g, 26, 4, 12, 0x4a4f57, 34, 10, 34); box(g, 4, 12, 4, 0x8a9098, 24, 6, 34); box(g, 4, 12, 4, 0x8a9098, 44, 6, 34);
+    for (let k = 0; k < 3; k++) sph(g, 5, k % 2 ? 0xf6e7c6 : col, 28 + k * 7, 15, 34, 1, 0.8, 1);
+    if (building) { // 施工中：脚手架 + 绿网
+      for (const sx of [-1, 0, 1]) { box(g, 3, 60, 3, 0xb8862e, sx * 40, 30, 34); box(g, 3, 60, 3, 0xb8862e, sx * 40, 30, -34); }
+      box(g, 90, 3, 3, 0xb8862e, 0, 58, 34); box(g, 90, 3, 3, 0xb8862e, 0, 30, 34); box(g, 90, 3, 3, 0xb8862e, 0, 58, -34);
+      const t = flat(g, 1, 0x5fae6a, 0, 0.12, 36, 104, 22, 0.55);
+    }
+    return g;
+  }
+  function makePlot(i, cls, town, P) {
+    const g = new THREE.Group();
+    const has = /\bhas\b/.test(cls), locked = /\blocked\b/.test(cls), stageReady = /\bready\b/.test(cls), stageSprout = /\bsprout\b/.test(cls);
+    if (locked) {
+      flat(g, 1, 0x8ccf6a, 0, 0.08, 0, 80, 92);
+      for (let k = 0; k < 3; k++) sph(g, 9, 0x4fa85a, -20 + k * 20, 8, k % 2 ? 14 : -12, 1, 0.8, 1);
+      box(g, 26, 26, 5, 0xf6e7c6, 0, 20, 30); box(g, 4, 30, 4, 0x8a5a3a, 0, 15, 27); box(g, 16, 5, 5, 0xb8862e, 0, 20, 30);
+      return g;
+    }
+    // 土垄
+    shadow(g, 78, 90);
+    box(g, 78, 10, 90, 0x8a5a3a, 0, 5, 0);
+    for (let k = -1; k <= 1; k++) box(g, 70, 4, 12, 0x9a6a46, 0, 11, k * 24);
+    if (!has) {
+      // 空地块：小土堆 + 木牌 ＋
+      sph(g, 9, 0x9a6a46, 0, 12, 0, 1.3, 0.5, 1.2);
+      box(g, 5, 22, 5, 0x8a5a3a, 0, 22, -32); box(g, 20, 14, 4, 0xf6e7c6, 0, 34, -32);
+      box(g, 4, 4, 5, 0xb8862e, 0, 34, -30); box(g, 12, 4, 5, 0xb8862e, 0, 34, -30);
+      return g;
+    }
+    const pl = town.plots[i] || {};
+    const good = (typeof t9Good === 'function') ? t9Good(pl.crop) : null;
+    const col = good && good.color ? new THREE.Color(good.color).getHex() : 0x7ac74f;
+    const hgt = stageReady ? 26 : (stageSprout ? 10 : 17);
+    for (let r = 0; r < 3; r++) for (let c = 0; c < 3; c++) {
+      const x = (c - 1) * 22, z = (r - 1) * 26;
+      if (stageReady) {
+        // 成熟：一串饱满果实 + 闪光
+        sph(g, 7, col, x, 16, z, 1, 0.95, 1);
+        sph(g, 4.5, 0x4fa85a, x + 5, 22, z - 3, 0.9, 0.6, 0.9);
+        if ((r + c) % 2 === 0) { const sp = sph(g, 2.4, 0xfff3a0, x - 6, 24, z + 4, 1, 1, 1); S.animPush(function (t) { sp.material = bas(0xfff3a0); sp.visible = Math.sin(t * 3 + r + c + i) > -0.2; }); }
+      } else {
+        cyl(g, 1.8, 2.6, hgt, 0x4fa85a, x, 12 + hgt / 2, z, 6);
+        sph(g, 4.5 + (stageSprout ? 0 : 2.5), 0x66c257, x - 3, 12 + hgt, z, 1, 0.8, 1);
+        sph(g, 4.5 + (stageSprout ? 0 : 2.5), 0x57b24c, x + 3, 12 + hgt + 1, z + 2, 1, 0.8, 1);
+      }
+    }
+    // 地块小标牌
+    box(g, 4, 16, 4, 0x8a5a3a, -32, 18, -40); box(g, 16, 10, 3, stageReady ? 0xffd24a : 0xf6e7c6, -32, 28, -40);
+    return g;
+  }
+  function makeAirport(cls, P) {
+    const g = new THREE.Group();
+    const built = /\bbuilt\b/.test(cls);
+    shadow(g, 316, 120);
+    // 停机坪 + 跑道
+    box(g, 314, 4, 118, 0x8d97a3, 0, 2, 0);
+    box(g, 290, 1.2, 26, 0x6f7884, 0, 4.6, 30);
+    for (let k = -5; k <= 5; k++) box(g, 14, 1.4, 3, 0xffffff, k * 26, 4.9, 30);
+    for (let k = -1; k <= 1; k++) box(g, 6, 1.6, 3, 0xffd24a, -30 + k * 22, 4.9, 30);
+    // 航站楼（玻璃幕墙小楼）
+    box(g, 96, 34, 40, 0xf3efe4, -100, 19, -30);
+    const glass = box(g, 86, 20, 3, 0x7fc4e6, -100, 22, -9.4);
+    box(g, 100, 5, 44, 0x3f6fa8, -100, 38, -30);
+    // 塔台
+    cyl(g, 9, 11, 52, 0xe9e4d6, -32, 30, -34, 14);
+    cyl(g, 15, 10, 16, 0x2f5f88, -32, 62, -34, 14);
+    const cap = cone(g, 17, 10, 0xc0472f, -32, 75, -34, 14);
+    cyl(g, 1.2, 1.2, 16, 0xcfd6dd, -32, 88, -34, 6);
+    sph(g, 2.6, 0xff5a3a, -32, 97, -34, 1, 1, 1);
+    // 机库（半圆拱顶）
+    const hg = cyl(g, 30, 30, 66, 0xc3ccd6, 84, 8, -34, 18); hg.rotation.z = PI / 2; // 机库半圆拱（下半隐入地面）
+    box(g, 52, 28, 6, 0x4a545e, 84, 14, -2); // 机库大门（朝前）
+    box(g, 58, 4, 8, 0x3f6fa8, 84, 30, -2);
+    if (built) {
+      // 客机（机身 + 机翼 + 尾翼 + 舷窗）+ 轻微起伏
+      const plane = new THREE.Group();
+      const body = cyl(plane, 7, 7, 76, 0xfdfdfd, 0, 22, 0, 14); body.rotation.z = PI / 2;
+      sph(plane, 7, 0xfdfdfd, 40, 22, 0, 1, 1, 1); sph(plane, 6, 0x3f6fa8, 41, 22, 0, 1, 0.55, 0.9);
+      box(plane, 26, 3, 74, 0xf2f4f6, -6, 22, 0);
+      box(plane, 12, 16, 4, 0x3f6fa8, -34, 34, 0);
+      box(plane, 8, 12, 26, 0xf2f4f6, -34, 24, 0);
+      for (let k = -3; k <= 3; k++) sph(plane, 2.2, 0x6fb6d6, 8 + k * 8, 25, 6.8, 1, 1, 0.6);
+      cyl(plane, 5, 5, 10, 0xc0472f, 12, 19, 20, 10).rotation.z = PI / 2;
+      cyl(plane, 5, 5, 10, 0xc0472f, 12, 19, -20, 10).rotation.z = PI / 2;
+      plane.position.set(60, 4, 18); plane.scale.setScalar(0.92);
+      g.add(plane);
+      S.animPush(function (t) { plane.position.y = 4 + Math.sin(t * 1.6) * 1.6; plane.rotation.x = Math.sin(t * 1.1) * 0.02; });
+      // 登机廊桥 + 行李车
+      box(g, 4, 16, 26, 0xd8dde2, -44, 10, -18); box(g, 10, 14, 12, 0xffd24a, 120, 12, 46);
+      for (let k = 0; k < 3; k++) box(g, 8, 6, 8, k % 2 ? 0xc0472f : 0x3f6fa8, 112 + k * 9, 18, 46);
+    } else {
+      // 未通航：风向袋 + 空地标线 + 木牌
+      cyl(g, 1.5, 1.8, 44, 0xcfd6dd, 80, 26, -28, 8);
+      const sock = cone(g, 6, 20, 0xff7a3a, 96, 46, -28, 10); sock.rotation.z = PI / 2;
+      box(g, 6, 44, 6, 0x8a5a3a, -100, 26, 20); box(g, 56, 28, 5, 0xf6e7c6, -100, 52, 20); box(g, 44, 6, 6, P.accent, -100, 54, 20);
+      for (let k = 0; k < 3; k++) sph(g, 8, 0x4fa85a, 100 + k * 16, 8, -44, 1, 0.8, 1);
+    }
+    return g;
+  }
+  function makeStation(cls, town, P) {
+    const g = new THREE.Group();
+    const going = /\bis-going\b/.test(cls);
+    const tr = (town && town.train) || { cars: [], state: 'loading' };
+    shadow(g, 316, 84);
+    // 路基 + 两条铁轨 + 枕木
+    box(g, 316, 5, 62, 0xd9cdb4, 0, 2.5, 0);
+    for (const sz of [-10, 10]) box(g, 310, 4, 3, 0x5a6068, 0, 8, sz);
+    for (let k = -12; k <= 12; k++) box(g, 5, 2.4, 34, 0x8a5a3a, k * 12.5, 6.4, 0);
+    // 站房 + 站牌 + 小钟
+    box(g, 64, 34, 34, 0xfff0d0, -116, 22, -10);
+    const rf = cone4(g, 62, 18, 0xc0472f, -116, 47, -10); rf.scale.z = 0.44;
+    box(g, 26, 12, 2, 0x3a2a1e, -116, 34, 8);
+    box(g, 20, 6, 2.4, 0xffd24a, -116, 34, 9);
+    box(g, 12, 20, 2.4, 0x7a4a2a, -116, 16, 8);
+    flat(g, 5.4, 0xffffff, -100, 36, 9.4, 1, 1);
+    // 站台雨棚（柱子 + 顶）
+    for (const sx of [-30, 40, 110]) { cyl(g, 2.4, 2.4, 34, 0x9aa4ae, sx, 21, -26, 8); }
+    box(g, 170, 5, 26, 0x3f6fa8, 40, 40, -26);
+    for (let k = 0; k < 6; k++) box(g, 12, 5, 28, 0xffffff, -32 + k * 30, 40.4, -26);
+    // 小火车：车头 + 车厢（数量随 town.train.cars）
+    const train = new THREE.Group();
+    const loco = new THREE.Group();
+    box(loco, 58, 30, 26, 0xc0472f, 0, 25, 0);
+    box(loco, 22, 22, 24, 0x3a2a1e, -20, 48, 0);
+    box(loco, 26, 5, 28, 0x7a2a22, -20, 61, 0);
+    cyl(loco, 6, 8, 20, 0x3a2a1e, 20, 46, 0, 12);
+    cyl(loco, 8, 8, 5, 0x8a8f96, 20, 58, 0, 12);
+    sph(loco, 4.4, 0xffd24a, 28, 36, 13.4, 1, 1, 0.6);
+    for (const sx of [-18, 0, 18]) for (const sz of [-13, 13]) { const w = cyl(loco, 7, 7, 4, 0x2a2f36, sx, 11, sz, 12); w.rotation.x = PI / 2; }
+    train.add(loco);
+    const cars = (tr.cars || []).slice(0, 4);
+    cars.forEach(function (c, i) {
+      const car = new THREE.Group();
+      const h = hashStr(String(c.gid || i));
+      const ccol = [0x3f6fa8, 0x4a9a6a, 0xe0a53c, 0xb8453a, 0x7a5aa0][h % 5];
+      box(car, 50, 26, 24, ccol, 0, 23, 0);
+      box(car, 46, 5, 26, 0xf0e6d2, 0, 37, 0);
+      for (const sx of [-16, 16]) sph(car, 4, c.filled ? 0x7fd06a : 0x3a2f28, sx, 26, 12.6, 1, 1, 0.5);
+      if (c.filled) { sph(car, 5.6, 0x7fd06a, 0, 42, 0, 1, 0.8, 1); }
+      for (const sx of [-15, 15]) for (const sz of [-12, 12]) { const w = cyl(car, 6, 6, 3.6, 0x2a2f36, sx, 9, sz, 12); w.rotation.x = PI / 2; }
+      car.position.x = -8 - i * 56;
+      train.add(car);
+    });
+    train.position.set(going ? -20 : 40, 6, 0);
+    g.add(train);
+    if (going) {
+      S.animPush(function (t) {
+        const k = ((t * 240) % 520);
+        train.position.x = -260 + k;
+      });
+    }
+    return g;
+  }
+  function makeSpec(id, cls, P) {
+    const g = new THREE.Group();
+    const built = /\bbuilt\b/.test(cls), can = /\bcan\b/.test(cls);
+    shadow(g, 72, 80);
+    flat(g, 1, built ? 0x8ccf6a : 0x9ed47a, 0, 0.06, 0, 74, 82);
+    if (id === 'dock') {
+      flat(g, 1, 0x49b6e0, 0, 0.1, 14, 62, 44);
+      for (let k = -2; k <= 2; k++) box(g, 9, 4, 56, 0x9a6a46, k * 10, 5, 4);
+      cyl(g, 2.4, 2.8, 20, 0x7a4a2a, -26, 10, 28, 8); cyl(g, 2.4, 2.8, 20, 0x7a4a2a, 26, 10, 28, 8);
+      if (built) {
+        const hull = cyl(g, 10, 6, 40, 0xc0472f, 0, 14, 6, 12); hull.rotation.z = PI / 2; hull.scale.z = 0.6;
+        box(g, 4, 30, 4, 0x8a5a3a, 0, 34, 6); box(g, 26, 20, 2, 0xfff4e0, 12, 34, 6);
+        S.animPush(function (t) { hull.position.y = 12 + Math.sin(t * 1.8) * 1.4; });
+      } else { box(g, 6, 34, 6, 0x8a5a3a, 0, 17, -20); box(g, 34, 20, 4, 0xf6e7c6, 0, 40, -20); }
+    } else if (id === 'mine') {
+      sph(g, 34, 0x8a7a6a, 4, 8, -6, 1.25, 0.78, 0.82);
+      sph(g, 22, 0x9a8a7a, -26, 6, 6, 1.2, 0.7, 0.9);
+      sph(g, 13, 0x1c1612, 4, 12, 22, 1, 0.9, 0.55);
+      box(g, 26, 4, 4, 0x8a5a3a, 4, 27, 26); box(g, 4, 26, 4, 0x8a5a3a, -8, 14, 26); box(g, 4, 26, 4, 0x8a5a3a, 16, 14, 26);
+      if (built) {
+        for (const sz of [-6, 8]) box(g, 52, 2, 2.6, 0x5a6068, 0, 3, 30 + sz);
+        box(g, 20, 12, 14, 0x7a4a2a, -6, 12, 30); sph(g, 6, 0xffd24a, -6, 19, 30, 1.2, 0.6, 1.2);
+        for (const sz of [24, 36]) { const w = cyl(g, 4, 4, 3, 0x2a2f36, -6, 8, sz, 8); w.rotation.x = PI / 2; }
+      } else { box(g, 5, 26, 5, 0x8a5a3a, 0, 13, 34); box(g, 26, 14, 4, 0xf6e7c6, 0, 30, 34); }
+    } else if (id === 'zoo') {
+      // 围栏 + 树 + 小池塘 + 熊猫
+      for (let k = 0; k < 10; k++) { const a = k / 10 * PI * 2; box(g, 3, 14, 3, 0xf4e3bd, Math.cos(a) * 30, 7, Math.sin(a) * 32); }
+      flat(g, 1, 0x49b6e0, 12, 0.12, 14, 20, 14);
+      cyl(g, 2.6, 3.2, 18, 0x7a4a2a, -20, 9, -14, 8); sph(g, 12, 0x4fa85a, -20, 28, -14, 1, 1, 1); sph(g, 8, 0x66c257, -14, 22, -10, 1, 1, 1);
+      if (built) {
+        const panda = new THREE.Group();
+        sph(panda, 10, 0xfdfdfd, 0, 12, 0, 1.1, 0.95, 1); sph(panda, 6.4, 0xfdfdfd, 0, 24, 0, 1, 1, 1);
+        sph(panda, 2.6, 0x2a2a2a, -4.4, 28, 3, 1, 1, 1); sph(panda, 2.6, 0x2a2a2a, 4.4, 28, 3, 1, 1, 1);
+        sph(panda, 1.6, 0x2a2a2a, -2.6, 24.6, 5.2, 1, 1, 0.6); sph(panda, 1.6, 0x2a2a2a, 2.6, 24.6, 5.2, 1, 1, 0.6);
+        sph(panda, 1.4, 0x2a2a2a, 0, 22.4, 5.6, 1, 0.8, 0.6);
+        for (const sx of [-5, 5]) sph(panda, 4, 0x2a2a2a, sx, 5, 0, 1, 1, 1);
+        for (const sx of [-8, 8]) sph(panda, 3.4, 0x2a2a2a, sx, 14, 0, 1, 1, 1);
+        panda.position.set(-6, 0, 8); g.add(panda);
+        S.animPush(function (t) { panda.position.y = Math.abs(Math.sin(t * 2.2)) * 2; panda.rotation.y = Math.sin(t * 0.8) * 0.2; });
+      } else { box(g, 5, 26, 5, 0x8a5a3a, 0, 13, 34); box(g, 26, 14, 4, 0xf6e7c6, 0, 30, 34); }
+    } else {
+      // museum：古典柱廊 + 三角山花 + 穹顶
+      box(g, 68, 8, 60, 0xe6dcc8, 0, 4, 0);
+      box(g, 56, 30, 40, built ? 0xfff1d8 : 0xe9e2d2, 0, 23, -4);
+      for (let k = -2; k <= 2; k++) cyl(g, 3.4, 3.8, 30, 0xfffbf0, k * 11, 23, 20, 10);
+      box(g, 64, 5, 50, 0xe0d5bf, 0, 40, 0);
+      const pd = cone4(g, 38, 16, built ? 0xd8c9a8 : 0xd8cdbc, 0, 50, 0); pd.scale.z = 0.62;
+      if (built) {
+        const dome = sph(g, 14, 0x8fc7e8, 0, 54, -6, 1, 0.8, 1); cyl(g, 1.6, 1.6, 12, 0xffd24a, 0, 68, -6, 8); sph(g, 3, 0xffd24a, 0, 75, -6, 1, 1, 1);
+      }
+    }
+    return g;
+  }
+  function makeRestaurant(PL) {
+    const g = new THREE.Group();
+    shadow(g, 300, 132);
+    // 广场地砖（浅米色广场 + 深一档条带 + 门前台阶石）
+    flat(g, 1, 0xf2e6cc, 0, 0.06, 0, 300, 130);
+    for (let k = -3; k <= 3; k++) flat(g, 1, 0xe6d4b0, k * 40, 0.08, 0, 26, 128, 0.5);
+    flat(g, 1, 0xdcc9a2, 0, 0.09, 0, 196, 26, 0.6);
+    // 主楼：基座 + 墙体（y 10..62）
+    box(g, 196, 10, 84, 0xe6dcc8, 0, 5, -10);
+    box(g, 176, 62, 68, 0xfff0d6, 0, 41, -10);
+    box(g, 182, 5, 74, 0xb8552e, 0, 47, -10);
+    // 二层木栏阳台
+    box(g, 178, 4, 14, 0x9a6a46, 0, 54, 24);
+    for (let k = -5; k <= 5; k++) box(g, 3, 13, 3, 0x9a6a46, k * 16, 62, 30);
+    box(g, 176, 3, 3, 0x9a6a46, 0, 69, 30);
+    // 大屋顶（四坡攒尖）
+    const rf = cone4(g, 134, 20, 0x2f7a6a, 0, 81, -10); rf.scale.z = 0.36;
+    box(g, 76, 5, 5, 0x246156, 0, 92, -10);
+    // 屋顶前沿招牌（Canvas 纹理：开遍全球餐馆）
+    try {
+      const cv = document.createElement('canvas'); cv.width = 512; cv.height = 128; const c = cv.getContext('2d');
+      c.fillStyle = '#3a2014'; c.fillRect(0, 0, 512, 128); c.strokeStyle = '#ffd24a'; c.lineWidth = 9; c.strokeRect(7, 7, 498, 114);
+      c.fillStyle = '#ffe9a8'; c.font = 'bold 74px "PingFang SC","Microsoft YaHei",sans-serif'; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('开遍全球餐馆', 256, 68);
+      const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace;
+      const sign = new THREE.Mesh(new THREE.BoxGeometry(108, 28, 5), [lam(0x3a2014), lam(0x3a2014), lam(0x3a2014), lam(0x3a2014), new THREE.MeshBasicMaterial({ map: tex }), lam(0x3a2014)]);
+      sign.position.set(0, 84, 20); g.add(sign);
+      box(g, 6, 14, 4, 0x8a5a3a, -42, 77, 16); box(g, 6, 14, 4, 0x8a5a3a, 42, 77, 16);
+    } catch (e) { box(g, 108, 28, 5, 0x3a2014, 0, 78, 14); box(g, 92, 10, 5.5, 0xffd24a, 0, 78, 15); }
+    // 一楼大门 + 门窗 + 红白条纹雨棚
+    box(g, 32, 38, 3, 0x6a3a22, 0, 29, 24.5);
+    box(g, 11, 15, 3.4, 0xffd98a, -8.5, 31, 26.6); box(g, 11, 15, 3.4, 0xffd98a, 8.5, 31, 26.6);
+    for (const sx of [-1, 1]) { windowPane(g, sx * 54, 29, 24.4, 30, 24); windowPane(g, sx * 54, 61, 24.4, 24, 15); }
+    for (let k = -6; k <= 6; k++) { const a = box(g, 14, 3, 22, k % 2 ? 0xffffff : 0xd9483a, k * 14, 64, 32); a.rotation.x = 0.24; }
+    // 红灯笼
+    for (const sx of [-1, 1]) {
+      const lan = new THREE.Group(); sph(lan, 7, 0xd9483a, 0, 0, 0, 1, 0.9, 1); cyl(lan, 3.4, 3.4, 2.2, 0xffd24a, 0, 7, 0, 10); cyl(lan, 3.4, 3.4, 2.2, 0xffd24a, 0, -7, 0, 10);
+      cyl(lan, 0.8, 0.8, 10, 0x8a5a3a, 0, 12, 0, 6);
+      lan.position.set(sx * 86, 52, 31); g.add(lan);
+      S.animPush(function (t) { lan.rotation.z = Math.sin(t * 1.6 + sx) * 0.08; });
+    }
+    // 户外圆桌 + 圆凳 + 遮阳伞（门前广场）
+    for (const sx of [-1, 1]) {
+      const tx = sx * 102, tz = 46;
+      cyl(g, 3, 3.4, 20, 0x8a5a3a, tx, 10, tz, 8);
+      cyl(g, 17, 17, 3.4, 0xf6ead4, tx, 21, tz, 18);
+      for (const [ox, oz] of [[-21, 0], [21, 0], [0, 15]]) cyl(g, 5.5, 6, 11, 0xb8552e, tx + ox, 5.5, tz + oz, 12);
+      sph(g, 4.6, 0xffd24a, tx - 6, 25, tz + 3, 1, 0.8, 1); sph(g, 3.6, 0x66c257, tx + 6, 25, tz - 3, 1, 0.8, 1);
+      cyl(g, 1.5, 1.5, 34, 0xdcd6c8, tx, 40, tz - 14, 6);
+      const um = cone(g, 26, 13, sx < 0 ? 0xd9483a : 0x3f8f7a, tx, 62, tz - 14, 12);
+      S.animPush(function (t) { um.rotation.z = Math.sin(t * 1.2 + sx) * 0.02; });
+    }
+    // 厨房烟囱 + 炊烟
+    box(g, 15, 30, 15, 0xb5553c, 66, 88, -38); box(g, 18, 5, 18, 0xd6c2b0, 66, 105, -38);
+    S.puffs.push({ g, x: 66, y: 110, z: -38, ph: 1.2, big: true });
+    box(g, 15, 30, 15, 0xb5553c, -66, 88, -38); box(g, 18, 5, 18, 0xd6c2b0, -66, 105, -38);
+    S.puffs.push({ g, x: -66, y: 110, z: -38, ph: 3.6, big: true });
+    return g;
+  }
+  function makeBoard() {
+    const g = new THREE.Group();
+    shadow(g, 300, 44);
+    for (const sx of [-118, 118]) { cyl(g, 5, 5.6, 44, 0x8a5a3a, sx, 22, 0, 10); }
+    box(g, 288, 56, 6, 0xb8862e, 0, 46, 0);
+    box(g, 276, 44, 3, 0xfff1cf, 0, 46, 3.4);
+    for (let k = -1; k <= 1; k++) {
+      box(g, 82, 36, 1.6, 0xffffff, k * 92, 46, 5);
+      box(g, 64, 4, 1.8, k === 0 ? 0xd9483a : 0x3f6fa8, k * 92, 56, 5.4);
+      box(g, 50, 4, 1.8, 0x9a8a7a, k * 92, 48, 5.4);
+      box(g, 34, 4, 1.8, 0x9a8a7a, k * 92, 41, 5.4);
+    }
+    const cap = cone4(g, 204, 12, 0xc0472f, 0, 80, 0); cap.scale.z = 0.11;
+    return g;
+  }
+  function makeDeco(i, on) {
+    const g = new THREE.Group();
+    if (!on) { flat(g, 1, 0x9ed47a, 0, 0.07, 0, 32, 32); box(g, 4, 14, 4, 0x8a5a3a, 0, 7, 0); box(g, 12, 10, 12, 0xf6e7c6, 0, 18, 0); return g; }
+    if (i % 4 === 0) { // 花坛
+      box(g, 28, 6, 24, 0xe6dcc8, 0, 3, 0); flat(g, 1, 0x5fb45a, 0, 6.4, 0, 24, 20);
+      for (let k = 0; k < 6; k++) { const fx = -9 + (k % 3) * 9, fz = k < 3 ? 5 : -5; sph(g, 2.6, 0x4fa85a, fx - 1.5, 8, fz, 1, 0.8, 1); sph(g, 2.6, [0xff7da0, 0xffd24a, 0xff9f5a][k % 3], fx + 1.5, 11, fz, 1, 0.9, 1); }
+    } else if (i % 4 === 1) { // 长椅 + 路灯
+      box(g, 26, 3, 9, 0x9a6a46, 0, 9, 0); box(g, 26, 10, 2.4, 0x9a6a46, 0, 15, -5); for (const sx of [-10, 10]) box(g, 2.6, 9, 9, 0x5a6068, sx, 4.5, 0);
+      cyl(g, 1.8, 2.2, 34, 0x3a4048, 18, 17, -6, 8); sph(g, 4.6, 0xffe9a0, 18, 36, -6, 1, 1, 1); const gl = sph(g, 9, 0xffe9a0, 18, 36, -6, 1, 1, 1); gl.material = bas(0xffe9a0, { transparent: true, opacity: 0.22, depthWrite: false });
+    } else if (i % 4 === 2) { // 小喷泉
+      cyl(g, 16, 18, 8, 0xe6dcc8, 0, 4, 0, 16); flat(g, 13, 0x66c8ec, 0, 8.4, 0, 1, 1); cyl(g, 2.4, 3, 16, 0xe6dcc8, 0, 18, 0, 10); sph(g, 4.2, 0x9fd8ff, 0, 29, 0, 1, 1, 1);
+      S.animPush(function (t) { }); 
+    } else { // 彩旗柱
+      cyl(g, 2, 2.4, 40, 0x8a5a3a, 0, 20, 0, 8);
+      for (let k = 0; k < 4; k++) sph(g, 4, [0xd9483a, 0xffd24a, 0x3f8f7a, 0x3f6fa8][k], 10 + k * 5, 35 - k * 3, 0, 1, 1, 0.5);
+    }
+    return g;
+  }
+  function makeZooLake(built) {
+    const g = new THREE.Group();
+    flat(g, 1, 0x49b6e0, 0, 0.07, 0, 250, 40);
+    flat(g, 1, 0x8fd8f2, 0, 0.09, -6, 190, 22, 0.6);
+    for (const sx of [-100, 100]) { cyl(g, 3, 3.6, 18, 0x7a4a2a, sx, 9, -12, 8); sph(g, 13, 0x4fa85a, sx, 26, -12, 1, 1, 1); sph(g, 9, 0x66c257, sx + 8, 20, -8, 1, 1, 1); }
+    if (built) { for (let k = 0; k < 4; k++) { const dk = sph(g, 4, 0xfff4d0, -40 + k * 28, 10, 10, 1.4, 0.8, 1); S.animPush(function (t) { dk.position.x = -40 + k * 28 + Math.sin(t * 0.8 + k) * 8; dk.position.y = 9 + Math.abs(Math.sin(t * 2 + k)) * 2; }); } }
+    return g;
+  }
+  function tree(g, x, z, s, P) {
+    s = s || 1;
+    const t = new THREE.Group();
+    cyl(t, 4, 5.4, 26, 0x8a5a3a, 0, 13, 0, 8);
+    sph(t, 22, 0x3f8f4b, 0, 38, 0, 1, 0.95, 1);
+    sph(t, 15, 0x5fb45a, -14, 28, 4, 1, 1, 1);
+    sph(t, 14, 0x57a852, 14, 30, -4, 1, 1, 1);
+    t.position.set(x, 0, z); t.scale.setScalar(s);
+    g.add(t); return t;
+  }
+  function flower(g, x, z, col) { sph(g, 3.2, col, x, 4, z, 1, 0.8, 1); sph(g, 1.4, 0xfff3a0, x, 6, z, 1, 0.7, 1); }
+  function lamp(g, x, z) { cyl(g, 1.8, 2.4, 36, 0x3a4048, x, 18, z, 8); sph(g, 5, 0xffe9a0, x, 38, z, 1, 1, 1); const gl = flat(g, 1, 0xffe9a0, x, 0.14, z, 26, 26, 0.12); }
+
+  /* ============================================================
+     读 DOM 热区 → 建 3D 场景
+     ============================================================ */
+  function rectToWorld(r, wr) { return { x: (r.left + r.width / 2 - wr.left) / wr.width * 1280 - 640, z: (r.top + r.height / 2 - wr.top) / wr.height * 720 - 360, w: r.width / wr.width * 1280, d: r.height / wr.height * 720 }; }
+
+  function ensureCanvas() {
+    if (S.renderer) return true;
+    const sw = document.querySelector('.t9-stagewrap'); if (!sw) return false;
+    const cv = document.createElement('canvas'); cv.className = 't9-gl'; cv.setAttribute('aria-hidden', 'true');
+    sw.insertBefore(cv, sw.firstChild);
+    try {
+      S.renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: 'default' });
+    } catch (e) { S.renderer = null; try { cv.remove(); } catch (e2) {} return false; }
+    S.renderer.setClearColor(0x8fd3ee, 1);
+    S.canvas = cv;
+    S.scene = new THREE.Scene();
+    S.scene.background = new THREE.Color(0x8fd3ee);
+    const hemi = new THREE.HemisphereLight(0xfff6e8, 0x6a7a5a, 0.55); S.scene.add(hemi);
+    const sun = new THREE.DirectionalLight(0xfff2d8, 0.42); sun.position.set(-260, 520, 380); S.scene.add(sun);
+    const fill = new THREE.DirectionalLight(0xffe4c0, 0.10); fill.position.set(300, 260, 320); S.scene.add(fill);
+    S.lights = { hemi: hemi, sun: sun, fill: fill };
+    S.cam = new THREE.OrthographicCamera(-720, 720, 400, -400, 1, 4000);
+    S.pitch = 52 * PI / 180;
+    S.cam.position.set(0, Math.sin(S.pitch) * 1000, Math.cos(S.pitch) * 1000);
+    S.cam.lookAt(0, 0, 0);
+    return true;
+  }
+
+  function fit() {
+    const sw = document.querySelector('.t9-stagewrap'); if (!sw || !S.renderer) return;
+    const W = sw.clientWidth || 1280, H = sw.clientHeight || 720;
+    const wr = document.getElementById('t9World').getBoundingClientRect();
+    if (W < 10 || H < 10 || wr.width < 10) return;
+    S.W = W; S.H = H;
+    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    S.renderer.setPixelRatio(dpr);
+    S.renderer.setSize(W, H, false);
+    // 正交相机：让地面平面 x∈[-640,640] ↔ 世界的横向像素、z∈[-360,360] ↔ 纵向像素
+    const hw = 640 * W / wr.width;
+    const hh = 360 * Math.sin(S.pitch) * H / wr.height;
+    S.cam.left = -hw; S.cam.right = hw; S.cam.top = hh; S.cam.bottom = -hh;
+    S.cam.updateProjectionMatrix();
+  }
+
+  S.animPush = function (fn) { S.anims.push(fn); };
+
+  function buildScene() {
+    const townEl = document.getElementById('town'), stage = document.getElementById('t9Stage'), world = document.getElementById('t9World');
+    if (!townEl || !stage || !world) return;
+    const wr = world.getBoundingClientRect();
+    const PL = pal(P.currentCity);
+    const T9i = window.T9 || {};
+    const town = (T9i.curTown ? T9i.curTown() : null) || {};
+    const scene = S.scene;
+    // 清掉旧场景里的所有对象（保留灯光）
+    for (let i = scene.children.length - 1; i >= 0; i--) { const c = scene.children[i]; if (!S.lights || (c !== S.lights.hemi && c !== S.lights.sun && c !== S.lights.fill)) scene.remove(c); }
+    S.anims = []; S.puffs = [];
+    const root = new THREE.Group(); scene.add(root);
+
+    // ---- 地面：草地 + 马路 + 各区地坪 ----
+    const ground = new THREE.Group(); ground.position.y = -0.4; root.add(ground);
+    flat(ground, 1, PL.grass, 0, 0, 0, 4000, 3000).rotation.x = -PI / 2;
+    for (let k = -4; k <= 4; k++) flat(ground, 1, tone(PL.grass, k % 2 ? 0.035 : -0.02), k * 156, 0.004, 0, 150, 3000, 0.55);
+    flat(ground, 1, tone(PL.grass, -0.035), 0, 0.02, -300, 1400, 110, 0.45);
+    // 马路
+    box(root, 1400, 1, 15, PL.road, 0, 0.1, -81);
+    box(root, 1400, 1, 15, PL.road, 0, 0.1, 53);
+    box(root, 15, 1, 760, PL.road, 290, 0.1, -10);
+    for (let k = -23; k <= 23; k++) { if (Math.abs(k * 30) > 26 && Math.abs(k * 30 - 290) > 12) box(root, 12, 0.5, 2, 0xffffff, k * 29, 0.7, -81); }
+    for (let k = -8; k <= 8; k++) { if (Math.abs(k * 30 - 290) > 12) box(root, 12, 0.5, 2, 0xffffff, k * 30 - 10, 0.7, 53); }
+    for (let k = -9; k <= 9; k++) box(root, 2, 0.5, 12, 0xffffff, 290, 0.7, k * 36 - 6);
+
+    // ---- 读 DOM 热区 ----
+    const q = function (sel) { return Array.prototype.slice.call(stage.querySelectorAll(sel)); };
+    // 1) 街坊订单木牌
+    q('.t9-board').forEach(function (el) { const r = rectToWorld(el.getBoundingClientRect(), wr); const m = makeBoard(); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); });
+    // 2) 田地前的地坪
+    const fz = stage.querySelector('.t9-farmzone');
+    if (fz) { const r = rectToWorld(fz.getBoundingClientRect(), wr); flat(root, 1, PL.grass, r.x, 0.02, r.z, r.w * 1.02, r.d * 1.04).rotation.x = -PI / 2; box(root, r.w + 8, 3, r.d + 4, 0x9ed27a, r.x, 0.8, r.z).scale.y = 1; }
+    // 3) 田块
+    q('.t9-plot').forEach(function (el, i) {
+      const r = rectToWorld(el.getBoundingClientRect(), wr);
+      const m = makePlot(i, String(el.className), town, P); m.position.set(r.x, 0, r.z); root.add(m);
+    });
+    // 4) 作坊
+    const facDefs = {}; try { const c = (window.T9_CITY || {})[P.currentCity]; (c && c.factories || []).forEach(function (f) { facDefs[f.id] = f; }); } catch (e) {}
+    q('.t9-fslot').forEach(function (el, i) {
+      const r = rectToWorld(el.getBoundingClientRect(), wr);
+      const f = facDefs[el.dataset.fid] || null;
+      const m = makeFactory(i + 1, String(el.className), f, P); m.position.set(r.x, 0, r.z + 16); m.scale.setScalar(0.94); root.add(m);
+    });
+    // 5) 住宅 / 社区建筑 / 空地
+    q('.t9-slot').forEach(function (el, i) {
+      const r = rectToWorld(el.getBoundingClientRect(), wr);
+      const cls = String(el.className);
+      let m;
+      if (/\bempty\b/.test(cls)) {
+        const g = new THREE.Group();
+        flat(g, 1, 0x9ed47a, 0, 0.07, 0, 104, 86).rotation.x = -PI / 2;
+        for (let k = 0; k < 6; k++) { const a = k / 6 * PI * 2; box(g, 3, 12, 3, 0xf4e3bd, Math.cos(a) * 42, 6, Math.sin(a) * 34); }
+        box(g, 5, 30, 5, 0x8a5a3a, 0, 15, 0); box(g, 34, 20, 4, 0xf6e7c6, 0, 34, 0); box(g, 24, 5, 5, 0xb8862e, 0, 36, 0);
+        m = g;
+      } else {
+        let cat = '', type = '';
+        try { const b = (town.bldgs || [])[i]; cat = b ? b.cat : ''; type = b ? b.type : ''; } catch (e) {}
+        m = (cat === 'house' || !cat) ? makeHouse(i + 3, null, PL) : makeCommunity(i + 1, null, PL);
+      }
+      m.position.set(r.x, 0, r.z + (/\bempty\b/.test(cls) ? 0 : 20)); m.scale.setScalar(/\bempty\b/.test(cls) ? 1 : 0.92); root.add(m);
+    });
+    // 6) 装饰排
+    q('.t9-deco').forEach(function (el, i) {
+      const r = rectToWorld(el.getBoundingClientRect(), wr);
+      const m = makeDeco(i, /\bon\b/.test(String(el.className))); m.position.set(r.x, 0, r.z + 4); root.add(m);
+    });
+    // 7) 环球机场
+    const ap = stage.querySelector('.t9-airport');
+    if (ap) { const r = rectToWorld(ap.getBoundingClientRect(), wr); const m = makeAirport(String(ap.className), PL); m.position.set(r.x, 0, r.z + 14); root.add(m); }
+    // 8) 火车站
+    const st = stage.querySelector('.t9-station');
+    if (st) { const r = rectToWorld(st.getBoundingClientRect(), wr); const m = makeStation(String(st.className), town, PL); m.position.set(r.x, 0, r.z + 12); root.add(m); }
+    // 9) 特色建筑
+    q('.t9-spec').forEach(function (el) {
+      const r = rectToWorld(el.getBoundingClientRect(), wr);
+      const id = el.dataset.id || ''; if (!id) return;
+      const m = makeSpec(id, String(el.className), PL); m.position.set(r.x, 0, r.z + 12); m.scale.setScalar(0.96); root.add(m);
+    });
+    // 10) 餐馆
+    const rest = stage.querySelector('.t9-rest');
+    if (rest) { const r = rectToWorld(rest.getBoundingClientRect(), wr); const m = makeRestaurant(PL); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); }
+    // 11) 湖边绿地
+    const za = stage.querySelector('.t9-zooamb');
+    if (za) { const r = rectToWorld(za.getBoundingClientRect(), wr); const m = makeZooLake(/\bzooamb\b/.test(String(za.className)) && !/idle/.test(String(za.className))); m.position.set(r.x, 0, r.z); root.add(m); }
+
+    // ---- 风景：树、花、路灯（沿空地/路旁，避开上面各区块）----
+    const trees = [[-622, 172, 0.9], [-248, 172, 0.8], [-622, -292, 0.85], [-248, -286, 0.75], [288, -300, 0.8], [624, -300, 0.85], [288, 190, 0.7], [626, 190, 0.75], [160, -292, 0.65], [-120, -294, 0.7], [-420, -300, 0.7], [628, 56, 0.62], [-628, -200, 0.6], [100, 262, 0.85], [-60, 266, 0.8], [230, 262, 0.7], [-320, 262, 0.9], [-500, 262, 0.8], [520, 268, 0.72], [-610, 62, 0.6]];
+    trees.forEach(function (t, i) { tree(root, t[0], t[1], t[2], PL); });
+    const fls = [[-20, -304], [40, -300], [220, -300], [-360, -302], [-560, -300], [340, 250], [90, 252], [-200, 262], [-600, 232], [628, -160], [628, -90], [300, 250], [10, 200], [-10, 180]];
+    fls.forEach(function (f, i) { flower(root, f[0], f[1], [0xff7da0, 0xffd24a, 0xff9f5a, 0xfff1a8][i % 4]); });
+    [[-10, -81], [160, -81], [-320, -81], [-460, 53], [-100, 53], [110, 53], [290, 210], [290, -300], [290, 100], [-250, 110], [-250, -30]].forEach(function (l) { lamp(root, l[0], l[1]); });
+
+    // ---- 炊烟 ----
+    S.puffs.forEach(function (p) {
+      const grp = new THREE.Group(); grp.position.set(p.x, p.y, p.z); p.g.add(grp);
+      p.items = [];
+      for (let k = 0; k < 3; k++) {
+        const s = new THREE.Mesh(gSph(p.big ? 7 : 5), bas(0xf4f4f4, { transparent: true, opacity: 0.5, depthWrite: false }));
+        grp.add(s); p.items.push(s);
+      }
+    });
+  }
+
+  function signature() {
+    const stage = document.getElementById('t9Stage'); if (!stage) return '';
+    const els = stage.querySelectorAll('.t9-plot,.t9-fslot,.t9-slot,.t9-spec,.t9-airport,.t9-station,.t9-rest,.t9-board,.t9-deco,.t9-zooamb');
+    let s = P.currentCity + '|' + els.length + '|';
+    for (let i = 0; i < els.length; i++) { const e = els[i]; s += (e.dataset.i || e.dataset.fid || e.dataset.id || e.dataset.slot || '') + ':' + e.className.replace(/\s+/g, '.') + ';'; }
+    // 车厢填充变化
+    try { const tr = T9.curTown().train; s += '|tr' + (tr.cars || []).map(function (c) { return c.filled ? 1 : 0; }).join('') + tr.state; } catch (e) {}
+    try { const p = T9.curTown().plots; s += '|pl' + p.map(function (x) { return x ? (x.crop || '') + (x.ready ? 'r' : '') : '-'; }).join(','); } catch (e) {}
+    return s;
+  }
+
+  function sync(force) {
+    if (typeof ui === 'undefined' || ui.view !== 'city' || !document.getElementById('town')) { T3.stop(); return; }
+    if (!ensureCanvas()) return;
+    const townEl = document.getElementById('town');
+    townEl.classList.add('t9-gl-on');
+    fit();
+    const sig = signature();
+    if (force || sig !== S.sig) {
+      S.sig = sig;
+      try { buildScene(); } catch (e) { console.warn('[town3d build]', e); S.buildErr = String(e); }
+    }
+    T3.start();
+  }
+
+  function frame(ts) {
+    if (typeof ui === 'undefined' || ui.view !== 'city' || !document.getElementById('town')) { T3.stop(); return; }
+    S.raf = requestAnimationFrame(frame);
+    const t = ts / 1000;
+    // 炊烟
+    for (let i = 0; i < S.puffs.length; i++) {
+      const p = S.puffs[i]; if (!p.items) continue;
+      for (let k = 0; k < p.items.length; k++) {
+        const s = p.items[k]; const life = ((t * 0.28 + k / p.items.length + p.ph * 0.1) % 1);
+        s.position.set(Math.sin(life * 5 + k + p.ph) * (p.big ? 8 : 4) + life * 10, life * (p.big ? 62 : 38), Math.sin(life * 3.4 + k) * 4);
+        const sc = (0.5 + life * 0.9) * (1 - life * 0.35);
+        s.scale.set(sc, sc, sc);
+        s.material.opacity = 0.55 * Math.sin(life * PI);
+      }
+    }
+    for (let i = 0; i < S.anims.length; i++) { try { S.anims[i](t); } catch (e) {} }
+    // 昼夜色调（与 3D 后厨一致：清晨暖橙、白天明亮、入夜偏蓝）
+    if (S.lights && !S.noDayTint) {
+      const d = new Date(), hr = d.getHours() + d.getMinutes() / 60;
+      let dayK;
+      if (hr < 5) dayK = 0.22; else if (hr < 7) dayK = 0.22 + (hr - 5) / 2 * 0.78; else if (hr < 18.5) dayK = 1; else if (hr < 20.5) dayK = 1 - (hr - 18.5) / 2 * 0.78; else dayK = 0.22;
+      const dusk = Math.max(0, 1 - Math.abs(hr - (hr < 12 ? 6.2 : 19.3)) / 1.6);
+      S.lights.hemi.intensity = 0.36 + 0.19 * dayK;
+      S.lights.hemi.color.setRGB(0.80 + 0.20 * dayK - 0.10 * dusk, 0.80 + 0.18 * dayK - 0.10 * dusk, 0.92 + 0.06 * dayK - 0.20 * dusk);
+      S.lights.sun.intensity = 0.10 + 0.32 * dayK;
+      S.lights.sun.color.setRGB(1, 0.76 + 0.22 * dayK - 0.22 * dusk, 0.56 + 0.40 * dayK - 0.36 * dusk);
+      S.lights.fill.intensity = 0.04 + 0.07 * dayK;
+      const bg = 0.25 + 0.72 * dayK;
+      S.renderer.setClearColor(new THREE.Color(0.56 * bg + 0.06 * dusk, 0.80 * bg + 0.04 * dusk, 0.93 * (0.35 + 0.65 * dayK) - 0.06 * dusk), 1);
+    }
+    try { S.renderer.render(S.scene, S.cam); } catch (e) {}
+  }
+
+  T3.start = function () { if (S.raf) return; S.raf = requestAnimationFrame(frame); };
+  T3.stop = function () { if (S.raf) { cancelAnimationFrame(S.raf); S.raf = 0; } };
+  T3.sync = sync;
+  T3.info = function () { const sw = document.querySelector('.t9-stagewrap'); return { on: !!S.raf, canvas: !!S.canvas, W: S.W, H: S.H, sig: S.sig.slice(0, 80), anims: S.anims.length, puffs: S.puffs.length, buildErr: S.buildErr || null, canvasRect: sw ? (function () { const r = sw.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })() : null }; };
+  window.T9_3D = T3;
+
+  /* ---------- 挂到既有刷新链上 ---------- */
+  function hook() {
+    const T9 = window.T9; if (!T9 || T9._t3Hooked) return;
+    T9._t3Hooked = true;
+    const wrap = function (name) {
+      const orig = T9[name]; if (typeof orig !== 'function') return;
+      T9[name] = function () { const r = orig.apply(this, arguments); try { T3.sync(true); } catch (e) {} return r; };
+    };
+    wrap('refreshAll'); wrap('refreshStageOnly'); wrap('afterRender');
+    window.addEventListener('resize', function () { try { if (ui.view === 'city') { setTimeout(function () { T3.sync(false); }, 60); } } catch (e) {} });
+  }
+  if (window.T9) hook(); else window.addEventListener('load', hook);
+})();
+
 /* ===== town_panels_v9.js ===== */
 /* ============================================================
    开遍全球餐馆 v9.0 · 小镇经营面板（订单 / 仓库 / 火车 / 作坊 / 建造 / 备料 / 矿井 / 码头 / 动物园 / 博物馆 / 成就 / 机场）
@@ -15014,7 +15731,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.16 · 全球小镇 · 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.17 · 真 3D 小镇 · 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 真 3D 立体小镇 + 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
