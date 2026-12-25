@@ -5789,7 +5789,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.24</span>
+      <span class="v2m-kicker">掌柜手册 · v9.25</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5797,7 +5797,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9207,7 +9207,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.24</span>
+      <span class="v2m-kicker">掌柜手册 · v9.25</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9215,7 +9215,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -11699,6 +11699,22 @@ const T9_CITY = {};        // cityId -> {raws:[...], factories:[...], goods:[...
   });
 })();
 
+/* ---------- v9.25 开心牧场：养殖动物 → 鸡蛋 / 鲜奶 / 羊毛 / 五花肉（产物进仓库，可交订单、装火车、出售） ---------- */
+const T9_RANCH = [
+  { id: 'hen', name: '母鸡', emoji: '🐔', out: 'a_egg', outName: '鸡蛋', outIcon: '🥚', outColor: '#f7e6bd', feed: 2, time: 14, yield: 2, lvl: 1, price: 50, max: 4, desc: '喂 2 份本城谷物，下一窝蛋（每只双蛋）。' },
+  { id: 'cow', name: '奶牛', emoji: '🐄', out: 'a_milk', outName: '鲜奶', outIcon: '🥛', outColor: '#eaf2fb', feed: 3, time: 20, yield: 2, lvl: 2, price: 70, max: 4, desc: '喂 3 份本城谷物，挤两桶鲜奶。' },
+  { id: 'sheep', name: '绵羊', emoji: '🐑', out: 'a_wool', outName: '羊毛', outIcon: '🧶', outColor: '#f3ead8', feed: 3, time: 24, yield: 2, lvl: 4, price: 90, max: 4, desc: '喂 3 份本城谷物，剪两团软羊毛。' },
+  { id: 'pig', name: '小猪', emoji: '🐖', out: 'a_pork', outName: '五花肉', outIcon: '🥓', outColor: '#f3a898', feed: 4, time: 28, yield: 1, lvl: 5, price: 130, max: 4, desc: '喂 4 份本城谷物，长出一块好五花。' }
+];
+window.T9_RANCH = T9_RANCH;
+(function () {
+  T9_RANCH.forEach(function (a) {
+    T9_GOODS[a.out] = { id: a.out, name: a.outName, emoji: a.outIcon, color: a.outColor, kind: 'animal', city: '', value: a.price, desc: '牧场产物 · 单价 ¥' + a.price };
+  });
+})();
+function t9Ranch(id) { const r = window.T9_RANCH || T9_RANCH; return r.filter(function (a) { return a.id === id; })[0] || null; }
+function t9RanchOut(id) { const r = window.T9_RANCH || T9_RANCH; return r.filter(function (a) { return a.out === id; })[0] || null; }
+
 function t9Good(gid) { return T9_GOODS[gid] || { id: gid, name: gid, emoji: '❔', color: '#ccc', value: 1 }; }
 function t9GoodValue(gid, qty) { const g = T9_GOODS[gid]; return (g ? g.value : 1) * (qty || 1); }
 function t9InputsText(f) {
@@ -11754,7 +11770,8 @@ const T9_SPECIALS = {
   zoo:     { id: 'zoo', name: '小小动物园', icon: '🦁', lvl: 6, time: 34, cost: { coins: 880, mats: { wood: 6, brick: 5, steel: 3 } }, desc: '航班带回的小动物住在这里，按时产出门票钱。' },
   museum:  { id: 'museum', name: '环球博物馆', icon: '🏛️', lvl: 7, time: 40, cost: { coins: 1200, mats: { brick: 6, steel: 5, nail: 3 } }, desc: '航班带回的文物在此展出，每件永久提升订单收益。' }
 };
-const T9_SPECIAL_ORDER = ['airport', 'dock', 'mine', 'zoo', 'museum'];
+T9_SPECIALS.ranch = { id: 'ranch', name: '开心牧场', icon: '🐄', lvl: 2, time: 28, cost: { coins: 300, mats: { wood: 4, brick: 3 } }, desc: '建起牧场后可养母鸡、奶牛、绵羊和小猪：喂本城谷物、收鸡蛋 / 鲜奶 / 羊毛 / 五花肉，产物进仓库能交订单、装火车。' };
+const T9_SPECIAL_ORDER = ['airport', 'ranch', 'dock', 'mine', 'zoo', 'museum'];
 
 /* ---------- 航班可能带回的收藏品 ---------- */
 const T9_ANIMALS = [
@@ -12138,6 +12155,13 @@ window.T9_WHEEL = [
     if (!t.museum) t.museum = { artifacts: [] };
     if (!Array.isArray(t.museum.artifacts)) t.museum.artifacts = [];
     if (!t.supply) t.supply = { orders: 0, pct: 0, name: '' };
+    if (!t.ranch || typeof t.ranch !== 'object') t.ranch = { animals: {} };
+    if (!t.ranch.animals || typeof t.ranch.animals !== 'object') t.ranch.animals = {};
+    (window.T9_RANCH || []).forEach(function (a) {
+      const st = t.ranch.animals[a.id];
+      if (!st || typeof st !== 'object') t.ranch.animals[a.id] = { n: a.id === 'hen' ? 1 : 0, busy: false, startedAt: 0, doneAt: 0, ready: 0 };
+      else { if (typeof st.n !== 'number') st.n = a.id === 'hen' ? 1 : 0; if (typeof st.busy !== 'boolean') st.busy = false; if (typeof st.startedAt !== 'number') st.startedAt = 0; if (typeof st.doneAt !== 'number') st.doneAt = 0; if (typeof st.ready !== 'number') st.ready = 0; }
+    });
     if (typeof t.seq !== 'number') t.seq = 0;
     if (typeof t.rentAt !== 'number' || !isFinite(t.rentAt) || t.rentAt > nowMs() + 60000) t.rentAt = nowMs();
     return t;
@@ -12246,6 +12270,54 @@ window.T9_WHEEL = [
   T9.specState = function (town, id) { return (town.specials[id] && town.specials[id].state) || 'none'; };
   T9.specBuilt = function (town, id) { return T9.specState(town, id) === 'built'; };
 
+  /* ---------- v9.25 开心牧场：喂本城谷物 → 定时产出 → 收获进仓库 / 引进更多只数 ---------- */
+  T9.ranchFeedGid = function (cityId) { const c = T9_CITY[cityId] || T9_CITY[START_CITY]; return c.raws[0].id; };
+  T9.ranchBuyCost = function (a, n) { return Math.round((a.price || 0) * (Math.max(0, n) + 1)); };
+  T9.ranchState = function (town, cityId, now) {
+    now = now || Date.now(); const gid = T9.ranchFeedGid(cityId); const lv = T9.lv();
+    const anims = (town && town.ranch && town.ranch.animals) || {};
+    return { gid: gid, g: t9Good(gid), list: T9_RANCH.map(function (a) {
+      const st = anims[a.id] || {}; const n = st.n || 0;
+      return { def: a, n: n, busy: !!st.busy, startedAt: st.startedAt || 0, doneAt: st.doneAt || 0, ready: st.ready || 0,
+        left: st.busy ? Math.max(0, Math.ceil(((st.doneAt || 0) - now) / 1000)) : 0,
+        feedNeed: a.feed * Math.max(1, n), unlocked: lv >= a.lvl, out: t9Good(a.out) };
+    }) };
+  };
+  T9.ranchFeed = function (town, id, cityId, now) {
+    const a = t9Ranch(id); if (!a) return { err: 'none' };
+    if (!T9.specBuilt(town, 'ranch')) return { err: 'unbuilt' };
+    const st = town.ranch && town.ranch.animals && town.ranch.animals[id]; if (!st || !(st.n > 0)) return { err: 'noAnimal' };
+    if (st.busy) return { err: 'busy' };
+    if ((st.ready || 0) > 0) return { err: 'pending' };
+    const gid = T9.ranchFeedGid(cityId); const need = a.feed * st.n; const have = (town.wh.goods[gid] || 0);
+    if (have < need) return { err: 'feed', gid: gid, need: need, have: have };
+    T9.takeGoods(town, [[gid, need]]);
+    now = now || Date.now(); const spd = (function () { try { return T9.fest(now).facSpeed || 1; } catch (e) { return 1; } })();
+    const secs = Math.max(1, Math.round(a.time / spd));
+    st.busy = true; st.startedAt = now; st.doneAt = now + secs * 1000;
+    return { ok: true, gid: gid, need: need, secs: secs };
+  };
+  T9.ranchCollect = function (town, id) {
+    const a = t9Ranch(id); if (!a) return { err: 'none' };
+    const st = town.ranch && town.ranch.animals && town.ranch.animals[id]; if (!st || !(st.ready > 0)) return { err: 'empty' };
+    if (T9.whFree(town) <= 0) return { err: 'wh' };
+    const got = T9.addGood(town, a.out, st.ready); if (got <= 0) return { err: 'wh' };
+    st.ready -= got; if (st.ready <= 0) { st.ready = 0; st.busy = false; }
+    const root = T9.root(); root.stats.ranch = (root.stats.ranch || 0) + got; T9.addXp(got);
+    return { got: got, out: a.out, left: st.ready };
+  };
+  T9.ranchBuy = function (town, id) {
+    const a = t9Ranch(id); if (!a) return { err: 'none' };
+    if (!T9.specBuilt(town, 'ranch')) return { err: 'unbuilt' };
+    const st = town.ranch && town.ranch.animals && town.ranch.animals[id]; if (!st) return { err: 'none' };
+    if (st.n >= a.max) return { err: 'max' };
+    if (st.n === 0 && T9.lv() < a.lvl) return { err: 'lv', lvl: a.lvl };
+    const cost = T9.ranchBuyCost(a, st.n);
+    if ((Number(P.coins) || 0) < cost) return { err: 'coins', cost: cost };
+    P.coins -= cost; st.n += 1;
+    return { ok: true, cost: cost, n: st.n };
+  };
+
   /* ---------- v9.1 镇民租金：住宅 → 人口 → 按时攒房租（闭环） ---------- */
   T9.rentRate = function (town) { return T9.readyBldgs(town, 'house').reduce((a, b) => { const d = T9_BLD_BY_ID[b.type]; return a + (d ? d.pop : 0) * T9_RENT_PER_POP; }, 0); };
   T9.rentBank = function (town) { return T9.readyBldgs(town, 'house').reduce((a, b) => a + Math.floor(b.rentBank || 0), 0); };
@@ -12282,7 +12354,8 @@ window.T9_WHEEL = [
     const c = T9_CITY[cityId] || T9_CITY[START_CITY];
     const raws = c.raws.map(g => g.id);
     const prods = c.factories.filter(f => town.facs[f.id] && town.facs[f.id].built).map(f => f.out);
-    return { raws, prods, all: raws.concat(prods) };
+    const animals = (town.specials && town.specials.ranch && town.specials.ranch.state === 'built' && town.ranch && town.ranch.animals) ? T9_RANCH.filter(function (a) { return town.ranch.animals[a.id] && town.ranch.animals[a.id].n > 0; }).map(function (a) { return a.out; }) : [];
+    return { raws: raws, prods: prods, animals: animals, all: raws.concat(prods, animals) };
   };
   function matPick(lv) {
     const w = [['wood', 46], ['brick', 30], ['steel', lv >= 3 ? 15 : 0], ['nail', lv >= 5 ? 9 : 0]];
@@ -12368,6 +12441,11 @@ window.T9_WHEEL = [
       }
       (st.queue || []).forEach(q => { if (!q.ready && now >= q.done) { q.ready = true; changed = true; } });
     });
+    // v9.25 牧场：吃完了 → 攒成待收产物
+    try {
+      const rn = town.ranch && town.ranch.animals;
+      if (rn) T9_RANCH.forEach(function (a) { const st = rn[a.id]; if (st && st.busy && st.n > 0 && now >= (st.doneAt || 0)) { st.busy = false; st.ready = (st.ready || 0) + a.yield * st.n; changed = true; } });
+    } catch (e) {}
     // 住宅 / 社区建筑
     town.bldgs.forEach(b => {
       if (!b.ready && now >= b.done) {
@@ -12380,7 +12458,7 @@ window.T9_WHEEL = [
       const sp = town.specials[id]; const def = T9_SPECIALS[id];
       if (sp.state === 'building' && now >= sp.done) {
         sp.state = 'built'; changed = true;
-        if (!quiet) { try { sfx('unlock'); if (typeof toast === 'function') toast(`「${def.name}」落成！${id === 'airport' ? '点机场就能登机起飞' : id === 'mine' ? '点矿井就能下矿' : id === 'dock' ? '点码头就能做远洋贸易' : id === 'zoo' ? '点动物园就能收门票' : '点博物馆看藏品'}`, 'gold'); } catch (e) {} }
+        if (!quiet) { try { sfx('unlock'); if (typeof toast === 'function') toast(`「${def.name}」落成！${id === 'airport' ? '点机场就能登机起飞' : id === 'mine' ? '点矿井就能下矿' : id === 'dock' ? '点码头就能做远洋贸易' : id === 'ranch' ? '点牧场就能喂鸡养牛收蛋奶' : id === 'zoo' ? '点动物园就能收门票' : '点博物馆看藏品'}`, 'gold'); } catch (e) {} }
       }
     });
     // 火车发车 → 到站发奖励 → 新列车进站
@@ -12719,6 +12797,7 @@ function t9SvgCommunity(def) {
 
 /* ---------- 四座小地标（码头 / 矿井 / 动物园 / 博物馆）与机场 ---------- */
 function t9SvgSpecialMini(id) {
+  if (id === 'ranch') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="72" rx="34" ry="6" fill="rgba(20,40,30,.2)"/><rect x="9" y="36" width="42" height="32" rx="4" fill="#d24d34" stroke="#5b2a1c" stroke-width="3"/><path d="M5 38 L30 16 L55 38 Z" fill="#a83a26" stroke="#5b2a1c" stroke-width="3.2" stroke-linejoin="round"/><path d="M11 38 L30 23 L49 38" fill="none" stroke="#fff3dc" stroke-width="3" stroke-linecap="round"/><rect x="24" y="46" width="12" height="22" rx="2" fill="#fff3dc" stroke="#5b2a1c" stroke-width="2.4"/><path d="M24 57 L36 46 M36 57 L24 46" stroke="#b8341f" stroke-width="2.4"/><rect x="56" y="26" width="15" height="42" rx="6" fill="#e6edf2" stroke="#5b6b78" stroke-width="2.6"/><path d="M56 34 H71 M56 44 H71 M56 54 H71" stroke="#b7c4cd" stroke-width="2.4"/><path d="M56 28 Q63.5 14 71 28" fill="#d24d34" stroke="#5b2a1c" stroke-width="2.6"/><text x="2" y="61" font-size="16">🐔</text><text x="38" y="68" font-size="15">🐄</text></svg>`;
   if (id === 'dock') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><rect x="2" y="50" width="76" height="26" rx="8" fill="#5fc3ea"/><path d="M6 58 q8 -5 16 0 t16 0 t16 0 t16 0" stroke="#fff" stroke-width="2.6" fill="none" opacity=".7" stroke-linecap="round"/><rect x="8" y="46" width="26" height="6" rx="2" fill="#b07a45" stroke="#5b3a22" stroke-width="2.4"/><path d="M38 48 L66 48 L60 66 L44 66 Z" fill="#e56a3d" stroke="#5b3a22" stroke-width="3"/><rect x="50" y="12" width="4" height="36" fill="#5b3a22"/><path d="M54 14 L74 42 L54 42 Z" fill="#fff6e2" stroke="#5b3a22" stroke-width="3" stroke-linejoin="round"/><path d="M50 20 L30 42 L50 42 Z" fill="#ffd15c" stroke="#5b3a22" stroke-width="3" stroke-linejoin="round"/></svg>`;
   if (id === 'mine') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="34" ry="7" fill="rgba(20,40,30,.2)"/><path d="M6 68 L26 24 L42 44 L54 18 L76 68 Z" fill="#8f9aa5" stroke="#4a5560" stroke-width="3.2" stroke-linejoin="round"/><path d="M26 24 L34 40 L24 38 Z" fill="#eef4f8"/><path d="M54 18 L60 32 L51 31 Z" fill="#eef4f8"/><path d="M30 68 C30 52 50 52 50 68 Z" fill="#2f2a2a" stroke="#4a5560" stroke-width="3"/><path d="M8 72 H72" stroke="#6b4b2b" stroke-width="3"/><rect x="32" y="58" width="22" height="12" rx="3" fill="#c98a3e" stroke="#5b3a22" stroke-width="2.6"/><circle cx="36" cy="70" r="4" fill="#4a5560"/><circle cx="50" cy="70" r="4" fill="#4a5560"/><circle cx="40" cy="61" r="4" fill="#ffd24a" stroke="#9a6a10" stroke-width="2"/><circle cx="47" cy="62" r="3.4" fill="#ffd24a" stroke="#9a6a10" stroke-width="2"/></svg>`;
   if (id === 'zoo') return `<svg class="t9-svg" viewBox="0 0 80 80" aria-hidden="true"><ellipse cx="40" cy="70" rx="34" ry="7" fill="rgba(20,40,30,.2)"/><path d="M14 68 V34 Q14 18 40 18 Q66 18 66 34 V68" fill="none" stroke="#c98945" stroke-width="7" stroke-linecap="round"/><rect x="26" y="38" width="28" height="30" rx="5" fill="#7a4b2a" stroke="#5b3a22" stroke-width="3"/><path d="M40 38 V68" stroke="#5b3a22" stroke-width="2.5"/><text x="16" y="30" font-size="18">🐼</text><text x="52" y="52" font-size="16">🦒</text><circle cx="12" cy="64" r="7" fill="#4f9f54"/><circle cx="68" cy="64" r="7" fill="#4f9f54"/></svg>`;
@@ -12909,6 +12988,15 @@ function t9SvgOrdersBoard() {
     return `<div class="t9-zooamb">${list.map((id, i) => { const a = t9Animal(id); return a ? `<span class="t9-zb z${i}" title="${a.name}">${a.emoji}</span>` : ''; }).join('')}${list.length ? '' : '<small>动物园开张啦，等航班带回小动物</small>'}</div>`;
   }
 
+  function ranchHtml(town, lv) {
+    const def = T9_SPECIALS.ranch, sp = (town.specials && town.specials.ranch) || { state: 'none' };
+    const unlocked = lv >= def.lvl;
+    const attr = sp.state === 'built' ? 'data-t9="panel" data-panel="ranch" data-id="ranch"' : 'data-t9="spec-tap" data-id="ranch"';
+    const sub = sp.state === 'building' ? T9.barHtml('sp:ranch') : (sp.state === 'built' ? '<span class="t9-spec-go">进入 ›</span>' : `<span class="t9-spec-tag">${unlocked ? '可建造' : 'Lv.' + def.lvl}</span>`);
+    const cls = sp.state === 'built' ? 'built' : sp.state === 'building' ? 'building' : unlocked ? 'can' : 'lock';
+    return `<button class="t9-ranch ${cls}" type="button" ${attr} aria-label="${def.name}">${t9SvgSpecialMini('ranch')}<span class="t9-spec-name">${def.name}</span>${sub}</button>`;
+  }
+
   function stageHtml(city, town, lv, now, dish, price) {
     const plots = town.plots.map((_, i) => plotHtml(town, i, lv)).join('');
     const c = T9_CITY[city.id] || T9_CITY[START_CITY];
@@ -12941,6 +13029,7 @@ function t9SvgOrdersBoard() {
       </button>
 
       ${trainHtml(town)}
+      ${ranchHtml(town, lv)}
 
       <div class="t9-specials" aria-label="特色建筑">${['dock', 'mine', 'zoo', 'museum'].map(id => specHtml(town, id, lv)).join('')}</div>
 
@@ -13177,7 +13266,7 @@ function t9SvgOrdersBoard() {
 
 /* ===== town_3d_v9.js ===== */
 /* ============================================================
-   开遍全球餐馆 v9.24 · 透视 3D 沙盘小镇（Three.js / WebGL 实时渲染，可拖动旋转）
+   开遍全球餐馆 v9.25 · 透视 3D 沙盘小镇（含开心牧场：红谷仓 / 筒仓 / 风车 / 围栏 / 牲畜）（Three.js / WebGL 实时渲染，可拖动旋转）
    —— 用正交 3/4 俯视相机把小镇搭成一个有体积的立体场景：
       农田土垄 + 作物、4 座作坊（锯齿厂房 + 烟囱炊烟）、8 块宅基地（坡顶小楼 / 社区建筑 / 空地）、
       环球机场（跑道 + 塔台 + 客机）、火车站（站台 + 铁轨 + 小火车）、码头 / 矿井 / 动物园 / 博物馆、
@@ -13539,6 +13628,106 @@ function t9SvgOrdersBoard() {
         panda.position.set(-6, 0, 8); g.add(panda);
         S.animPush(function (t) { panda.position.y = Math.abs(Math.sin(t * 2.2)) * 2; panda.rotation.y = Math.sin(t * 0.8) * 0.2; });
       } else { box(g, 5, 26, 5, 0x8a5a3a, 0, 13, 34); box(g, 26, 14, 4, 0xf6e7c6, 0, 30, 34); }
+    } else if (id === 'ranch') {
+      // 开心牧场：红谷仓 + 白边 + 筒仓 + 风车 + 围栏 + 草垛 + 牲畜（全是实体几何）
+      flat(g, 1, built ? 0x8ed06a : 0xacd68c, 0, 0.07, 0, 72, 84);
+      // 白木围栏一圈
+      for (const zz of [-36, 36]) {
+        for (let k = -3; k <= 3; k++) box(g, 3, 13, 3, 0xf6ead0, k * 10, 6.5, zz);
+        box(g, 68, 2.4, 2.6, 0xf6ead0, 0, 9, zz); box(g, 68, 2.4, 2.6, 0xf6ead0, 0, 4, zz);
+      }
+      for (const xx of [-33, 33]) {
+        for (let k = -2; k <= 2; k++) box(g, 3, 13, 3, 0xf6ead0, xx, 6.5, k * 16);
+        box(g, 2.6, 2.4, 72, 0xf6ead0, xx, 9, 0); box(g, 2.6, 2.4, 72, 0xf6ead0, xx, 4, 0);
+      }
+      // 门口小土路
+      flat(g, 1, 0xdcc28f, 0, 0.075, 38, 16, 10);
+      if (built) {
+        // ---- 谷仓 ----
+        const barn = new THREE.Group();
+        box(barn, 40, 26, 30, 0xc8442f, 0, 13, 0);
+        for (const sx of [-19.2, 19.2]) for (const sz of [-14.2, 14.2]) box(barn, 2.6, 26, 2.6, 0xfff3dc, sx, 13, sz);
+        box(barn, 42.4, 3, 32.4, 0xfff3dc, 0, 27, 0);
+        // 折线屋顶（两片斜面 + 屋脊白条）
+        const r1 = box(barn, 25, 3, 33.4, 0x9a3324, -11.2, 33.2, 0); r1.rotation.z = 0.60;
+        const r2 = box(barn, 25, 3, 33.4, 0x9a3324, 11.2, 33.2, 0); r2.rotation.z = -0.60;
+        box(barn, 5.6, 2.8, 34.2, 0xfff3dc, 0, 41.2, 0);
+        // 正面山墙 + 干草阁窗
+        box(barn, 9.4, 8.4, 1.6, 0xfff3dc, 0, 32, 15.2); box(barn, 7.0, 6.0, 1.8, 0x5a2a18, 0, 32, 15.5);
+        // 大门 + 白框 + 交叉木条
+        box(barn, 17.6, 20.4, 1.6, 0xfff3dc, 0, 10.2, 15.2);
+        box(barn, 14.2, 17.2, 1.8, 0x8a2c1e, 0, 9.9, 15.5);
+        box(barn, 1.6, 17.2, 2.0, 0xfff3dc, 0, 9.9, 15.7);
+        const xb1 = box(barn, 2.2, 21, 1.4, 0xfff3dc, -3.6, 9.9, 15.9); xb1.rotation.z = 0.72;
+        const xb2 = box(barn, 2.2, 21, 1.4, 0xfff3dc, 3.6, 9.9, 15.9); xb2.rotation.z = -0.72;
+        // 两侧小窗
+        for (const sx of [-13.2, 13.2]) { box(barn, 6.2, 7.2, 1.4, 0xfff3dc, sx, 14, 15.2); box(barn, 4.4, 5.4, 1.6, 0x2f4a66, sx, 14, 15.45); }
+        barn.position.set(-10, 0, -16); barn.rotation.y = 0.10; g.add(barn);
+        // ---- 筒仓 ----
+        const silo = new THREE.Group();
+        cyl(silo, 9, 9.8, 36, 0xe4ebef, 0, 18, 0, 16);
+        for (let k = 0; k < 3; k++) cyl(silo, 9.7, 9.7, 1.6, 0xa9b6be, 0, 10 + k * 10, 0, 16);
+        sph(silo, 9.2, 0xc8442f, 0, 36, 0, 1, 0.72, 1);
+        cyl(silo, 1.6, 1.6, 5, 0xfff3dc, 0, 44, 0, 8);
+        sph(silo, 2.4, 0xffd24a, 0, 47.5, 0, 1, 1, 1);
+        box(silo, 1.4, 34, 1.4, 0x8a5a3a, 8.6, 17, 5.4); for (let k = 0; k < 6; k++) box(silo, 3, 1, 1, 0x8a5a3a, 8.6, 4 + k * 5, 5.4);
+        silo.position.set(23, 0, -18); g.add(silo);
+        // ---- 风车（会转） ----
+        cone4(g, 9.6, 32, 0xb8862e, -27, 16, 12);
+        box(g, 8, 4, 8, 0x8a5a3a, -27, 3, 12);
+        sph(g, 3.2, 0xfff3dc, -27, 32, 15.6, 1, 1, 0.8);
+        const blades = new THREE.Group(); blades.position.set(-27, 32, 17.2);
+        for (let k = 0; k < 4; k++) { const arm = new THREE.Group(); arm.rotation.z = k * PI / 2; box(arm, 2.4, 19, 1.4, 0xfff3dc, 0, 9, 0); box(arm, 6, 7, 1.2, 0xd9483a, 0, 12, 0.4); blades.add(arm); }
+        g.add(blades);
+        S.animPush(function (t) { blades.rotation.z = t * 0.9; });
+        // ---- 草垛 + 水槽 ----
+        for (const b of [[-1, 22, 1], [7, 25, 0], [-4, 30, 1]]) { const hb = cyl(g, 5, 5, 9, 0xe8c25a, b[0], 5, b[1], 12); hb.rotation.z = PI / 2; hb.rotation.y = 0.4 + b[2]; }
+        box(g, 13, 3.2, 4.6, 0x8a5a3a, 10, 2.4, 3); flat(g, 1, 0x66c8ec, 10, 4.3, 3, 11, 3.2);
+        // ---- 牲畜（会动） ----
+        // 奶牛
+        const cow = new THREE.Group();
+        sph(cow, 8, 0xffffff, 0, 11, 0, 1.35, 0.9, 0.92);
+        sph(cow, 3.2, 0x3a3a40, -4, 13.5, 5.6, 1.1, 1, 0.4); sph(cow, 2.6, 0x3a3a40, 4.5, 11, 6.2, 1, 1, 0.4); sph(cow, 2.4, 0x3a3a40, -6, 10, -6, 1, 1, 0.4);
+        sph(cow, 5.4, 0xffffff, 9.6, 14.6, 0, 1, 0.95, 0.92);
+        sph(cow, 3.3, 0xf6c9c0, 13.6, 12.8, 0, 0.85, 0.8, 0.9);
+        sph(cow, 1.2, 0x2a2a2a, 11.4, 16.6, 3.4, 1, 1, 0.6); sph(cow, 1.2, 0x2a2a2a, 11.4, 16.6, -3.4, 1, 1, 0.6);
+        for (const sz of [-3.6, 3.6]) { sph(cow, 2.4, 0xffffff, 8, 17.2, sz, 1, 0.8, 0.6); sph(cow, 1.4, 0xfff0c0, 8.6, 19.4, sz * 1.1, 0.7, 1.4, 0.7); }
+        for (const sx of [-4.6, 4.6]) for (const sz of [-3.6, 3.6]) box(cow, 2.6, 9, 2.6, 0xffffff, sx, 4.5, sz);
+        cow.position.set(11, 0, 16); cow.rotation.y = -0.5; g.add(cow);
+        S.animPush(function (t) { cow.position.y = Math.abs(Math.sin(t * 1.6)) * 1.2; cow.rotation.y = -0.5 + Math.sin(t * 0.5) * 0.25; });
+        // 绵羊
+        const sheep = new THREE.Group();
+        for (const f of [[0, 11, 0, 6], [-4, 10, 2, 4.6], [4, 10.4, -2, 4.6], [0, 14, -2, 4.4], [2, 9, 3, 4.2], [-2.4, 12.6, -2.4, 4.2]]) sph(sheep, f[3], 0xfff6e6, f[0], f[1], f[2], 1, 1, 1);
+        sph(sheep, 3.4, 0x4a3a34, 6.8, 13, 2.4, 1, 1, 0.95); sph(sheep, 1.9, 0x6a554c, 8.6, 12.2, 3.4, 0.8, 0.7, 0.6);
+        for (const sz of [-1.8, 2.8]) sph(sheep, 1.3, 0x4a3a34, 5.2, 16.4, sz, 0.8, 1, 0.6);
+        for (const sx of [-3.4, 3.4]) for (const sz of [-2.4, 2.4]) box(sheep, 1.8, 7, 1.8, 0x3a2f2a, sx, 3.5, sz);
+        sheep.position.set(24, 0, 8); sheep.rotation.y = 0.6; g.add(sheep);
+        S.animPush(function (t) { sheep.position.x = 24 + Math.sin(t * 0.35) * 4; sheep.position.y = Math.abs(Math.sin(t * 3)) * 0.9; });
+        // 小猪
+        const pig = new THREE.Group();
+        sph(pig, 6.6, 0xf6a6a0, 0, 8.4, 0, 1.25, 0.95, 0.95);
+        sph(pig, 5.2, 0xf6b0aa, 8, 9.4, 0, 1, 0.98, 0.98);
+        const sn = cyl(pig, 2.6, 3.0, 2.4, 0xf48a90, 12.4, 8.6, 0, 10); sn.rotation.z = PI / 2;
+        for (const sz of [-2.6, 2.6]) { const ear = cone(pig, 2, 3.2, 0xf48a90, 7.2, 14.2, sz, 6); ear.rotation.z = -0.3; }
+        sph(pig, 1.1, 0x2a2a2a, 9.6, 11.4, 3.2, 1, 1, 0.6); sph(pig, 1.1, 0x2a2a2a, 9.6, 11.4, -3.2, 1, 1, 0.6);
+        for (const sx of [-3.6, 3.6]) for (const sz of [-2.6, 2.6]) box(pig, 2.4, 5.4, 2.4, 0xe9908c, sx, 2.7, sz);
+        pig.position.set(17, 0, 27); pig.rotation.y = -2.4; g.add(pig);
+        S.animPush(function (t) { pig.position.y = Math.abs(Math.sin(t * 2.4)) * 1.2; });
+        // 母鸡（两只）
+        for (const hp of [[-12, 24, 0.4], [-6, 28, -0.8]]) {
+          const hen = new THREE.Group();
+          sph(hen, 4.6, 0xfff8ec, 0, 6.4, 0, 1.1, 0.95, 0.95); sph(hen, 2.9, 0xfff8ec, 0, 11.6, 3.4, 1, 1, 1);
+          sph(hen, 1.0, 0xe0473a, 0, 15.2, 3.4, 1.3, 1, 0.6); sph(hen, 1.2, 0xffb43a, 0, 11.2, 6.3, 0.7, 0.55, 1);
+          sph(hen, 1.5, 0xe0473a, 0, 9.6, 7.4, 0.6, 0.8, 0.8);
+          for (const sz of [-1.6, 1.6]) { const fn = box(hen, 1.4, 5.4, 1.4, 0xffb43a, 0, 2.7, sz); }
+          hen.position.set(hp[0], 0, hp[1]); hen.rotation.y = hp[2]; g.add(hen);
+          S.animPush(function (t) { hen.rotation.x = Math.max(0, Math.sin(t * 3 + hp[0])) * 0.35; hen.position.x = hp[0] + Math.sin(t * 0.7 + hp[1]) * 2; });
+        }
+      } else {
+        // 未落成：木牌 + 空栏
+        box(g, 5, 26, 5, 0x8a5a3a, 0, 13, 34); box(g, 28, 15, 4, 0xf6e7c6, 0, 31, 34); box(g, 22, 4, 5, 0xd24d34, 0, 32, 34.4);
+        for (const b of [[-8, 6], [8, 6]]) box(g, 9, 8, 9, 0xe8c25a, b[0], 4, b[1]);
+      }
     } else {
       // museum：古典柱廊 + 三角山花 + 穹顶
       box(g, 68, 8, 60, 0xe6dcc8, 0, 4, 0);
@@ -13872,6 +14061,12 @@ function t9SvgOrdersBoard() {
       const id = el.dataset.id || ''; if (!id) return;
       const m = makeSpec(id, String(el.className), PL); m.position.set(r.x, 0, r.z + 12); m.scale.setScalar(0.96); root.add(m); addPick(root, el, r, 12, 68);
     });
+    // 9b) v9.25 开心牧场
+    const rnEl = stage.querySelector('.t9-ranch');
+    if (rnEl) {
+      const r = rectToWorld(rnEl.getBoundingClientRect(), wr);
+      const m = makeSpec('ranch', String(rnEl.className), PL); m.position.set(r.x, 0, r.z + 12); m.scale.setScalar(1.32); root.add(m); addPick(root, rnEl, r, 12, 68);
+    }
     // 10) 餐馆
     const rest = stage.querySelector('.t9-rest');
     if (rest) { const r = rectToWorld(rest.getBoundingClientRect(), wr); const m = makeRestaurant(PL); m.position.set(r.x, 0, r.z + 8); m.scale.setScalar(0.94); root.add(m); addPick(root, rest, r, 8, 94); }
@@ -13880,7 +14075,7 @@ function t9SvgOrdersBoard() {
     if (za) { const r = rectToWorld(za.getBoundingClientRect(), wr); const m = makeZooLake(/\bzooamb\b/.test(String(za.className)) && !/idle/.test(String(za.className))); m.position.set(r.x, 0, r.z); root.add(m); addPick(root, za, r, 2, 28); }
 
     // ---- 风景：树、花、路灯（沿空地/路旁，避开上面各区块）----
-    const trees = [[-622, 172, 0.9], [-248, 172, 0.8], [-622, -292, 0.85], [-248, -286, 0.75], [288, -300, 0.8], [624, -300, 0.85], [288, 190, 0.7], [626, 190, 0.75], [160, -292, 0.65], [-120, -294, 0.7], [-420, -300, 0.7], [628, 56, 0.62], [-628, -200, 0.6], [100, 262, 0.85], [-60, 266, 0.8], [230, 262, 0.7], [-320, 262, 0.9], [-500, 262, 0.8], [520, 268, 0.72], [-610, 62, 0.6]];
+    const trees = [[-622, 172, 0.9], [-248, 172, 0.8], [-622, -292, 0.85], [-248, -286, 0.75], [288, -300, 0.8], [624, -300, 0.85], [288, 190, 0.7], [626, 190, 0.75], [160, -292, 0.65], [-120, -294, 0.7], [-420, -300, 0.7], [628, 56, 0.62], [-628, -200, 0.6], [100, 262, 0.85], [-60, 266, 0.8], [230, 262, 0.7], [520, 268, 0.72], [-610, 62, 0.6]];
     trees.forEach(function (t, i) { tree(root, t[0], t[1], t[2], PL); });
     const fls = [[-20, -304], [40, -300], [220, -300], [-360, -302], [-560, -300], [340, 250], [90, 252], [-200, 262], [-600, 232], [628, -160], [628, -90], [300, 250], [10, 200], [-10, 180]];
     fls.forEach(function (f, i) { flower(root, f[0], f[1], [0xff7da0, 0xffd24a, 0xff9f5a, 0xfff1a8][i % 4]); });
@@ -13899,7 +14094,7 @@ function t9SvgOrdersBoard() {
 
   function signature() {
     const stage = document.getElementById('t9Stage'); if (!stage) return '';
-    const els = stage.querySelectorAll('.t9-plot,.t9-fslot,.t9-slot,.t9-spec,.t9-airport,.t9-station,.t9-rest,.t9-board,.t9-deco,.t9-zooamb');
+    const els = stage.querySelectorAll('.t9-plot,.t9-fslot,.t9-slot,.t9-spec,.t9-ranch,.t9-airport,.t9-station,.t9-rest,.t9-board,.t9-deco,.t9-zooamb');
     let s = P.currentCity + '|' + els.length + '|';
     for (let i = 0; i < els.length; i++) { const e = els[i]; s += (e.dataset.i || e.dataset.fid || e.dataset.id || e.dataset.slot || '') + ':' + e.className.replace(/\s+/g, '.') + ';'; }
     // 车厢填充变化
@@ -14050,13 +14245,24 @@ function t9SvgOrdersBoard() {
         ${n > 1 ? btn('全卖', `data-t9="wh-sell" data-gid="${g.id}" data-n="all"`, 't9-btn-mini t9-btn-ghost', false) : ''}
       </div>`;
     }).join('');
-    return `${shHead('📦', `${city.name} · 仓库`, '仓库', `仓库容量 ${used}/${cap}，存放本城 4 种原料和 4 种作坊成品；用来交订单、装火车、备料或卖给收购商。`)}
+    const _cityIds = {}; c.goods.forEach(g => { _cityIds[g.id] = 1; });
+    const extraRows = Object.keys(town.wh.goods).filter(gid => !_cityIds[gid]).map(gid => {
+      const g = t9Good(gid); const n = town.wh.goods[gid] || 0; if (!n) return ''; const sell = Math.max(1, Math.floor(g.value * 0.6));
+      return `<div class="t9-whrow">
+        <span class="t9-gico" style="--gc:${g.color || '#f6e7c8'}">${g.emoji}</span>
+        <div class="t9-whinfo"><b>${g.name}</b><small>牧场产物 · 单价 ¥${g.value}</small></div>
+        <span class="t9-whnum">×${n}</span>
+        ${btn(`卖1 +¥${sell}`, `data-t9="wh-sell" data-gid="${g.id}" data-n="1"`, 't9-btn-mini t9-btn-ghost', false)}
+        ${n > 1 ? btn('全卖', `data-t9="wh-sell" data-gid="${g.id}" data-n="all"`, 't9-btn-mini t9-btn-ghost', false) : ''}
+      </div>`;
+    }).join('');
+    return `${shHead('📦', `${city.name} · 仓库`, '仓库', `仓库容量 ${used}/${cap}，存放本城 4 种原料、4 种作坊成品和牧场产物；用来交订单、装火车、备料或卖给收购商。`)}
       <div class="t9-wh-top">
         <div class="t9-whbar"><i style="width:${Math.round(used / cap * 100)}%"></i></div>
         <span class="t9-whcap">${used} / ${cap}</span>
         ${lv < 8 ? `<span class="t9-whup">扩仓 Lv.${lv + 1}：容量 +8 · ${T9.costHtml(cost, true)} ${btn('扩仓', 'data-t9="wh-upgrade"', 't9-btn-mini ' + (canUp ? 't9-btn-green' : ''), !canUp)}</span>` : '<span class="t9-whup">仓库已扩到最大 88 格</span>'}
       </div>
-      <div class="t9-whlist">${rows}</div>
+      <div class="t9-whlist">${rows}${extraRows}</div>
       <p class="t9-note">💡 卖货只给六成价，救急用；交订单、装火车更划算。容量不够时先扩仓，别让收获的作物掉地上。</p>`;
   }
 
@@ -14230,6 +14436,52 @@ function t9SvgOrdersBoard() {
   /* ============================================================
      面板：矿井 / 码头 / 动物园 / 博物馆
      ============================================================ */
+  /* ============================================================
+     面板：开心牧场（v9.25 养殖系统）
+     ============================================================ */
+  function ranchPanel(town, city) {
+    const lv = aLv();
+    if (!T9.specBuilt(town, 'ranch')) {
+      const def = T9_SPECIALS.ranch, can = lv >= def.lvl && town.specials.ranch.state === 'none' && T9.canAfford(def.cost);
+      return `${shHead('🐄', `${city.name} · 开心牧场`, '开心牧场', def.desc)}
+        <div class="t9-bcard"><div class="t9-bcard-art t9-bcard-mini">${t9SvgSpecialMini('ranch')}</div><div class="t9-bcard-main"><div class="t9-bcard-top"><b>${def.icon} ${def.name}</b><em>Lv.${def.lvl}</em></div><small>${def.desc}</small><div class="t9-bcard-meta"><span class="t9-time">⏱ ${def.time}s</span>${T9.costHtml(def.cost, true)}</div>${btn(lv >= def.lvl ? '🔨 修建牧场' : '小镇 Lv.' + def.lvl + ' 解锁', 'data-t9="build-special" data-id="ranch"', can ? 't9-btn-gold' : 't9-btn-disabled', !can)}</div></div>`;
+    }
+    const rn = T9.ranchState(town, city.id, Date.now());
+    const free = T9.whFree(town), g = rn.g, have = town.wh.goods[g.id] || 0;
+    const rows = rn.list.map(function (it) {
+      const a = it.def, st = town.ranch.animals[a.id] || {}, out = it.out;
+      let status = '', act = '';
+      if (it.n <= 0) {
+        const unlocked = it.unlocked, cost = T9.ranchBuyCost(a, 0);
+        status = `<span class="t9-rstat off">${unlocked ? '还没引进 · 点右边引进一只' : '还没引进 · Lv.' + a.lvl + ' 解锁'}</span>`;
+        act = btn(unlocked ? `引进 ¥${cost}` : `Lv.${a.lvl} 解锁`, `data-t9="ranch-buy" data-id="${a.id}"`, unlocked && P.coins >= cost ? 't9-btn-gold' : 't9-btn-disabled', !(unlocked && P.coins >= cost));
+      } else if (it.ready > 0) {
+        status = `<span class="t9-rstat ready">可收获 ${out.emoji}×${it.ready}（${it.n} 只，点右边收进仓库）</span>`;
+        act = btn(`🥚 收获 ${out.emoji}×${it.ready}`, `data-t9="ranch-collect" data-id="${a.id}" data-rreadybtn="${a.id}"`, 't9-btn-green t9-btn-big', false);
+      } else if (it.busy) {
+        const span = Math.max(1, (st.doneAt || 0) - (st.startedAt || 0));
+        const pct = Math.max(0, Math.min(100, Math.round(((Date.now() - (st.startedAt || 0)) / span) * 100)));
+        status = `<span class="t9-rstat">${a.emoji} ×${it.n} 正在吃 · <b data-rcd="${a.id}">还剩 ${it.left}s</b> → 产出 ${out.emoji}${a.outName}×${a.yield * it.n}</span><div class="t9-rbar"><i data-rbar="${a.id}" style="width:${pct}%"></i></div>`;
+        act = btn('⏳ 进食中', '', 't9-btn-disabled', true);
+      } else {
+        const enough = have >= it.feedNeed;
+        status = `<span class="t9-rstat">${a.emoji} ×${it.n} 待投喂 · 吃 ${g.emoji}${g.name}×${it.feedNeed} → 产 ${out.emoji}${a.outName}×${a.yield * it.n}（${a.time} 秒）</span>`;
+        act = btn(enough ? `🌾 投喂 ${g.emoji}×${it.feedNeed}` : `缺 ${g.emoji}${g.name}×${it.feedNeed}`, `data-t9="ranch-feed" data-id="${a.id}"`, enough ? 't9-btn-gold' : 't9-btn-disabled', !enough);
+      }
+      const costMore = T9.ranchBuyCost(a, it.n);
+      const more = (it.n > 0 && it.n < a.max) ? btn(`再养一只 ¥${costMore}`, `data-t9="ranch-buy" data-id="${a.id}"`, 't9-btn-mini t9-btn-ghost', P.coins < costMore) : '';
+      return `<div class="t9-rrow ${it.n <= 0 ? 'off' : ''} ${it.ready > 0 ? 'ready' : ''}">
+        <span class="t9-rico" style="--rc:${out.color || '#f6e7c8'}">${a.emoji}</span>
+        <div class="t9-rmain"><b>${a.name}<em>${it.n > 0 ? '×' + it.n : ''}</em></b><small>${a.desc}</small>${status}</div>
+        <div class="t9-ract">${act}${more}</div>
+      </div>`;
+    }).join('');
+    return `${shHead('🐄', `${city.name} · 开心牧场`, '开心牧场', '牧场 4 个栏位：母鸡产鸡蛋、奶牛产鲜奶、绵羊产羊毛、小猪产五花肉。每次投喂消耗本城谷物，到点收获自动进仓库。')}
+      <div class="t9-ranch-top"><span class="t9-rmat">${g.emoji} 本城谷物：<b>${g.name} ×${have}</b></span><span class="t9-rmat">仓库空位 <b>${free}/${T9.whCap(town)}</b></span><span class="t9-rmat">已收牧产 <b>${(T9.root().stats.ranch || 0)}</b> 份</span></div>
+      <div class="t9-rlist">${rows}</div>
+      <p class="t9-note">💡 闭环：农田种 ${g.name} → 喂牧场 → 收 ${rn.list.map(it => t9Good(it.def.out).emoji).join('')} 进仓库 → 街坊订单、火车车厢、码头收购都会要（也能在仓库卖钱）。每栏最多养 4 只：只数越多吃得越多、产得越多；集市开张期间产速 ×2。</p>`;
+  }
+
   function minePanel(town, city) {
     const m = town.mine; const lv = aLv();
     if (!T9.specBuilt(town, 'mine')) {
@@ -14468,6 +14720,7 @@ function t9SvgOrdersBoard() {
       case 'dock': return dockPanel(town, city);
       case 'zoo': return zooPanel(town, city);
       case 'museum': return museumPanel(town, city);
+      case 'ranch': return ranchPanel(town, city);
       case 'achievements': return achPanel();
       case 'hub': return hubPanel(town, city);
       case 'daily': return dailyPanel(town, city);
@@ -14728,6 +14981,29 @@ function t9SvgOrdersBoard() {
         try { toast(`动物园门票进账 ¥${n}`, 'gold'); } catch (er) {}
         commit('coin'); break;
       }
+      case 'ranch-feed': {
+        const res = T9.ranchFeed(town, el.dataset.id, city.id, now);
+        const a = t9Ranch(el.dataset.id) || {}; const gr = t9Good(T9.ranchFeedGid(city.id));
+        if (res.err) {
+          fail(res.err === 'feed' ? `谷物不够：喂${a.name}需要 ${gr.name}×${res.need}（仓库只有 ${res.have}）` : res.err === 'busy' ? `${a.name}还在吃，等它吃完` : res.err === 'pending' ? `先把${a.outName}收进仓库再喂` : res.err === 'noAnimal' ? '还没引进这只动物' : '先修好开心牧场');
+          break;
+        }
+        try { sfx('click'); toast(`给${a.name}喂了 ${gr.name}×${res.need}，${res.secs} 秒后产出 ${a.outName}×${a.yield * town.ranch.animals[a.id].n}`, 'gold'); } catch (er) {}
+        commit('pop'); break;
+      }
+      case 'ranch-collect': {
+        const res = T9.ranchCollect(town, el.dataset.id); const a = t9Ranch(el.dataset.id) || {};
+        if (res.err) { fail(res.err === 'wh' ? '仓库满了，先去交订单或卖货腾位置' : '还没产出呢，先喂谷物'); break; }
+        const out = t9Good(res.out || a.out);
+        try { sfx('coin'); toast(`收进仓库：${out.emoji}${out.name}×${res.got}${res.left ? `（仓库满了，还剩 ${res.left} 份）` : ''}`, 'gold'); } catch (er) {}
+        commit('coin'); break;
+      }
+      case 'ranch-buy': {
+        const res = T9.ranchBuy(town, el.dataset.id); const a = t9Ranch(el.dataset.id) || {};
+        if (res.err) { fail(res.err === 'coins' ? `盘缠不够：引进${a.name}需要 ¥${res.cost}` : res.err === 'lv' ? `「${a.name}」要小镇 Lv.${res.lvl} 才解锁` : res.err === 'max' ? `${a.name}每栏最多养 ${a.max} 只` : '先修好开心牧场'); break; }
+        try { sfx('unlock'); toast(`引进 1 只${a.name}（现在 ${res.n} 只）`, 'gold'); } catch (er) {}
+        commit('perfect'); break;
+      }
 
       /* ---------- 成就 / 百宝箱 / 飞机 ---------- */
       case 'ach-claim': {
@@ -14865,7 +15141,7 @@ function t9SvgOrdersBoard() {
 
 /* ===== town_scenes_v9.js ===== */
 /* ============================================================
-   开遍全球餐馆 v9.24 · 小镇专属场景界面（良田/火车站/作坊/订单/仓库/建设/矿洞/码头/动物园/博物馆/备料间/机场候机厅/每日礼盒房/幸运转盘/荣誉墙/掌柜书房 共 16 种）
+   开遍全球餐馆 v9.25 · 小镇专属场景界面（良田/火车站/作坊/订单/仓库/建设/矿洞/码头/动物园/博物馆/备料间/机场候机厅/每日礼盒房/幸运转盘/荣誉墙/掌柜书房/开心牧场 共 17 种）
    - 良田（种田界面）：8 块田一屏铺开，点地块再点种子直接种，成熟点一下收，一键收获
    - 火车站（装车发车界面）：站台 + 会喷烟的小火车 + 每节车厢的装货卡片 + 一键装车 / 发车
    挂在 window.T9 上：T9.openScene('farm'|'train', opts) / T9.closeScene() / T9.sceneInfo()
@@ -15434,6 +15710,7 @@ function t9SvgOrdersBoard() {
     zoo: { name: '小小动物园', sub: '每只小动物每分钟产出 3 枚铜钱门票 · 最多攒 2 小时 · 记得常来收门票' },
     museum: { name: '环球博物馆', sub: '每收藏 1 件文物，本城街坊订单盘缠永久 +2%' },
     supply: { name: '鲜货备料间', sub: '用本城作坊的加工品给后厨备料 · 接下来若干单堂食每单加价' },
+    ranch: { name: '开心牧场', sub: '喂本城谷物养母鸡、奶牛、绵羊和小猪 · 收鸡蛋 / 鲜奶 / 羊毛 / 五花肉进仓库，能交订单、装火车、卖钱' },
     airport: { name: '环球机场', sub: '云端厨房候机厅 · 选一条航线登机，在客舱里给旅客配主食 + 配菜 + 饮品' },
     daily: { name: '掌柜每日礼盒', sub: '每天开一次礼盒 · 7 日连签越签越大 · 下面还有 3 个今日掌柜挑战' },
     wheel: { name: '小镇幸运转盘', sub: '每天免费转 1 次 · 盘缠 / 木材 / 砖块 / 钢材 / 经验 · 大奖 ¥500 + 零件×2' },
@@ -15501,6 +15778,15 @@ function t9SvgOrdersBoard() {
         <i class="t9sc-musbeam b1"></i><i class="t9sc-musbeam b2"></i>
         <div class="t9sc-musfloor"></div>
       </div>`;
+    if (kind === 'ranch') return `<div class="t9sc-bg t9sc-rnbg" aria-hidden="true">
+        <i class="t9sc-rnsun"></i><i class="t9sc-rncl c1"></i><i class="t9sc-rncl c2"></i>
+        <div class="t9sc-rnhill h1"></div><div class="t9sc-rnhill h2"></div>
+        <div class="t9sc-rnbarn"><i></i></div>
+        <div class="t9sc-rnsilo"></div>
+        <div class="t9sc-rntrees"><i>🌳</i><i>🌳</i></div>
+        <div class="t9sc-rnfence"></div>
+        <div class="t9sc-rngrass"></div>
+      </div>`;
     return `<div class="t9sc-bg t9sc-supbg" aria-hidden="true">
         <div class="t9sc-supwall"></div>
         <div class="t9sc-supshelf s1"><i>🫙</i><i>🫙</i><i>🧂</i><i>🫙</i></div>
@@ -15518,6 +15804,7 @@ function t9SvgOrdersBoard() {
       if (kind === 'mine') { if (T9.specBuilt(town, 'mine')) extra = ` · 矿镐 ${town.mine.picks}/5`; }
       else if (kind === 'zoo') { if (T9.specBuilt(town, 'zoo')) extra = ` · ${town.zoo.animals.length}/${T9_ANIMALS.length} 种小动物`; }
       else if (kind === 'museum') { if (T9.specBuilt(town, 'museum')) extra = ` · ${town.museum.artifacts.length}/${T9_ARTIFACTS.length} 件文物`; }
+      else if (kind === 'ranch') { try { extra = ` · 已收 ${(T9.root().stats.ranch || 0)} 份牧产`; } catch (e2) {} }
       else if (kind === 'airport') { try { extra = ` · 已完成 ${(T9.root().plane && T9.root().plane.flights) || 0} 班`; } catch (e2) {} }
       else if (kind === 'daily') { try { extra = ` · 今日挑战 ${T9.chalState(Date.now()).doneN}/3`; } catch (e2) {} }
       else if (kind === 'wheel') { try { extra = ` · 今日已转 ${T9.wheelState(Date.now()).spunToday} 次`; } catch (e2) {} }
@@ -15534,6 +15821,7 @@ function t9SvgOrdersBoard() {
   function spLive(kind, town) {
     if (kind === 'mine') return 'p' + ((town.mine && town.mine.picks) || 0);
     if (kind === 'zoo') return 'b' + Math.floor(((town.zoo && town.zoo.bank) || 0) / 12);
+    if (kind === 'ranch') { try { const rn = town.ranch.animals; return 'r' + (window.T9_RANCH || []).map(function (a) { const st = rn[a.id] || {}; return (st.n || 0) + (st.busy ? 'b' : (st.ready || 0) > 0 ? 'y' + st.ready : 'i'); }).join('|'); } catch (e) { return ''; } }
     if (kind === 'museum') return 'a' + (((town.museum && town.museum.artifacts) || []).length);
     return '';
   }
@@ -15619,6 +15907,20 @@ function t9SvgOrdersBoard() {
         const qi = Number(String(el.dataset.scCd || '').split(':')[1]); const q = (st.queue || [])[qi];
         if (q && !q.ready) { const t = '还剩 ' + Math.max(0, Math.ceil((q.done - now) / 1000)) + 's'; if (el.textContent !== t) el.textContent = t; }
       });
+    } else if (SC.kind === 'ranch') {
+      const rn = town.ranch && town.ranch.animals; if (!rn) return;
+      (window.T9_RANCH || []).forEach(function (a) {
+        const st = rn[a.id]; if (!st) return;
+        if (st.busy) {
+          const bar = host.querySelector(`[data-rbar="${a.id}"]`);
+          if (bar) { const span = Math.max(1, (st.doneAt || 0) - (st.startedAt || 0)); bar.style.width = Math.max(0, Math.min(100, Math.round((now - (st.startedAt || 0)) / span * 100))) + '%'; }
+          const cd = host.querySelector(`[data-rcd="${a.id}"]`);
+          if (cd) { const t = '还剩 ' + Math.max(0, Math.ceil(((st.doneAt || 0) - now) / 1000)) + 's'; if (cd.textContent !== t) cd.textContent = t; }
+        }
+      });
+      const live = spLive(SC.kind, town);
+      if (live && SC._live != null && live !== SC._live) { SC._live = live; renderScene(); }
+      else if (live && SC._live == null) SC._live = live;
     } else if (SP_DEFS[SC.kind]) {
       const live = spLive(SC.kind, town);
       if (live && SC._live != null && live !== SC._live) { SC._live = live; renderScene(); }
@@ -15746,6 +16048,40 @@ function t9SvgOrdersBoard() {
         const b = (typeof t9SupplyBundles === 'function' ? t9SupplyBundles(curCity().id) : []).find(x => x.id === bid) || {};
         if (((tw.supply && tw.supply.orders) || 0) > o0) { snd('perfect'); say(`🍱 备好「${b.name || ''}」：接下来 ${b.orders || 0} 单堂食 +${b.pct || 0}% 售价`, 'gold'); }
         else say('加工品不够，先去作坊做出来', 'gold');
+        return out;
+      }
+      if (kind === 'ranch-feed') {
+        const aid = el.dataset.id || '', a = (window.T9_RANCH || []).filter(x => x.id === aid)[0] || {}, gr = t9Good(T9.ranchFeedGid(curCity().id));
+        const st0 = (tw.ranch.animals[aid] || {}).busy;
+        const out = origHandle ? origHandle.apply(this, arguments) : undefined;
+        const st = tw.ranch.animals[aid] || {};
+        if (st.busy && !st0) { try { snd(aid === 'hen' ? 'click' : 'pop'); } catch (er) {} say(`🌾 给${a.name}喂了 ${gr.name}×${a.feed * st.n}，${a.time} 秒后产 ${a.outName}×${a.yield * st.n}`, 'gold'); }
+        else if (!T9.specBuilt(tw, 'ranch')) say('先修好开心牧场', 'gold');
+        else if (st.busy) say(`${a.name}还在吃，等它吃完`, 'gold');
+        else if ((st.ready || 0) > 0) say(`先把${a.outName}收进仓库再喂`, 'gold');
+        else if (!(st.n > 0)) say(`还没引进${a.name}`, 'gold');
+        else say(`谷物不够：喂${a.name}需要 ${gr.emoji}${gr.name}×${a.feed * (st.n || 1)}`, 'gold');
+        return out;
+      }
+      if (kind === 'ranch-collect') {
+        const aid = el.dataset.id || '', a = (window.T9_RANCH || []).filter(x => x.id === aid)[0] || {};
+        const r0 = ((tw.ranch.animals[aid] || {}).ready) || 0;
+        const out = origHandle ? origHandle.apply(this, arguments) : undefined;
+        const st = tw.ranch.animals[aid] || {}; const got = r0 - (st.ready || 0);
+        if (got > 0) { try { snd('coin'); } catch (er) {} say(`${a.outIcon} 收进仓库：${a.outName}×${got}（共已收 ${(T9.root().stats.ranch || 0)} 份牧产）${st.ready > 0 ? `，仓库满了还剩 ${st.ready} 份` : ''}`, 'gold'); }
+        else if (T9.whFree(tw) <= 0) say('仓库满了，先去交订单或卖货腾位置', 'gold');
+        else say('还没产出呢，先喂谷物', 'gold');
+        return out;
+      }
+      if (kind === 'ranch-buy') {
+        const aid = el.dataset.id || '', a = (window.T9_RANCH || []).filter(x => x.id === aid)[0] || {};
+        const n0 = ((tw.ranch.animals[aid] || {}).n) || 0;
+        const out = origHandle ? origHandle.apply(this, arguments) : undefined;
+        const st = tw.ranch.animals[aid] || {};
+        if ((st.n || 0) > n0) { try { snd('perfect'); } catch (er) {} say(`🎉 引进 1 只${a.name}（现在 ${st.n} 只）——喂一次吃 ${a.feed * st.n} 份谷物、产 ${a.yield * st.n} 份${a.outName}`, 'gold'); }
+        else if ((st.n || 0) >= a.max) say(`${a.name}最多养 ${a.max} 只`, 'gold');
+        else if (n0 === 0 && lvNow() < (a.lvl || 1)) say(`「${a.name}」要小镇 Lv.${a.lvl} 才能引进`, 'gold');
+        else say(`盘缠不够：引进${a.name}需要 ¥${T9.ranchBuyCost(a, n0)}`, 'gold');
         return out;
       }
       if (kind === 'go-cook') { const out = origHandle ? origHandle.apply(this, arguments) : undefined; try { closeScene(); } catch (er) {} return out; }
@@ -16768,7 +17104,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.24 · 机场候机厅 + 每日礼盒房 + 幸运转盘 + 荣誉墙 + 掌柜书房 + 矿洞 + 码头 + 动物园 + 博物馆 + 备料间 + 建设 + 订单 + 仓库 + 作坊 + 良田 + 火车站 全功能专属场景 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.25 · 开心牧场 + 机场候机厅 + 每日礼盒房 + 幸运转盘 + 荣誉墙 + 掌柜书房 + 矿洞 + 码头 + 动物园 + 博物馆 + 备料间 + 建设 + 订单 + 仓库 + 作坊 + 良田 + 火车站 全功能专属场景 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
