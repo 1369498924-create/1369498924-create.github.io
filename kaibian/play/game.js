@@ -5905,7 +5905,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.27</span>
+      <span class="v2m-kicker">掌柜手册 · v9.28</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -5913,7 +5913,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.27 新增</b>：熟客好感系统——上菜按评分涨好感（招牌级 +8 / 老饕级 +5 / 烟火级 +2 / 学徒级 −4，让人等走 −8），四档「生面孔 → 熟脸（小费 +5%）→ 老熟客（小费 +12% · 常捎顺手礼：本城作坊稀有食材直接进小镇仓库）→ 铁杆熟客（小费 +20% · 定制单售价再 +20%）」；后厨客人名牌与上菜结算条实时显示档位、涨幅与升档，百宝箱/掌柜书房新增「熟客名册」专属场景：72 位食客的好感进度条、上菜次数、顺手礼次数与距下一档差距一目了然。 <b>v9.26 新增</b>：作坊升级——每座作坊（香米坊、面包房……）都能从 Lv.1 升到 Lv.3：每升一级加工提速 15%、每份成品多产 1 个（如香米饭 Lv.1 ×1·10 秒 → Lv.3 ×3·8 秒），要盘缠与建材（木板/砖块/钢材/零件）且小镇等级达标；作坊车间底部升级条一键升，配方卡、灶位、收取数量全同步。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.28 新增</b>：合作社（掌柜互助社）——百宝箱 / 掌柜书房新增「🤝 合作社大厅」专属场景：入社送 ¥120 + 木材×2 + 砖块×1；每日 5 位社员求助，用仓库现货帮忙立得盘缠（50 + 15×等级）、经验 +8、合作社积分 +10 与交情 ❤️（每天 0 点刷新）；「火车车皮求助」每 4 小时喊社员帮你装满一节未装满的车厢；「每日互助礼包」免费领两份本城鲜货×2（仓库满自动折盘缠）；每周积分竞赛：互助 +10 · 街坊订单 +2 · 后厨出餐 +2 · 火车发车 +10 · 收货/加工 +1，和 5 位社员同榜比拼，五档里程碑（50 / 120 / 220 / 350 / 500 分）领盘缠、建材、作坊成品，最高档送限定装饰「🚩 合作社流动红旗」，每周榜前三还额外发 120–200 盘缠 + 建材。 <b>v9.27 新增</b>：熟客好感系统——上菜按评分涨好感（招牌级 +8 / 老饕级 +5 / 烟火级 +2 / 学徒级 −4，让人等走 −8），四档「生面孔 → 熟脸（小费 +5%）→ 老熟客（小费 +12% · 常捎顺手礼：本城作坊稀有食材直接进小镇仓库）→ 铁杆熟客（小费 +20% · 定制单售价再 +20%）」；后厨客人名牌与上菜结算条实时显示档位、涨幅与升档，百宝箱/掌柜书房新增「熟客名册」专属场景：72 位食客的好感进度条、上菜次数、顺手礼次数与距下一档差距一目了然。 <b>v9.26 新增</b>：作坊升级——每座作坊（香米坊、面包房……）都能从 Lv.1 升到 Lv.3：每升一级加工提速 15%、每份成品多产 1 个（如香米饭 Lv.1 ×1·10 秒 → Lv.3 ×3·8 秒），要盘缠与建材（木板/砖块/钢材/零件）且小镇等级达标；作坊车间底部升级条一键升，配方卡、灶位、收取数量全同步。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -9330,7 +9330,7 @@ function helpModalHtml() {
   const resetLink = hadSave ? `<button class="v2-link" data-action="reset-open">清空存档，重新开张</button>` : '';
   return v2Modal(`
     <div class="v2m-head">
-      <span class="v2m-kicker">掌柜手册 · v9.27</span>
+      <span class="v2m-kicker">掌柜手册 · v9.28</span>
       <h2>怎么开遍全球？</h2>
       <p>三条线一个存档：白天管小镇（梦想城镇式）→ 点「开火营业」进真 3D 后厨掌勺（沙威玛 / 老爹式）→ 修好机场登机做云端厨房（飞机大厨式）；攒够盘缠地球转一圈，开下一座城。</p>
     </div>
@@ -9338,7 +9338,7 @@ function helpModalHtml() {
       <div class="help-tile"><span class="ht-ico" style="--c:#ff9a2e">📜</span><b>1 · 跟着掌柜指引走</b><p>小镇顶部常驻一条「📜 掌柜指引 n/11」，从播下第一颗种子一路带到开第 2 座环球城市。每完成一步自动发盘缠、经验、建材；点「去完成 ›」直接跳到对应面板并高亮。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#41b85a">🌱</span><b>2 · 小镇：种地 · 作坊 · 订单</b><p>点空地块选种子，成熟再点收获；4 座作坊用本城原料做加工品；左上角订单板交付街坊单 / 贵客单赚盘缠、经验、建材；「火车站」把货装车换木材、砖块、钢材、零件。<b>v9.10 新增</b>：右上角 🎁 每日礼盒——每天可开一次，7 日连签奖励越领越多（第 7 天是大礼盒），断签从第 1 天重来。<b>v9.11 新增</b>：礼盒面板下半是「今日掌柜挑战」——每天换 3 个小目标（收菜 / 播种 / 作坊 / 订单 / 后厨出餐 / 云端服务 / 火车 / 鲜货 / 房租 / 矿井），当日完成就能领盘缠、经验和建材。<b>v9.13 新增</b>：小镇每升 1 级都会自动发一份「升级礼包」——盘缠 + 木板 / 砖块 / 钢梁 / 铁钉，等级越高礼包越大，直接进同一个行囊。<b>v9.14 新增</b>：小镇右上角多了一个 🎡 <b>幸运转盘</b>——每天免费转 1 次（8 格：盘缠 / 木材 / 砖块 / 钢材 / 经验 / 大奖 ¥500+零件×2），免费次数用完后还能用盘缠再转最多 3 次（¥80 / ¥150 / ¥220）。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#f0a020">🏠</span><b>3 · 盖房收租 · 装饰加价</b><p>盖住宅抬人口，每位镇民每分钟自动交 ¥1 房租（最多攒 40 分钟，离线也攒），点小镇上冒 💰 的住宅收租；社区建筑抬人口上限；装饰涨繁荣度，每点订单 +0.5%；机场、码头、矿井、动物园、博物馆随小镇升级解锁。在「备料」用本城加工品备好鲜货后，后厨每一单堂食都会真的按 +8% / +14% / +22% 加价（后厨 HUD 挂出「🔗 堂食加价」）。</p></div>
-      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.27 新增</b>：熟客好感系统——上菜按评分涨好感（招牌级 +8 / 老饕级 +5 / 烟火级 +2 / 学徒级 −4，让人等走 −8），四档「生面孔 → 熟脸（小费 +5%）→ 老熟客（小费 +12% · 常捎顺手礼：本城作坊稀有食材直接进小镇仓库）→ 铁杆熟客（小费 +20% · 定制单售价再 +20%）」；后厨客人名牌与上菜结算条实时显示档位、涨幅与升档，百宝箱/掌柜书房新增「熟客名册」专属场景：72 位食客的好感进度条、上菜次数、顺手礼次数与距下一档差距一目了然。 <b>v9.26 新增</b>：作坊升级——每座作坊（香米坊、面包房……）都能从 Lv.1 升到 Lv.3：每升一级加工提速 15%、每份成品多产 1 个（如香米饭 Lv.1 ×1·10 秒 → Lv.3 ×3·8 秒），要盘缠与建材（木板/砖块/钢材/零件）且小镇等级达标；作坊车间底部升级条一键升，配方卡、灶位、收取数量全同步。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
+      <div class="help-tile"><span class="ht-ico" style="--c:#e8573f">🍳</span><b>4 · 真 3D 后厨：接单做菜</b><p>点客人接单 → 把餐具拖到案板 → 按小票顺序拖料 → 拖到 3D 工位（汤锅、蒸笼、烤炉、微波炉、煎锅、大油锅）→ 火候进金色区拖到出餐口 → 端给客人 → 亲手点收柜台上的铜钱（打烊前不收会被风吹走）。<b>窗外</b>是当前城市的 3D 窗景：云会飘、飞鸟会扇翅膀、热气球慢慢经过，还能认出当地地标（曼谷佛塔 / 东京塔与富士山 / 吉萨金字塔 / 埃菲尔铁塔 / 罗马斗兽场 / 独立纪念柱 / 悉尼歌剧院 / 自由女神像）。<b>v9.9 新增</b>：真 3D 后厨前台台面上多了升级摆件——「招牌灯箱」升级后灯箱招牌右上角星星变多、亮起暖光小灯泡；「青花大碗」升级后叠起 1～3 只青花瓷碗；「门口大鹅」升级后前台站着一只点头的大白鹅（2 级蓝围巾、3 级红围巾金铃铛）。<b>v9.12 新增</b>：后墙挂上一块手写菜牌木匾（写当前城市的三道招牌菜和价钱）和一只跟着真实时间走的挂钟，台面添了筷筒、辣椒油瓶和酱油瓶。<b>v9.15 新增</b>：3D 后厨的灯光活了——油锅、烤炉、汤锅、煎锅各有自己的暖色火光，开火做饭时亮起、像火苗一样跳动；整间厨房的日光还会跟着你手机上的真实时间走（清晨暖橙、白天明亮、入夜转蓝而灶火与室内灯更亮）。<b>v9.16 新增</b>：灶台做工加细（脚垫、底座钢板、四角铆钉、侧面把手、正面铭牌、表盘、台面油渍、油槽口铆钉）；后厨里的食客从平面立牌换成了真 3D 小人——按每位食客的造型档案搭出头发、帽子、眼镜、胡须、衣服、围裙、围巾、手臂和鞋，会呼吸、会左右张望。<b>v9.17 新增</b>：整座小镇换成了有体积的立体模型（农田、作坊、小楼、码头、矿井、动物园、博物馆、机场、火车站、餐馆、木牌、树花路灯）。<b>v9.18 新增</b>：小镇升级为透视 3D 沙盘——像真实沙盘一样有天空云层、厚土岛屿底座和近大远小，按住小镇左右拖动可旋转视角（上下拖调俯角），旋转后照样点哪座建筑就开哪个功能；点火车站弹出装车发车界面、点田地弹出播种界面、点作坊弹出生产界面、点订单木牌弹出街坊订单。油锅薯条改成「储存架」：一次可以多炸几袋存着（最多 4 袋），袋位和储存卡片上的字都加大了，谁的薯条单来了点客人（或拿起袋子点客人）直接端给他，客人中途走掉储存的薯条袋也不会被带走。 <b>v9.19 新增</b>：种田和火车站升级成专属场景界面——点空田直接进「良田」全屏田园：蓝天白云、谷仓风车、一排排木框田垄，点种子卡播种（自动选中下一块空地），作物四阶段生长 + 倒计时进度条，成熟后闪着金光点「收获」，底部还有「🧺 一键收获」；点火车站直接进「小镇火车站」全屏站台：蒸汽小火车挂着一节节货车厢停在铁轨上，按车厢要求装货（装好打勾变绿），可花 ¥15 换货，「🚚 一键装车」再「发车！」——汽笛一响小火车拉着货驶出站台，到站带回盘缠、经验和建材并自动进站新列车。 <b>v9.20 新增</b>：作坊也有了全屏专属「车间」界面——在小镇点任意一座作坊（或点指引「去制作」）直接进车间：木梁吊灯、窗景货架的作坊屋里摆着 3 个灶位，选中要做的作坊后点「▶ 开始制作一份」就下灶（最多同时做 3 份），灶位上有咕嘟冒热气的成品、实时进度条和倒数，到点变金光「✅ 待收取」，可单独「⚡ 加急」或点「✅ 收取成品」一次收走；底部 4 张作坊卡随时切换（标注空闲 / 制作中 n/3 / 待收 n / 可建造 / Lv.x 解锁），没建的作坊在这里看配方、造价与解锁等级并「🔨 开工建造」，在建的可「⚡ 加急完工」。 <b>v9.21 新增</b>：订单板与仓库也做成了全屏专属界面——点小镇上的订单板（或底部「订单」）直接进「街坊订单」大厅：蓝天小镇与飘动的白云前挂着大木框告示牌，订单卡排成大幅网格，食客头像、口味话术、所需货物（现有/需要）与盘缠经验一目了然，备好的订单泛绿光可直接点「交付 ✓」，顶部有「⚡ 一键交付」和「🔄 换一批 ¥20」，右上角实时显示繁荣度 / 博物馆 / 庙会加成；点底部「仓库」进入全屏「仓库」：本城 8 种货物一格格列清楚（图标、名称、库存、价格），顶部容量条与「扩仓」（容量 +8）一键升级，库存可「卖 1」或「全卖」腾地方，左上「◀ 回小镇」随时返回 3D 小镇。 <b>v9.22 新增</b>：小镇建设也搬进了全屏「建设规划所」——点底部「建造」或小镇向导入口直接进：蓝天白云、绿坡草坪前摆着大图板，顶部「👥 人口 / 💰 镇民租金 / ✨ 繁荣度 / 💼 订单加价」四张统计条，下方「🏠 住宅 / 🏘️ 社区 / ✈️ 特色建筑 / ✨ 装饰」四页签一键切换；每张建筑卡都有大幅手绘外观、人口加成、解锁等级、耗时与盘缠建材造价——条件够了点「🔨 建造 / 🔨 修建 / ✨ 摆放」立刻开工，条件不够直接写明原因（要小镇 Lv.x、还差多少盘缠或建材）；施工中的特色建筑可「⚡ 加急」立刻落成，已落成的点「进入 ›」直接进对应玩法（如机场登机）。 <b>v9.23 新增</b>：矿洞、码头、动物园、博物馆、鲜货备料间这五座特色建筑也各自有了专属场景界面——点后山矿洞进矿洞：岩壁木梁挂灯、矿轨矿车，点「⛏️ 下矿一次」挥镐挖矿得盘缠、木材、砖块和铁料（运气好还带零件），矿镐最多存 5 把、每 3 分钟回一把；点海港码头进码头：海面灯塔货轮靠岸，按行情用仓库货物换回建材，可花 ¥20 换一船货，满船驶离后新货轮靠岸；点小小动物园进动物园：蓝天草坡气球椰树，收门票钱、引进 8 种小动物，动物越多每分钟门票越多；点环球博物馆进博物馆：立柱拱门展柜，陈列 8 件文物，每收 1 件本城订单售价 +2%；点鲜货备料间进备料间：三档「招牌加工品套餐」用作坊成品备货，接下来 6 / 12 / 20 单堂食加价 8% / 14% / 22%，备好料可直接「🔥 去开火营业」。 <b>v9.24 新增</b>：机场、每日礼盒、幸运转盘、成就、百宝箱这最后五个面板也全部换成了专属场景——点机场进「环球机场候机厅」：天空塔台航站楼、跑道上飞机滑行，选航线登机、给飞机升级；点礼物按钮进「掌柜每日礼盒房」：红灯笼木架礼盒窗，7 天连签 + 今日 3 个掌柜挑战都在这屋里；点转盘进「小镇幸运转盘游乐场」：草坡帐篷旋转木马气球，大转盘转完指针停在结果格上不再归零，结果气泡直接报出转到什么；点成就进「掌柜荣誉墙」：红金幕布聚光奖杯，达成就能当场领取；点百宝箱进「掌柜书房」：书架吊灯、食客图鉴/灶台升级/转盘/路线/手册/设置都在这间屋里点，设置与手册点完自动回到书房。 <b>v9.28 新增</b>：合作社（掌柜互助社）——百宝箱 / 掌柜书房新增「🤝 合作社大厅」专属场景：入社送 ¥120 + 木材×2 + 砖块×1；每日 5 位社员求助，用仓库现货帮忙立得盘缠（50 + 15×等级）、经验 +8、合作社积分 +10 与交情 ❤️（每天 0 点刷新）；「火车车皮求助」每 4 小时喊社员帮你装满一节未装满的车厢；「每日互助礼包」免费领两份本城鲜货×2（仓库满自动折盘缠）；每周积分竞赛：互助 +10 · 街坊订单 +2 · 后厨出餐 +2 · 火车发车 +10 · 收货/加工 +1，和 5 位社员同榜比拼，五档里程碑（50 / 120 / 220 / 350 / 500 分）领盘缠、建材、作坊成品，最高档送限定装饰「🚩 合作社流动红旗」，每周榜前三还额外发 120–200 盘缠 + 建材。 <b>v9.27 新增</b>：熟客好感系统——上菜按评分涨好感（招牌级 +8 / 老饕级 +5 / 烟火级 +2 / 学徒级 −4，让人等走 −8），四档「生面孔 → 熟脸（小费 +5%）→ 老熟客（小费 +12% · 常捎顺手礼：本城作坊稀有食材直接进小镇仓库）→ 铁杆熟客（小费 +20% · 定制单售价再 +20%）」；后厨客人名牌与上菜结算条实时显示档位、涨幅与升档，百宝箱/掌柜书房新增「熟客名册」专属场景：72 位食客的好感进度条、上菜次数、顺手礼次数与距下一档差距一目了然。 <b>v9.26 新增</b>：作坊升级——每座作坊（香米坊、面包房……）都能从 Lv.1 升到 Lv.3：每升一级加工提速 15%、每份成品多产 1 个（如香米饭 Lv.1 ×1·10 秒 → Lv.3 ×3·8 秒），要盘缠与建材（木板/砖块/钢材/零件）且小镇等级达标；作坊车间底部升级条一键升，配方卡、灶位、收取数量全同步。 <b>v9.25 新增</b>：小镇多了一座「开心牧场」（Lv.2 在特色建筑里修建，建在小镇沙盘左下角，是 3D 红谷仓+筒仓+风车+围栏+会走动的牛、羊、猪、母鸡）——点牧场进全屏牧场场景：母鸡喂 2 份本城谷物 14 秒下 2 枚鸡蛋，奶牛喂 3 份 20 秒挤 2 桶鲜奶，绵羊喂 3 份 24 秒剪 2 团羊毛，小猪喂 4 份 28 秒长 1 块五花肉；投喂后进度条+倒计时实时走，到点变绿光点「🥚 收获」直接进仓库；每个栏位可以花盘缠「再养一只」（最多 4 只，只数越多吃得越多、产得越多）；牧场产物（鸡蛋 / 鲜奶 / 羊毛 / 五花肉）会自动混进街坊订单、贵客单、火车车厢和码头收购，也能在仓库卖钱；集市开张时牧场产速 ×2。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#d9482b">🍟</span><b>5 · 大油锅现炸薯条</b><p>生薯条拖进大油锅，油面沸腾、薯条一根根由白变金黄；进度条亮出金色区就把炸篮拎到前台沥油 → 倒进薯条袋 → 装好的袋子放上储存架（最多存 4 袋，可一次多炸几袋存着），谁的薯条单来了点客人或点袋子直接端给他。捞早了发白夹生，拖进红区会炸糊，糊了只能丢垃圾桶重做。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#3aa8ff">✈️</span><b>6 · 云端厨房（飞机上）</b><p>小镇 Lv.2 在「建造 → 特色建筑」修好环球机场，点机场选航线登机。客舱里看旅客订单：配菜点一下直接放上餐车；<b>饮品要现倒</b>（点饮品开始倒、一次一杯约 2.6 秒，按钮底部进度条走满变绿「✓」后再点一下才端上餐车）；<b>主食要先点进烤箱</b>（2 个炉位）加热，烤到「✓ 热好了 · 点取出」再点它装车——放久了会烤糊，只能点掉倒进垃圾桶；再点对应旅客上餐；三样上齐自动结单，连击越高小费越多，航班结算带回餐费、经验、建材和小动物、文物。赶上<b>庙会夜市</b>开张，每一笔航班餐费再 +20%；<b>v9.5 新增</b>：约四分之一的旅客是戴 👑 的<b>头等舱贵宾</b>——要多上<b>一份主食</b>、餐费与小费双倍、耐心多 45%；飞行途中还会遇上 3～4 次<b>气流颠簸</b>：横幅弹出后点「🙌 扶稳餐车」，稳住了加盘缠还涨连击，没扶稳会滑落一份餐（餐车空着就清空连击）；<b>v9.7 新增</b>：机上烤箱——主食进烤箱加热、烤好及时取出装车，烤糊了只能倒掉还会扣结算评分；<b>v9.8 新增</b>：云端饮品吧台——热茶 / 鲜果汁 / 咖啡现点现倒，一杯倒好再端走。</p></div>
       <div class="help-tile"><span class="ht-ico" style="--c:#8a5cf0">🧑‍🤝‍🧑</span><b>7 · 食客各有脾气</b><p>72 位食客都有专属肖像、口头禅与脾性；回头客、赶时间、生日客、探店主播、美食评论家会改变售价、小费与耐心。后厨里料盆空了点帮厨小胖，小贼伸手点他，忘带钱的熟客上完菜再点一下催账。</p></div>
@@ -12051,6 +12051,27 @@ window.T9_WHEEL = [
   { id: 'jack',   icon: '🎉', short: '大奖',    color: '#ff9d6b', w: 5,  coins: 500, mats: { nail: 2 }, jackpot: true }
 ];
 
+/* ============================================================
+   v9.28 合作社（掌柜互助社 · 五位社员股东）
+   ============================================================ */
+const T9_COOP_NAME = '开遍全球·掌柜互助社';
+const T9_COOP_MEMBERS = [
+  { id: 'm1', name: '阿福伯', role: '老船长', emoji: '🧔', color: '#3a8fd8', lv: 9, line: '海上跑了一辈子，就爱这一口热乎的！' },
+  { id: 'm2', name: '素芬婶', role: '农场主', emoji: '👩‍🌾', color: '#4ba35a', lv: 8, line: '地里的活我熟，缺啥言语一声。' },
+  { id: 'm3', name: '阿杰', role: '跑堂小哥', emoji: '👨‍🍳', color: '#e07a2b', lv: 7, line: '灶上缺料尽管找我换！' },
+  { id: 'm4', name: '小满', role: '火车调度', emoji: '🧑‍🔧', color: '#8d6a3f', lv: 6, line: '车皮装不满喊我一声，马上到。' },
+  { id: 'm5', name: '林掌柜', role: '隔壁街掌柜', emoji: '🧑‍💼', color: '#7a4ec9', lv: 10, line: '同行是朋友，互相搭把手才热闹。' }
+];
+const T9_COOP_MILESTONES = [
+  { pts: 50,  name: '初来乍到',   icon: '🌱', reward: { coins: 80,  mats: { wood: 1 } } },
+  { pts: 120, name: '热心肠',     icon: '🤝', reward: { coins: 100, mats: { brick: 2 } } },
+  { pts: 220, name: '互助达人',   icon: '🏅', reward: { coins: 120, mats: { steel: 1, nail: 1 }, xp: 15 } },
+  { pts: 350, name: '合作社中坚', icon: '⭐', reward: { coins: 180, xp: 20, gift: 2 } },
+  { pts: 500, name: '流动红旗',   icon: '🚩', reward: { coins: 300, xp: 30, flag: true } }
+];
+const T9_COOP_HELP = { coins: 50, coinsPerLv: 15, xp: 8, pts: 10, bondMax: 5 };
+const T9_COOP_ASK_COOLDOWN = 4 * 3600 * 1000;
+
 
 /* ===== town_core_v9.js ===== */
 /* ============================================================
@@ -12793,6 +12814,162 @@ window.T9_WHEEL = [
     if (cat === 'house' && T9.pop(town) >= T9.popCap(town)) return `人口已满（${T9.pop(town)}/${T9.popCap(town)}），先建社区建筑`;
     if (!T9.canAfford(def.cost)) return '盘缠或建材还不够';
     return '';
+  };
+
+  /* ---------- v9.28 合作社 ---------- */
+  function coopRoot() {
+    if (!P.coop || typeof P.coop !== 'object') P.coop = {};
+    const c = P.coop;
+    if (typeof c.joined !== 'boolean') c.joined = false;
+    if (typeof c.weekKey !== 'string') c.weekKey = '';
+    if (!c.base || typeof c.base !== 'object') c.base = null;
+    if (typeof c.helpPts !== 'number') c.helpPts = 0;
+    if (!Array.isArray(c.claimed)) c.claimed = [];
+    if (!Array.isArray(c.bonds)) c.bonds = [0, 0, 0, 0, 0];
+    if (!Array.isArray(c.reqs)) c.reqs = [];
+    if (typeof c.day !== 'string') c.day = '';
+    if (typeof c.giftDay !== 'string') c.giftDay = '';
+    if (typeof c.askAt !== 'number') c.askAt = 0;
+    if (!Array.isArray(c.logs)) c.logs = [];
+    if (typeof c.flag !== 'boolean') c.flag = false;
+    if (typeof c.rank !== 'number') c.rank = 0;
+    return c;
+  }
+  T9.coopRoot = coopRoot;
+  function coopLog(c, who, text) { c.logs.unshift({ t: Date.now(), who: who, text: text }); if (c.logs.length > 16) c.logs.length = 16; }
+  T9.coopLog = coopLog;
+  function coopDayKey(now) { const d = new Date(now || Date.now()); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
+  T9.coopDayKey = coopDayKey;
+  function coopWeekKey(now) {
+    const d = new Date(now || Date.now()); const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+    const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+    const wk = Math.ceil((((t - y0) / 86400000) + 1) / 7);
+    return t.getUTCFullYear() + '-W' + String(wk).padStart(2, '0');
+  }
+  T9.coopWeekKey = coopWeekKey;
+  function coopWeekDayIdx(now) { const d = new Date(now || Date.now()); return d.getDay() === 0 ? 6 : d.getDay() - 1; }
+  T9.coopWeekDayIdx = coopWeekDayIdx;
+  function coopHash(s) { let h = 2166136261 >>> 0; for (let i = 0; i < s.length; i++) { h ^= s.charCodeAt(i); h = Math.imul(h, 16777619) >>> 0; } return h >>> 0; }
+  function coopNpcBase(m, wk) { return 34 + coopHash(m.id + '|' + wk) % 46; }
+  function coopNpcTarget(m, wk) { return 210 + coopHash(m.id + '#' + wk) % 230; }
+  T9.coopNpcPts = function (m, now) { const wk = coopWeekKey(now); const prog = Math.max(0, Math.min(1, coopWeekDayIdx(now) / 6)); return Math.round(coopNpcBase(m, wk) + (coopNpcTarget(m, wk) - coopNpcBase(m, wk)) * prog); };
+  T9.coopSeason = function (now) {
+    const c = coopRoot(); const r = T9.root(); const st = r.stats || {}; const wk = coopWeekKey(now);
+    if (c.weekKey !== wk) {
+      const prev = c.weekKey; const prevRank = c.rank || 0;
+      if (prev) {
+        if (prevRank >= 1 && prevRank <= 3 && c.bonusFor !== prev && c.joined) {
+          c.bonusFor = prev; const bc = prevRank === 1 ? 200 : 120;
+          T9.addCoins(bc); T9.addMats({ wood: 2, nail: 1 }); T9.addXp(15);
+          coopLog(c, '系统', '上周竞赛结算：你排第 ' + prevRank + ' 名，领到 ' + bc + ' 盘缠 + 木材×2 + 零件×1！');
+        }
+        c.helpPts = 0; c.claimed = []; c.bonusRank = 0;
+      }
+      c.weekKey = wk;
+      c.base = { orders: st.orders || 0, crafts: st.crafts || 0, harvests: st.harvests || 0, trains: st.trains || 0, served: r.seenServed || 0 };
+    }
+    if (!c.base) c.base = { orders: st.orders || 0, crafts: st.crafts || 0, harvests: st.harvests || 0, trains: st.trains || 0, served: r.seenServed || 0 };
+    const d = k => Math.max(0, (Number(k) || 0));
+    const parts = {
+      help: c.helpPts || 0,
+      orders: d((st.orders || 0) - c.base.orders) * 2,
+      crafts: d((st.crafts || 0) - c.base.crafts),
+      harvests: d((st.harvests || 0) - c.base.harvests),
+      trains: d((st.trains || 0) - c.base.trains) * 10,
+      served: d((r.seenServed || 0) - c.base.served) * 2
+    };
+    const pts = parts.help + parts.orders + parts.crafts + parts.harvests + parts.trains + parts.served;
+    const npcs = T9_COOP_MEMBERS.map(m => ({ id: m.id, name: m.name, emoji: m.emoji, color: m.color, pts: T9.coopNpcPts(m, now) }));
+    const all = npcs.concat([{ id: 'me', name: '我', me: true, pts: pts }]).sort((a, b) => b.pts - a.pts || (a.me ? -1 : 1));
+    const rank = all.findIndex(x => x.me) + 1;
+    c.rank = rank;
+    const ms = T9_COOP_MILESTONES.map((m, i) => ({ i: i, m: m, ok: pts >= m.pts, claimed: c.claimed.indexOf(i) >= 0 }));
+    const nextIdx = ms.findIndex(x => !x.claimed);
+    return { pts: pts, parts: parts, npcs: npcs, all: all, rank: rank, milestones: ms, next: nextIdx >= 0 ? ms[nextIdx] : null, wk: wk };
+  };
+  T9.coopEnsureDay = function (now) {
+    const c = coopRoot(); if (!c.joined) return c;
+    const dk = coopDayKey(now); const city = T9_CITY[P.currentCity] || T9_CITY.bangkok;
+    if (c.day !== dk || !Array.isArray(c.reqs) || c.reqs.length !== T9_COOP_MEMBERS.length) {
+      c.day = dk; c.reqs = T9_COOP_MEMBERS.map(function (m, i) {
+        const seed = coopHash(dk + '|' + m.id + '|' + (P.currentCity || ''));
+        const prods = (city.factories || []).map(f => ({ gid: f.out, qty: 1 + (seed >> (i + 1)) % 2 }));
+        const raws = (city.raws || []).map(g => ({ gid: g.id, qty: 2 + (seed >> (i + 2)) % 2 }));
+        const useProd = (seed % 5) === 0 || !raws.length;
+        const pick = useProd ? prods[seed % prods.length] : raws[(seed >> 3) % raws.length];
+        return { gid: pick ? pick.gid : ((city.raws && city.raws[0] && city.raws[0].id) || 'wheat'), qty: pick ? pick.qty : 2, done: false };
+      });
+    }
+    return c;
+  };
+  T9.coopBond = function (idx) { const c = coopRoot(); return Math.max(0, Math.min(T9_COOP_HELP.bondMax, Math.round(c.bonds[idx] || 0))); };
+  T9.coopHelp = function (idx) {
+    const c = coopRoot(); if (!c.joined) return { ok: false, msg: '还没加入合作社' };
+    const town = T9.curTown(); T9.coopEnsureDay(); const req = c.reqs[idx]; const m = T9_COOP_MEMBERS[idx];
+    if (!m || !req) return { ok: false, msg: '没有这条求助' };
+    if (req.done) return { ok: false, msg: '已经帮过啦，明天再来' };
+    if (!T9.hasGoods(town, [[req.gid, req.qty]])) { const g = t9Good(req.gid); return { ok: false, msg: '仓库里' + g.emoji + g.name + '不足 ' + req.qty + ' 份' }; }
+    T9.takeGoods(town, [[req.gid, req.qty]]);
+    req.done = true;
+    const lv = T9.lv(); const coins = T9_COOP_HELP.coins + T9_COOP_HELP.coinsPerLv * lv;
+    T9.addCoins(coins); T9.addXp(T9_COOP_HELP.xp); c.helpPts = (c.helpPts || 0) + T9_COOP_HELP.pts;
+    c.bonds[idx] = Math.min(T9_COOP_HELP.bondMax, (c.bonds[idx] || 0) + 1);
+    const g = t9Good(req.gid);
+    coopLog(c, m.name, '谢谢掌柜的 ' + g.emoji + g.name + '×' + req.qty + '！回礼 ' + coins + ' 盘缠，合作社积分 +' + T9_COOP_HELP.pts);
+    return { ok: true, coins: coins, xp: T9_COOP_HELP.xp, pts: T9_COOP_HELP.pts, msg: '帮了' + m.name + '！回礼 +¥' + coins + ' · 经验 +' + T9_COOP_HELP.xp + ' · 积分 +' + T9_COOP_HELP.pts };
+  };
+  T9.coopAsk = function (now) {
+    now = now || Date.now(); const c = coopRoot(); if (!c.joined) return { ok: false, msg: '还没加入合作社' };
+    const town = T9.curTown(); const tr = town.train;
+    if (!tr || tr.state === 'departing') return { ok: false, msg: '火车正在路上，等它进站再来' };
+    const left = T9_COOP_ASK_COOLDOWN - (now - (c.askAt || 0));
+    if (left > 0) return { ok: false, msg: '社员们还在忙，' + fmtSec(left / 1000) + ' 后才能再求助' };
+    const idx = (tr.cars || []).findIndex(car => !car.filled);
+    if (idx < 0) return { ok: false, msg: '所有车厢都装满了，直接发车吧！' };
+    const car = tr.cars[idx]; car.filled = true;
+    const m = T9_COOP_MEMBERS[coopHash(String(idx) + ':' + Math.floor(now / 60000)) % T9_COOP_MEMBERS.length];
+    c.askAt = now; T9.addXp(3);
+    const g = t9Good(car.gid);
+    coopLog(c, m.name, '帮你把第 ' + (idx + 1) + ' 节车厢装满了：' + g.emoji + g.name + '×' + car.qty + '，快发车吧！');
+    return { ok: true, msg: m.name + ' 已帮你装满第 ' + (idx + 1) + ' 节车厢（' + g.emoji + g.name + '×' + car.qty + '）', idx: idx, who: m.name };
+  };
+  T9.coopGift = function (now) {
+    now = now || Date.now(); const c = coopRoot(); if (!c.joined) return { ok: false, msg: '还没加入合作社' };
+    T9.coopEnsureDay(now); const dk = coopDayKey(now);
+    if (c.giftDay === dk) return { ok: false, msg: '今天的互助礼包已经领过啦，明天再来' };
+    c.giftDay = dk;
+    const town = T9.curTown(); const city = T9_CITY[P.currentCity] || T9_CITY.bangkok;
+    const items = []; let coins = 0;
+    const gs = (city.goods || []);
+    const gbase = coopHash(dk + 'gift' + P.currentCity);
+    for (let k = 0; k < 2; k++) {
+      if (!gs.length) break;
+      const g = gs[(gbase + k) % gs.length];
+      if (!g) continue;
+      const added = T9.addGood(town, g.id, 2);
+      if (added >= 2) items.push(g.emoji + g.name + '×2'); else coins += 40;
+    }
+    if (coins) T9.addCoins(coins);
+    const m = T9_COOP_MEMBERS[coopHash(dk + 'gift') % T9_COOP_MEMBERS.length];
+    coopLog(c, m.name, '给大家捎了点本城鲜货：' + (items.join('、') || '一点盘缠') + (coins ? ' · ¥' + coins : ''));
+    return { ok: true, items: items, coins: coins, msg: '每日互助礼包：' + items.join('、') + (coins ? (items.length ? ' + ' : '') + '¥' + coins : '') };
+  };
+  T9.coopClaim = function (idx) {
+    const c = coopRoot(); if (!c.joined) return { ok: false, msg: '还没加入合作社' };
+    const s = T9.coopSeason(); const ms = s.milestones[idx]; if (!ms) return { ok: false, msg: '没有这个奖励' };
+    if (ms.claimed) return { ok: false, msg: '已经领过了' };
+    if (s.pts < ms.m.pts) return { ok: false, msg: '本周积分还差 ' + (ms.m.pts - s.pts) + ' 分' };
+    c.claimed.push(idx); const rw = ms.m.reward || {}; let got = [];
+    if (rw.coins) { T9.addCoins(rw.coins); got.push('¥' + rw.coins); }
+    if (rw.xp) { T9.addXp(rw.xp); got.push('经验 +' + rw.xp); }
+    if (rw.mats) { T9.addMats(rw.mats); Object.keys(rw.mats).forEach(function (k) { if (rw.mats[k] > 0) got.push((T9_MATS[k] ? T9_MATS[k].name : k) + '×' + rw.mats[k]); }); }
+    if (rw.gift) {
+      const town = T9.curTown(); const city = T9_CITY[P.currentCity] || T9_CITY.bangkok; const fs = (city.factories || []);
+      for (let k = 0; k < rw.gift; k++) { const f = fs[(idx + k) % fs.length]; if (!f) continue; const added = T9.addGood(town, f.out, 1); if (added > 0) got.push((f.outIcon || '🍲') + f.outName + '×' + added); else { T9.addCoins(35); got.push('¥35'); } }
+    }
+    if (rw.flag) { c.flag = true; got.push('🚩 限定装饰「合作社流动红旗」'); }
+    coopLog(c, '系统', '领取「' + ms.m.name + '」里程碑奖励：' + got.join('、'));
+    return { ok: true, got: got, flag: !!rw.flag, name: ms.m.name, msg: '领到「' + ms.m.name + '」奖励：' + got.join('、') };
   };
 
   /* ---------- v9.27 熟客名册统计 ---------- */
@@ -14483,6 +14660,105 @@ function t9SvgOrdersBoard() {
   }
 
   /* ============================================================
+     v9.28 合作社大厅（掌柜互助社 · 五位社员互助 · 每周积分竞赛）
+     ============================================================ */
+  function coopRewardText(rw) {
+    const out = [];
+    if (rw.coins) out.push('¥' + rw.coins);
+    if (rw.xp) out.push('经验 +' + rw.xp);
+    if (rw.mats) Object.keys(rw.mats).forEach(function (k) { const m = T9_MATS[k]; out.push((m ? m.emoji + m.name : k) + '×' + rw.mats[k]); });
+    if (rw.gift) out.push('本城作坊成品 ×' + rw.gift);
+    if (rw.flag) out.push('限定装饰 🚩 流动红旗');
+    return out.join(' · ');
+  }
+  function coopAgo(t) { const sec = Math.max(0, Math.floor((Date.now() - t) / 1000)); return sec < 60 ? '刚刚' : sec < 3600 ? Math.floor(sec / 60) + ' 分钟前' : Math.floor(sec / 3600) + ' 小时前'; }
+  function coopPanel(town, city) {
+    const now = Date.now(); const c = T9.coopRoot(); const M = T9_COOP_MEMBERS;
+    if (!c.joined) {
+      const avs = M.map(m => `<span class="t9-coop-av" style="--c:${m.color}"><i>${m.emoji}</i></span>`).join('');
+      return `<div class="t9-coop-intro">
+        <div class="t9-coop-hero"><span class="t9-coop-logo">🤝</span><div><b>开遍全球·掌柜互助社</b><small>五位街坊掌柜已经在这里等你，入社不要钱，只有好处。</small></div></div>
+        <div class="t9-coop-avs">${avs}</div>
+        <ul class="t9-coop-benefits">
+          <li><i>📋</i><div><b>每日社员求助</b><small>帮社员凑齐 1～3 份货，立得盘缠、经验与合作社积分，交情还会升温 ❤️</small></div></li>
+          <li><i>🚂</i><div><b>火车车皮求助</b><small>车厢缺料装不满？每 4 小时可喊一位社员帮你装好一节车厢，火车照常发车。</small></div></li>
+          <li><i>🎁</i><div><b>每日互助礼包</b><small>每天免费领两份本城鲜货×2，仓库放不下会自动折成盘缠。</small></div></li>
+          <li><i>🏆</i><div><b>每周积分竞赛</b><small>收菜、加工、交单、出餐、发车都算积分；冲五档里程碑拿盘缠建材，最高档送限定装饰「🚩 流动红旗」，每周榜前三还有额外谢礼。</small></div></li>
+        </ul>
+        <div class="t9-coop-joinrow"><button type="button" class="t9-btn t9-btn-gold t9-btn-big" data-t9="coop-join">🤝 加入合作社（送 ¥120 + 木材×2 + 砖块×1）</button></div>
+      </div>`;
+    }
+    T9.coopEnsureDay(now); const sc = T9.coopSeason(now); const lv = T9.lv();
+    const dk = T9.coopDayKey(now); const giftDone = c.giftDay === dk;
+    const wday = T9.coopWeekDayIdx(now); const daysLeft = 6 - wday;
+    const askLeft = Math.max(0, T9_COOP_ASK_COOLDOWN - (now - (c.askAt || 0)));
+    const tr = town.train; const trainOn = tr && tr.state !== 'departing';
+    const unfilled = trainOn ? (tr.cars || []).filter(x => !x.filled).length : 0;
+    let askTxt = '喊社员搭把手', askHint = '';
+    if (!trainOn) askHint = '火车正在路上，进站后可求助社员装一节车厢';
+    else if (unfilled <= 0) { askHint = '所有车厢都装满了，直接发车吧！'; askTxt = '已装满'; }
+    else if (askLeft > 0) { askTxt = '冷却 ' + T9.fmtSec(askLeft / 1000); askHint = '社员们正在忙，稍后可再求助（当前有 ' + unfilled + ' 节空车厢可求助）'; }
+    else askHint = '随机帮你装好一节未装满的车厢（当前有 ' + unfilled + ' 节空车厢）· 冷却 4 小时';
+    const reqCards = M.map(function (m, i) {
+      const req = c.reqs[i]; if (!req) return '';
+      const g = t9Good(req.gid); const have = town.wh.goods[req.gid] || 0;
+      const bond = T9.coopBond(i); const hearts = '❤️'.repeat(bond) + '♡'.repeat(5 - bond);
+      const can = !req.done && have >= req.qty;
+      const btn = req.done ? '<span class="t9-coop-done">✓ 已帮忙</span>' : `<button type="button" class="t9-btn ${can ? 't9-btn-gold' : 't9-btn-disabled'} t9-coop-helpbtn" data-t9="coop-help" data-idx="${i}" ${can ? '' : 'disabled'}>${can ? '帮忙（仓库有 ' + have + '）' : '仓库缺 ' + (req.qty - have) + ' 份'}</button>`;
+      return `<div class="t9-coop-mem ${req.done ? 'done' : ''}">
+        <span class="t9-coop-av" style="--c:${m.color}"><i>${m.emoji}</i></span>
+        <div class="t9-coop-memmain">
+          <div class="t9-coop-memtop"><b>${esc(m.name)}</b><small>${esc(m.role)} · Lv.${m.lv} · 交情 ${hearts}</small></div>
+          <p class="t9-coop-say">“${esc(m.line)}”</p>
+          <div class="t9-coop-req"><span class="t9-coop-want">求 ${g.emoji}${esc(g.name)} ×${req.qty}</span>${btn}</div>
+        </div>
+      </div>`;
+    }).join('');
+    const rankRows = sc.all.map(function (x, i) {
+      return `<div class="t9-coop-rankrow ${x.me ? 'me' : ''}">
+        <em class="t9-coop-no ${i < 3 ? 'top' : ''}">${i + 1}</em>
+        ${x.me ? '<span class="t9-coop-av me"><i>🧑‍🍳</i></span>' : `<span class="t9-coop-av" style="--c:${x.color || '#999'}"><i>${x.emoji || '🙂'}</i></span>`}
+        <b>${x.me ? '我（掌柜）' : esc(x.name)}</b>
+        <span class="t9-coop-bar"><i style="width:${Math.min(100, Math.round((x.pts / 520) * 100))}%"></i></span>
+        <em class="t9-coop-pts">${x.pts}</em>
+      </div>`;
+    }).join('');
+    const msRows = sc.milestones.map(function (ms) {
+      return `<div class="t9-coop-ms ${ms.claimed ? 'claimed' : ms.ok ? 'ok' : ''}">
+        <span class="t9-coop-msico">${ms.m.icon}</span>
+        <div class="t9-coop-msmain"><b>${ms.m.name} <small>${ms.m.pts} 分</small></b><small>${esc(coopRewardText(ms.m.reward))}</small></div>
+        ${ms.claimed ? '<span class="t9-coop-done">✓ 已领取</span>' : `<button type="button" class="t9-btn ${ms.ok ? 't9-btn-gold' : 't9-btn-disabled'} t9-btn-mini" data-t9="coop-claim" data-idx="${ms.i}" ${ms.ok ? '' : 'disabled'}>${ms.ok ? '领取' : '差 ' + (ms.m.pts - sc.pts) + ' 分'}</button>`}
+      </div>`;
+    }).join('');
+    const logs = (c.logs || []).slice(0, 8).map(function (l) { return `<li><small>${esc(coopAgo(l.t))}</small><b>${esc(l.who)}</b> ${esc(l.text)}</li>`; }).join('') || '<li class="t9-coop-logempty">还没有动静，去帮社员一把手吧。</li>';
+    return `<div class="t9-coopwrap">
+      <div class="t9-coop-head">
+        <div class="t9-coop-brand"><i>🤝</i><div><b>${T9_COOP_NAME}</b><small>赛季 ${sc.wk} · ${daysLeft > 0 ? '距本周结算还有 ' + daysLeft + ' 天' : '今天结算，加油冲榜'} · 掌柜 Lv.${lv}</small></div></div>
+        <div class="t9-coop-score"><span>本周积分 <b>${sc.pts}</b></span><em class="t9-coop-rankpill ${sc.rank <= 3 ? 'top' : ''}">${sc.rank <= 3 ? '🏆 ' : ''}第 ${sc.rank}/6 名</em>${c.flag ? '<em class="t9-coop-flagpill">🚩 流动红旗</em>' : ''}</div>
+      </div>
+      <div class="t9-coop-grid">
+        <div class="t9-coop-col">
+          <h4 class="t9-coop-h">📋 今日社员求助 <small>从仓库扣货帮社员凑齐，立得谢礼 · 每天 0 点刷新</small></h4>
+          <div class="t9-coop-mems">${reqCards}</div>
+          <h4 class="t9-coop-h">📣 合作社动态</h4>
+          <ul class="t9-coop-logs">${logs}</ul>
+        </div>
+        <div class="t9-coop-col">
+          <h4 class="t9-coop-h">🤝 互助三件事</h4>
+          <div class="t9-coop-acts">
+            <div class="t9-coop-act"><i>🚂</i><div class="t9-coop-actmain"><b>火车车皮求助</b><small>${askHint}</small></div><button type="button" class="t9-btn ${(trainOn && unfilled > 0 && askLeft <= 0) ? 't9-btn-gold' : 't9-btn-disabled'}" data-t9="coop-ask" ${(trainOn && unfilled > 0 && askLeft <= 0) ? '' : 'disabled'}>${askTxt}</button></div>
+            <div class="t9-coop-act"><i>🎁</i><div class="t9-coop-actmain"><b>每日互助礼包</b><small>${giftDone ? '今天的已领，明天 0 点刷新' : '社员们凑的两份本城鲜货×2，仓库满了自动折盘缠'}</small></div><button type="button" class="t9-btn ${giftDone ? 't9-btn-disabled' : 't9-btn-gold'}" data-t9="coop-gift" ${giftDone ? 'disabled' : ''}>${giftDone ? '今日已领' : '领取'}</button></div>
+          </div>
+          <h4 class="t9-coop-h">🏆 本周竞赛榜 <small>互助 +10 · 街坊订单 +2 · 后厨出餐 +2 · 火车发车 +10 · 收货/加工 +1</small></h4>
+          <div class="t9-coop-ranks">${rankRows}</div>
+          <h4 class="t9-coop-h">🎯 本周里程碑 <small>${sc.next ? '下一档「' + sc.next.m.name + '」还差 ' + Math.max(0, sc.next.m.pts - sc.pts) + ' 分' : '五档奖励全部到手'}</small></h4>
+          <div class="t9-coop-mslist">${msRows}</div>
+        </div>
+      </div>
+    </div>`;
+  }
+
+  /* ============================================================
      v9.27 熟客名册（掌柜书房专属场景）
      ============================================================ */
   function regularsPanel(town, city) {
@@ -14844,6 +15120,7 @@ function t9SvgOrdersBoard() {
     const rst = T9.regularStats();
     const items = [
       ['open-regulars', '📖', '熟客名册', `已结识 ${rst.known}/${rst.total} 位 · 铁杆 ${rst.iron} 位`],
+      ['open-coop', '🤝', '合作社大厅', (function () { try { if (P.coop && P.coop.joined) { const cs = T9.coopSeason(); return `本周 ${cs.pts} 分 · 第 ${cs.rank}/6 名`; } } catch (er) {} return '入社互助 · 每日谢礼 · 每周竞赛'; })()],
       ['open-customers', '👥', '食客图鉴', `${CUSTOMER_BOOK.total} 位食客`],
       ['open-upgrade', '🛠️', '灶台升级', '12 项升级 + 金匾'],
       ['achievements', '🏆', '成就', `${root.claimed.length}/${T9_ACHIEVEMENTS.length} 已领取`],
@@ -14958,6 +15235,7 @@ function t9SvgOrdersBoard() {
       case 'ranch': return ranchPanel(town, city);
       case 'achievements': return achPanel();
       case 'hub': return hubPanel(town, city);
+      case 'coop': return coopPanel(town, city);
       case 'regulars': return regularsPanel(town, city);
       case 'daily': return dailyPanel(town, city);
       case 'wheel': return wheelPanel(town, city);
@@ -15062,6 +15340,39 @@ function t9SvgOrdersBoard() {
         if (fspd > 1) try { toast(`🏮 节庆加成：这份「${f.outName}」只要 ${cookSec} 秒（×${fspd}）`, 'gold'); } catch (er) {}
         else if (flvl > 0) try { toast(`🏭 作坊 Lv.${flvl + 1}：这份「${f.outName}」只要 ${cookSec} 秒、出锅 ×${fqty}`, 'gold'); } catch (er) {}
         commit('pop'); break;
+      }
+      case 'coop-join': {
+        const c = T9.coopRoot(); if (c.joined) break;
+        c.joined = true; c.joinedAt = Date.now(); c.day = ''; T9.coopEnsureDay(); T9.coopSeason();
+        T9.addCoins(120); T9.addMats({ wood: 2, brick: 1 });
+        T9.coopLog(c, '系统', '欢迎加入「' + T9_COOP_NAME + '」！入社礼 120 盘缠 + 木材×2 + 砖块×1');
+        try { sfx('unlock'); } catch (er) {}
+        toast('加入合作社！入社礼 +¥120 · 木材×2 · 砖块×1', 'gold'); save(); T9.refreshAll();
+        break;
+      }
+      case 'coop-help': {
+        const r = T9.coopHelp(Number(el.dataset.idx));
+        if (!r.ok) { toast(r.msg, 'bad'); try { sfx('bad'); } catch (er) {} break; }
+        try { sfx('perfect'); } catch (er) {}
+        toast(r.msg, 'gold'); save(); T9.refreshAll(); break;
+      }
+      case 'coop-ask': {
+        const r = T9.coopAsk(Date.now());
+        if (!r.ok) { toast(r.msg, 'bad'); try { sfx('bad'); } catch (er) {} break; }
+        try { sfx('coin'); } catch (er) {}
+        toast(r.msg, 'gold'); save(); T9.refreshAll(); break;
+      }
+      case 'coop-gift': {
+        const r = T9.coopGift(Date.now());
+        if (!r.ok) { toast(r.msg, 'bad'); try { sfx('bad'); } catch (er) {} break; }
+        try { sfx('coin'); } catch (er) {}
+        toast(r.msg, 'gold'); save(); T9.refreshAll(); break;
+      }
+      case 'coop-claim': {
+        const r = T9.coopClaim(Number(el.dataset.idx));
+        if (!r.ok) { toast(r.msg, 'bad'); try { sfx('bad'); } catch (er) {} break; }
+        try { sfx('unlock'); } catch (er) {}
+        toast(r.msg, 'gold'); save(); T9.refreshAll(); break;
       }
       case 'reg-tab': {
         s.regTab = el.dataset.tab || 'all'; try { sfx('click'); } catch (er) {}
@@ -15315,6 +15626,7 @@ function t9SvgOrdersBoard() {
       case 'hub': {
         const act = el.dataset.act; try { sfx('click'); } catch (er) {}
         if (act === 'open-regulars') { T9.openScene('regulars'); break; }
+          if (act === 'open-coop') { T9.openScene('coop'); break; }
         if (act === 'achievements') { T9.openPanel('achievements'); break; }
         if (String(act || '').indexOf('panel:') === 0) { T9.openPanel(String(act).slice(6)); break; }
         if (act === 'settings') { s.panel = null; T9.renderPanel(); ui.overlay = 'settings'; renderOverlay(); break; }
@@ -15982,7 +16294,8 @@ function t9SvgOrdersBoard() {
     wheel: { name: '小镇幸运转盘', sub: '每天免费转 1 次 · 盘缠 / 木材 / 砖块 / 钢材 / 经验 · 大奖 ¥500 + 零件×2' },
     achievements: { name: '掌柜荣誉墙', sub: '达成成就点「领取」拿盘缠和建材 · 已领取的挂在荣誉墙上' },
     hub: { name: '掌柜百宝箱', sub: '食客图鉴、灶台升级、转盘、航线、玩法手册、设置都收在这里' },
-    regulars: { name: '熟客名册', sub: '掌柜书房里的食客簿 · 72 位食客的好感、脾气与小费加成 · 常去后厨掌勺把生面孔做成铁杆熟客' }
+    regulars: { name: '熟客名册', sub: '掌柜书房里的食客簿 · 72 位食客的好感、脾气与小费加成 · 常去后厨掌勺把生面孔做成铁杆熟客' },
+    coop: { name: '合作社大厅', sub: '掌柜互助社 · 每天帮社员凑货领谢礼 · 发布火车车皮求助 · 每日互助礼包 · 每周积分竞赛冲榜拿流动红旗' }
   };
   function spBgHtml(kind) {
     if (kind === 'airport') return `<div class="t9sc-bg t9sc-apbg" aria-hidden="true">
@@ -16062,6 +16375,14 @@ function t9SvgOrdersBoard() {
         <div class="t9sc-rnfence"></div>
         <div class="t9sc-rngrass"></div>
       </div>`;
+    if (kind === 'coop') return `<div class="t9sc-bg t9sc-coopbg" aria-hidden="true">
+        <i class="t9sc-coopbanner">🤝 合作社大厅</i>
+        <div class="t9sc-coopbunt"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <i class="t9sc-coopboard"><em>📌</em><em>📄</em><em>📄</em><em>📝</em></i>
+        <i class="t9sc-cooptable">☕</i>
+        <i class="t9sc-coopflag">🚩</i>
+        <div class="t9sc-coopfloor"></div>
+      </div>`;
     return `<div class="t9sc-bg t9sc-supbg" aria-hidden="true">
         <div class="t9sc-supwall"></div>
         <div class="t9sc-supshelf s1"><i>🫙</i><i>🫙</i><i>🧂</i><i>🫙</i></div>
@@ -16085,6 +16406,7 @@ function t9SvgOrdersBoard() {
       else if (kind === 'wheel') { try { extra = ` · 今日已转 ${T9.wheelState(Date.now()).spunToday} 次`; } catch (e2) {} }
       else if (kind === 'achievements') { try { extra = ` · ${T9.root().claimed.length}/${T9_ACHIEVEMENTS.length} 已领取`; } catch (e2) {} }
       else if (kind === 'regulars') { try { const rr = T9.regularStats(); extra = ` · 已结识 ${rr.known}/${rr.total} 位 · 铁杆 ${rr.iron} 位`; } catch (e2) {} }
+      else if (kind === 'coop') { try { const cc = T9.coopRoot(); if (cc.joined) { const cs = T9.coopSeason(); extra = ` · 本周 ${cs.pts} 分 · 第 ${cs.rank}/6 名${cc.flag ? ' · 🚩 流动红旗' : ''}`; } else extra = ' · 还没加入互助社'; } catch (e2) {} }
     } catch (e) {}
     return `${spBgHtml(kind)}
       <header class="t9sc-top">
@@ -16100,6 +16422,7 @@ function t9SvgOrdersBoard() {
     if (kind === 'ranch') { try { const rn = town.ranch.animals; return 'r' + (window.T9_RANCH || []).map(function (a) { const st = rn[a.id] || {}; return (st.n || 0) + (st.busy ? 'b' : (st.ready || 0) > 0 ? 'y' + st.ready : 'i'); }).join('|'); } catch (e) { return ''; } }
     if (kind === 'museum') return 'a' + (((town.museum && town.museum.artifacts) || []).length);
     if (kind === 'regulars') { try { const rr = T9.regularStats(); return 'g' + rr.known + '_' + rr.iron + '_' + rr.regular + '_' + rr.face + '_' + (T9.ui().regTab || 'all'); } catch (e) { return ''; } }
+    if (kind === 'coop') { try { const c = T9.coopRoot(); if (!c.joined) return 'no'; const cs = T9.coopSeason(); T9.coopEnsureDay(); return 'j' + cs.pts + '_' + cs.rank + '_' + (c.giftDay === T9.coopDayKey() ? 1 : 0) + '_' + (c.reqs || []).filter(x => x.done).length + '_' + (c.logs || []).length + '_' + Math.floor((Date.now() - (c.askAt || 0)) / 30000) + '_' + (c.flag ? 1 : 0) + '_' + (c.claimed || []).length + '_' + ((T9.curTown().train && T9.curTown().train.cars) || []).filter(x => !x.filled).length; } catch (e) { return ''; } }
     return '';
   }
 
@@ -17382,7 +17705,7 @@ const SIDES = [{ emoji: '🍚', name: '香米饭' }, { emoji: '🥗', name: '田
         <button class="v2-round-btn" data-action="open-help"><span class="rb-ico">❓</span><span>玩法</span></button>
         <button class="v2-round-btn" data-action="toggle-sound" aria-label="音乐与音效开关"><span class="rb-ico">${P.sound ? '🔊' : '🔇'}</span><span>声音</span></button>
       </div>
-      <div class="v2-ver">v9.27 · 熟客好感 + 作坊升级 + 开心牧场 + 机场候机厅 + 每日礼盒房 + 幸运转盘 + 荣誉墙 + 掌柜书房 + 矿洞 + 码头 + 动物园 + 博物馆 + 备料间 + 建设 + 订单 + 仓库 + 作坊 + 良田 + 火车站 全功能专属场景 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
+      <div class="v2-ver">v9.28 · 合作社互助 + 熟客好感 + 作坊升级 + 开心牧场 + 机场候机厅 + 每日礼盒房 + 幸运转盘 + 荣誉墙 + 掌柜书房 + 矿洞 + 码头 + 动物园 + 博物馆 + 备料间 + 建设 + 订单 + 仓库 + 作坊 + 良田 + 火车站 全功能专属场景 · 真 3D 立体小镇（可拖动旋转）· 4 首配乐（江南小调 / 巴蜀麻辣 / 云端西餐 / 岭南茶楼）+ 透视 3D 小镇（按住拖动旋转视角）+ 薯条储存架（多袋现炸现存）+ 智能提示开关 + 真 3D 食客 + 灶台做工 + 灶火昼夜灯光 + 幸运转盘 + 升级礼包 + 3D 后厨菜牌木匾 + 走时挂钟 + 筷筒油瓶 + 每日礼盒 + 今日掌柜挑战 + 3D 后厨升级看得见 + 云端饮品吧台 + 机上烤箱 + 城市窗景 + 云端头等舱 + 庙会三线齐庆 + 掌柜指引 + 梦想城镇式经营 + 沙威玛灶台 + 老爹后厨 + 云端客舱 · 手机横屏 · 原创配乐</div>
     </main>`;
   };
 
