@@ -6713,6 +6713,41 @@ img.av-svg { object-fit: contain; pointer-events: none; -webkit-user-drag: none;
   .t9-coop-joinrow .t9-btn-big { font-size: 14px; padding: 7px 14px; }
 }
 
+/* ===================== v9.29 照搬梦想城镇：农田人口解锁 + 货运包机 ===================== */
+.t9sc-plot.locked small{font-size:11px;white-space:nowrap}
+.t9-plot.locked small{font-size:9px;white-space:nowrap}
+.t9-cg{margin:6px 0 14px;padding:12px 14px;border-radius:18px;background:linear-gradient(180deg,#fffaf0,#ffedc9);border:2px solid #f0c987;box-shadow:0 4px 0 #dcb271,0 10px 22px rgba(120,70,20,.13)}
+.t9-cg-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+.t9-cg-head b{font-size:17px;color:#6b3d12;font-weight:800}
+.t9-cg-head span{font-size:12px;color:#9a6b34;font-weight:700}
+.t9-cg-rows{display:flex;flex-direction:column;gap:7px}
+.t9-cg-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:6px 8px;border-radius:12px;background:#fff7e6;border:1.5px solid #f2d5a0}
+.t9-cg-row.done{background:#eaf9e6;border-color:#9bd28c}
+.t9-cg-rno{flex:0 0 62px;font-size:12px;font-weight:800;color:#8a5a22}
+.t9-cg-row.done .t9-cg-rno{color:#3d8a3a}
+.t9-cg-crates{display:flex;gap:6px;flex:1 1 auto;flex-wrap:wrap}
+.t9-cg-crate{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:72px;padding:5px 8px 6px;border-radius:11px;border:2px solid #e2b16a;background:linear-gradient(#fffdf5,#ffe9b8);color:#5a3a12;cursor:pointer;font-family:inherit;box-shadow:0 2px 0 #c9954f}
+.t9-cg-crate i{font-size:20px;line-height:1.1;font-style:normal}
+.t9-cg-crate b{font-size:12px;font-weight:800;white-space:nowrap}
+.t9-cg-crate small{font-size:10px;color:#9a6b34;font-weight:700}
+.t9-cg-crate.done{border-color:#8ec87f;background:linear-gradient(#f4ffe9,#d6f3c8);box-shadow:0 2px 0 #7fb072;opacity:.92}
+.t9-cg-crate.done small{color:#3d8a3a}
+.t9-cg-crate.no{cursor:default;filter:saturate(.72)}
+.t9-cg-crate:disabled{cursor:default}
+.t9-cg-rw{font-style:normal;font-size:11px;font-weight:800;color:#a0682b;white-space:nowrap}
+.t9-cg-fly{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:8px 10px;border-radius:13px;background:#eef6ff;border:1.5px solid #a9cdf2}
+.t9-cg-plane{font-size:28px;display:inline-block;animation:t9cgfly 2.2s ease-in-out infinite}
+@keyframes t9cgfly{0%,100%{transform:translateX(-4px) rotate(-6deg)}50%{transform:translateX(5px) rotate(4deg)}}
+.t9-cg-fly div{flex:1 1 180px}
+.t9-cg-fly b{display:block;font-size:14px;color:#27527f}
+.t9-cg-fly small{font-size:11px;color:#5a7a9c;font-weight:700}
+.t9-cg-tip{margin:8px 0 0;font-size:11px;color:#9a6b34;font-weight:600;line-height:1.5}
+.t9-cg .t9-pbar{display:block;margin-top:8px}
+@media (max-width:700px){.t9-cg{padding:9px 10px}.t9-cg-row{gap:5px}.t9-cg-rno{flex:0 0 auto}.t9-cg-crate{min-width:62px;padding:4px 6px}.t9-cg-rw{flex:1 1 100%;font-size:10px}}
+.t9-cg .t9-pbar{height:18px}
+.t9-cg .t9-pbar i{height:8px;background:linear-gradient(90deg,#ffd23f,#ff9d1e)}
+.t9-cg .t9-pbar em{color:#7a4a20;text-shadow:none;font-size:12px}
+
 #bootSplash{position:fixed;inset:0;z-index:80;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:radial-gradient(circle at 50% 32%,#2b9ce0,#12508f 72%);color:#fff;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;transition:opacity .4s ease}
 #bootSplash.gone{opacity:0;pointer-events:none}
 #bootSplash .bs-wok{font-size:58px;animation:bsSpin 1.6s ease-in-out infinite}
